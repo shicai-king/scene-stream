@@ -28,13 +28,13 @@
               <div class="danmaku-layer" id="danmaku-layer" aria-hidden="true"></div>
               <div class="stage-bottom"><span id="viewer-count">0 人正在观看</span><button id="toggle-danmaku" aria-pressed="true" title="显示或隐藏弹幕">弹幕 开</button><button id="fullscreen" title="全屏观看" aria-label="全屏观看">⛶</button></div>
             </div>
-            <div class="stream-details"><div><span class="signal-icon">▥</span><strong id="stream-status">等待连接</strong><span class="subtle" id="stream-fps">— fps</span></div><span class="subtle" id="stream-latency">共享实时画面</span></div>
+            <div class="stream-details"><div><span class="signal-icon">▥</span><strong id="stream-status" aria-live="polite">等待连接</strong><span class="subtle" id="stream-fps">— fps</span></div><div><span class="subtle" id="stream-latency">共享实时画面</span><button id="retry-connection" class="quiet-button retry-button" type="button" hidden>立即重连画面</button></div></div>
             <div class="prompt-card"><div class="card-label"><span class="spark">✦</span> 最新投递提示词</div><p id="current-prompt">从右侧发送一句话，让画面跟随你的想象。</p><span class="prompt-footnote">画面会随生成进度逐步变化</span></div>
             <div class="inspiration"><span>试试这些灵感</span><button data-prompt="A spectacular meteor shower crosses the night sky, glowing trails, cinematic wide shot.">一场流星雨</button><button data-prompt="The scene transforms into a colorful underwater world, glowing jellyfish drifting slowly, cinematic.">潜入海底</button><button data-prompt="Warm golden sunset light fills the scene, gentle wind, peaceful atmosphere, cinematic.">日落时分</button></div>
           </section>
           <section class="chat-panel" aria-label="直播间弹幕">
             <div class="chat-heading"><h2>共同想象</h2><span id="message-count">0 条弹幕</span></div>
-            <div class="chat-notice"><span>✦</span><p>每条提示词都会成为弹幕，<br>画面优先响应最新的想法。</p></div>
+            <div class="chat-notice"><span>✦</span><p>提示词会先进入房间队列，画面优先响应最新的想法。<br>“已投递”表示已发送给生成服务，画面仍需时间逐步响应。</p></div>
             <div class="messages" id="messages" role="log" aria-live="polite"><div class="chat-empty" id="chat-empty"><span>✧</span><p>灵感从你开始</p><small>发送第一条提示词</small></div></div>
             <form id="prompt-form" class="composer"><div class="composer-name"><span class="mini-avatar">你</span><span id="nickname-label">观众</span><span id="char-count">0 / 1500</span></div><label class="sr-only" for="prompt-input">输入提示词</label><textarea id="prompt-input" data-testid="prompt-input" maxlength="1500" rows="3" placeholder="想让下一刻发生什么？" required></textarea><div class="composer-footer"><span>Enter 发送 · Shift + Enter 换行</span><button type="submit" id="send-prompt" data-testid="send-prompt" disabled>发送</button></div></form>
           </section>

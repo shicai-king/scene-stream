@@ -23,6 +23,12 @@ async def run(args):
             await target.goto(args.url)
             await target.wait_for_function("Number(document.querySelector('#video-canvas').dataset.renderedFrames) >= 3", timeout=args.timeout * 1000)
         results["checks"].append("two browsers decode live frames")
+        notice = await page.locator(".chat-notice").inner_text()
+        assert "已发送给生成服务" in notice and "逐步响应" in notice
+        await page.locator("#toggle-danmaku").click()
+        assert await page.locator("#toggle-danmaku").get_attribute("aria-pressed") == "false"
+        assert await other.locator("#toggle-danmaku").get_attribute("aria-pressed") == "true"
+        results["checks"].append("prompt status distinction is visible and danmaku visibility is viewer-local")
         room_id = await page.locator("#video-canvas").get_attribute("data-room-id")
         assert room_id == await other.locator("#video-canvas").get_attribute("data-room-id")
         cap = await (await context.request.get(args.url + "/api/v1/capacity")).json()
@@ -33,7 +39,10 @@ async def run(args):
         await page.locator("#send-prompt").click()
         await other.locator(".chat-message p").filter(has_text=text).last.wait_for()
         await other.locator(".message-status.sent").last.wait_for(timeout=10000)
-        results["checks"].append("prompt broadcast and server delivery status reach both viewers")
+        await other.locator(".message-status.sent[title*='不代表视觉变化']").last.wait_for()
+        await other.locator("#danmaku-layer .danmaku").first.wait_for()
+        assert await page.locator("#danmaku-layer .danmaku").count() == 0
+        results["checks"].append("prompt broadcast and delivery explanation reach both viewers while danmaku remains local")
         room_buttons = page.locator(".room-item")
         if await room_buttons.count() > 1:
             previous = await other.locator("#video-canvas").get_attribute("data-frame-seq")
