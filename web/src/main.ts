@@ -6,6 +6,13 @@ type FrameMeta = {room_id:string;frame_seq:number;source_frames:number;source_fp
 const el = <T extends HTMLElement=HTMLElement>(id:string) => document.getElementById(id) as T;
 const stateLabels:Record<string,string> = {LIVE:'直播中',STARTING:'准备画面中',STOPPED:'未开播',CLOSING:'正在结束',FAILED:'连接异常'};
 const statusLabels:Record<string,string> = {accepted:'已提交',superseded:'已被更新的想法替代',sent:'已投递',expired:'已过期',failed:'投递失败'};
+const statusExplanations:Record<string,string> = {
+  accepted:'已进入房间队列，等待发送给生成服务。',
+  superseded:'这条尚未发送的提示词已被更新的想法替代。',
+  sent:'已发送给生成服务。画面会随生成进度逐步响应。',
+  expired:'等待发送时已过期，没有发送给生成服务。',
+  failed:'发送给生成服务失败。'
+};
 const clientId = localStorage.getItem('longlive.client') || crypto.randomUUID();
 localStorage.setItem('longlive.client',clientId);
 let nickname = localStorage.getItem('longlive.nickname') || `观众 ${clientId.slice(0,4)}`;
@@ -47,14 +54,26 @@ function updateRoom(room:Room){
   el('live-badge').textContent=stateLabels[room.state]||room.state;
   el('live-badge').classList.toggle('is-live',room.state==='LIVE');
   el('model-badge').textContent=room.backend==='mock'?'MOCK 测试画面':room.backend==='scope'?'AI LIVE':'';
-  const toggle=el<HTMLButtonElement>('room-toggle');toggle.disabled=room.state==='CLOSING'||room.state==='STARTING';toggle.textContent=room.state==='LIVE'?'停止直播':'开始直播';
+  const toggle=el<HTMLButtonElement>('room-toggle');toggle.disabled=room.state==='CLOSING'||room.state==='STARTING';toggle.textContent=room.state==='LIVE'?'停止直播':room.state==='FAILED'?'重新启动直播':room.state==='STARTING'?'准备中':room.state==='CLOSING'?'正在清理':'开始直播';
   el<HTMLButtonElement>('send-prompt').disabled=room.state!=='LIVE'||submitting;
+  if(room.state==='STARTING'){
+    el('stage-placeholder').hidden=false;el('placeholder-title').textContent='正在准备直播画面';
+    el('placeholder-detail').textContent='生成资源正在加载并建立画面。留在此房间，画面就绪后会自动出现。';
+  }else if(room.state==='CLOSING'){
+    el('stage-placeholder').hidden=false;el('placeholder-title').textContent='正在结束直播';
+    el('placeholder-detail').textContent='生成资源正在安全清理，完成后可以重新开始。';
+  }else if(room.state==='FAILED'){
+    el('stage-placeholder').hidden=false;el('placeholder-title').textContent='直播画面暂时中断';
+    el('placeholder-detail').textContent='生成服务遇到问题。清理完成后可选择“重新启动直播”再次尝试。';
+  }else if(room.state==='STOPPED'){
+    el('stage-placeholder').hidden=false;el('placeholder-title').textContent='直播尚未开始';
+    el('placeholder-detail').textContent='选择“开始直播”后，房间观众会共同等待同一条画面流。';
+  }
   if(room.state!=='LIVE' && room.state!=='STARTING'){
-    el('stage-placeholder').hidden=false;el('placeholder-title').textContent=room.state==='FAILED'?'画面暂时中断':'这个世界正在休息';
-    el('placeholder-detail').textContent=room.error?'生成服务暂不可用，可稍后重试。':'点击“开始直播”，让想象继续。';
     el('stream-status').textContent=stateLabels[room.state]||room.state;
   }else if(renderedFrames===0){
-    el('stage-placeholder').hidden=false;el('placeholder-title').textContent='正在唤醒画面';el('placeholder-detail').textContent='首次加载可能需要一点时间，直播准备好后会自动出现。';
+    el('stage-placeholder').hidden=false;el('placeholder-title').textContent=room.state==='STARTING'?'正在准备直播画面':'直播已连接，等待首帧';
+    el('placeholder-detail').textContent=room.state==='STARTING'?'生成资源正在加载并建立画面。留在此房间，画面就绪后会自动出现。':'房间正在生成画面，首帧到达后会自动显示。';
   }
 }
 async function refresh(){
@@ -72,6 +91,7 @@ function clearConnection(){
   if(heartbeat)clearInterval(heartbeat);if(reconnect)clearTimeout(reconnect);
   if(socket){socket.onclose=null;socket.close();socket=null;}
   heartbeat=null;reconnect=null;latestFrame=null;
+  el<HTMLButtonElement>('retry-connection').hidden=true;
 }
 function selectRoom(id:string){
   if(id===activeRoom)return;
@@ -83,10 +103,11 @@ function selectRoom(id:string){
 function connectStream(id:string,generation:number){
   if(generation!==streamGeneration)return;
   connectedAt=performance.now();
+  el('stream-status').textContent='正在连接直播画面';
   const ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/api/v1/rooms/${encodeURIComponent(id)}/stream`);
   socket=ws;ws.binaryType='arraybuffer';
   const ping=()=>{if(ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify({type:'ping',client_time:performance.now(),rendered_frames:renderedFrames,first_frame_ms:firstFrameMs}));};
-  ws.onopen=()=>{el('stream-status').textContent='已连接，等待画面';ping();heartbeat=setInterval(ping,5000);};
+  ws.onopen=()=>{el<HTMLButtonElement>('retry-connection').hidden=true;el('stream-status').textContent='已连接，等待画面';ping();heartbeat=setInterval(ping,5000);};
   ws.onmessage=(event)=>{
     if(generation!==streamGeneration)return;
     if(event.data instanceof ArrayBuffer){latestFrame=event.data;void drawLatest(generation);return;}
@@ -98,14 +119,19 @@ function connectStream(id:string,generation:number){
     else if(data.type==='room_state'){updateRoom(data.room);if(data.room.state==='STARTING'){renderedFrames=0;firstFrameMs=null;connectedAt=performance.now();}}
     else if(data.type==='viewers'){el('viewer-count').textContent=`${data.count} 人正在观看`;}
     else if(data.type==='pong'){if(data.room)updateRoom(data.room);}
-    else if(data.type==='error'){toast(data.message);}
+    else if(data.type==='error'){el<HTMLButtonElement>('retry-connection').hidden=false;el('stream-status').textContent='房间连接遇到问题，可尝试重新连接';toast(data.message||'房间连接遇到问题，可稍后重试');}
   };
   ws.onclose=()=>{
     if(generation!==streamGeneration)return;
-    if(heartbeat)clearInterval(heartbeat);el('stream-status').textContent='连接断开，正在重连';
+    if(heartbeat)clearInterval(heartbeat);heartbeat=null;el<HTMLButtonElement>('retry-connection').hidden=false;el('stream-status').textContent='画面连接断开，正在自动重试';
     reconnect=setTimeout(()=>connectStream(id,generation),1800);
   };
-  ws.onerror=()=>{el('stream-status').textContent='正在恢复连接';};
+  ws.onerror=()=>{if(generation!==streamGeneration)return;el<HTMLButtonElement>('retry-connection').hidden=false;el('stream-status').textContent='连接遇到问题，正在恢复';};
+}
+function retryConnection(){
+  if(!activeRoom)return;
+  clearConnection();
+  connectStream(activeRoom,streamGeneration);
 }
 async function drawLatest(generation:number){
   if(decoding)return;
@@ -148,7 +174,7 @@ function appendMessage(prompt:Prompt,animate:boolean){
       const layer=el('danmaku-layer');while(layer.children.length>=30)layer.firstChild?.remove();layer.append(line);line.onanimationend=()=>line.remove();
     }
   }
-  const status=item.querySelector('.message-status')!;status.textContent=statusLabels[prompt.status]||prompt.status;status.className=`message-status ${prompt.status}`;
+  const status=item.querySelector<HTMLElement>('.message-status')!;status.textContent=statusLabels[prompt.status]||prompt.status;status.title=statusExplanations[prompt.status]||'';status.className=`message-status ${prompt.status}`;
 }
 input.oninput=()=>{el('char-count').textContent=`${input.value.length} / 1500`;};
 input.onkeydown=(event)=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();el<HTMLFormElement>('prompt-form').requestSubmit();}};
@@ -168,6 +194,7 @@ el('fullscreen').onclick=()=>{if(document.fullscreenElement)void document.exitFu
 el('edit-name').onclick=()=>{const value=window.prompt('你的昵称（最多 24 个字）',nickname)?.trim();if(value){nickname=value.slice(0,24);localStorage.setItem('longlive.nickname',nickname);el('nickname-label').textContent=nickname;}};
 document.querySelectorAll<HTMLButtonElement>('[data-prompt]').forEach(button=>button.onclick=()=>{input.value=button.dataset.prompt!;input.dispatchEvent(new Event('input'));input.focus();});
 el('room-toggle').onclick=async()=>{if(!activeRoom)return;const room=rooms.find(r=>r.id===activeRoom);try{await api(`/api/v1/rooms/${activeRoom}/${room?.state==='LIVE'?'stop':'start'}`,{method:'POST'});await refresh();}catch(error){toast((error as Error).message);}};
+el('retry-connection').onclick=retryConnection;
 const dialog=el<HTMLDialogElement>('create-dialog');
 el('new-room').onclick=()=>{if(availableSlots)dialog.showModal();else toast('当前生成资源已满，你仍然可以加入已有直播间。');};
 el('close-dialog').onclick=()=>dialog.close();
