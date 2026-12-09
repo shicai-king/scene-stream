@@ -4,7 +4,7 @@ Updated 2026-11-24. These are observed results for the tested configuration, not
 
 | Level | Status | Evidence |
 |---|---|---|
-| 1 — software framework | PASS | 23 pytest checks, including deployment isolation and overwrite protection; matching exported OpenAPI; production frontend build; real aiortc Mock transport; lifecycle/deadline/failure tests |
+| 1 — software framework | PASS | 27 pytest checks at the 2026-12-02 software update (23 at the original GPU run), including deployment isolation and overwrite protection; matching exported OpenAPI; production frontend build; real aiortc Mock transport; lifecycle/deadline/failure tests; room-directory restore and resource-detail checks |
 | 2 — real single stream | PASS | Actual LongLive frames in the browser; visible prompt-driven scene changes; owned-process replacement, model reload and reuse |
 | 3 — real concurrent rooms | PASS | Two actual GPU streams; shared viewers; independent prompts and images; capacity rejection; normal recovery and injected single-worker failure while the other room continued |
 
@@ -52,3 +52,7 @@ A separate fault test sent SIGKILL only to the exact `scope_bootstrap.py` child 
 Retained local evidence under ignored `artifacts/real/`: `models-verified.json`, `gpu-1-preflight.log`, `runtime-final.json`, `real-single.json`, `real-two.json`, `real-two-model-fps.json`, `real-recovery.json`, `real-recovery-generations.json`, the redacted `real-failure.json`, both `browser-*/browser-report.json` summaries and video-only JPEG samples. At the owner's request, local message histories, message event logs, prompt-bearing raw captures and screenshots containing chat/danmaku were deleted after verification. The observations above record the completed checks; deleted evidence is not included in the source distribution. Raw runtime files, private deployment paths and weights are not committed.
 
 This is a course-demo validation at one resolution with two workers. Higher resolutions, more than two simultaneous real workers, long-duration soak reliability, and alternative models have not been validated. The standard full CUDA image path has not been exercised here; the tested Docker variant uses pinned dependencies on the shared disk. The one observed pytest warning is an upstream Starlette/AnyIO deprecation warning.
+
+## Room directory and resource detail (2026-12-02)
+
+A later software-only change added durable room-directory entries, `/api/v1/capacity` slot detail and clearer resource-rejection messages. Its Level 1 checks (27 pytest tests, frontend build, Mock API/media smoke, stop/reuse on the live Mock service) passed. Level 2 and Level 3 results above were **not** re-run against this change in a GPU environment; the separate record is [room-resource-validation.md](room-resource-validation.md).

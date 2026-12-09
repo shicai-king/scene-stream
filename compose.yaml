@@ -16,5 +16,9 @@ services:
       MOCK_WORKER_COUNT: '${MOCK_WORKER_COUNT:-2}'
       AUTO_START: 'true'
       LOG_PATH: /app/logs/events.jsonl
+      ROOM_STORE_PATH: /app/data/rooms.json
     volumes:
       - ./logs:/app/logs
+      # User-created room entries survive container recreation. Generation
+      # state does not; restored rooms return as STOPPED.
+      - ./data:/app/data

@@ -34,7 +34,8 @@ base["workers"] = []
 base.update(worker_startup_timeout_s=args.worker_startup_timeout,
             pipeline_ready_timeout_s=args.pipeline_ready_timeout,
             first_frame_timeout_s=args.first_frame_timeout)
-services = {"hub": {"build": {"context": ".", "args": {"NODE_IMAGE": args.node_image}}, "image": "longlive-rooms:0.1.0", "init": True, "restart": "unless-stopped", "ports": [f"127.0.0.1:{args.port}:8080"], "environment": {"WORKER_CONFIG_PATH": "/app/configs/workers.local.yaml", "LOG_PATH": "/app/logs/events.jsonl"}, "volumes": ["./configs/workers.local.yaml:/app/configs/workers.local.yaml:ro", "./logs:/app/logs"], "depends_on": {}}}
+services = {"hub": {"build": {"context": ".", "args": {"NODE_IMAGE": args.node_image}}, "image": "longlive-rooms:0.1.0", "init": True, "restart": "unless-stopped", "ports": [f"127.0.0.1:{args.port}:8080"], "environment": {"WORKER_CONFIG_PATH": "/app/configs/workers.local.yaml", "LOG_PATH": "/app/logs/events.jsonl", "ROOM_STORE_PATH": "/app/data/rooms.json"}, "volumes": ["./configs/workers.local.yaml:/app/configs/workers.local.yaml:ro", "./logs:/app/logs", "./data:/app/data"], "depends_on": {}}}
+Path("data").mkdir(parents=True, exist_ok=True)
 for i, gpu in enumerate(ids):
     name = f"worker-{i+1}"
     Path("logs", name).mkdir(parents=True, exist_ok=True)

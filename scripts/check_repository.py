@@ -6,7 +6,7 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-BLOCKED_DIRS = {'.venv', 'node_modules', 'models', 'checkpoints', 'cache', 'runtime', 'vendor', 'logs', 'artifacts', 'releases', '.aws', '.codex', '.agents'}
+BLOCKED_DIRS = {'.venv', 'node_modules', 'models', 'checkpoints', 'cache', 'runtime', 'vendor', 'logs', 'data', 'artifacts', 'releases', '.aws', '.codex', '.agents'}
 BLOCKED_SUFFIXES = {'.pt', '.pth', '.safetensors', '.ckpt', '.pem', '.key', '.log', '.pid', '.tar', '.zip', '.mp4', '.webm'}
 PATTERNS = {
     'private key': re.compile(rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----'),

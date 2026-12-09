@@ -64,6 +64,10 @@ class Settings(BaseModel):
     history_limit: int = Field(default=150, ge=1, le=1000)
     max_rooms: int = Field(default=100, ge=1, le=10000)
     static_dir: str = "dist"
+    # Directory entry persistence for rooms created through the API. Direct
+    # Settings() construction (tests) keeps it disabled; load_settings enables
+    # data/rooms.json unless ROOM_STORE_PATH overrides it.
+    room_store_path: str | None = None
     log_path: str | None = None
     allowed_origins: list[str] = Field(default_factory=lambda: ["http://localhost:5173", "http://127.0.0.1:5173"])
 
@@ -110,5 +114,10 @@ def load_settings() -> Settings:
         settings.active_limit = int(os.environ["SESSION_ACTIVE_LIMIT"]) if os.environ["SESSION_ACTIVE_LIMIT"].strip() else None
     if "AUTO_START" in os.environ:
         settings.auto_start = os.environ["AUTO_START"].lower() == "true"
+    if "ROOM_STORE_PATH" in os.environ:
+        # An explicitly empty value disables persistence.
+        settings.room_store_path = os.environ["ROOM_STORE_PATH"].strip() or None
+    elif not settings.room_store_path:
+        settings.room_store_path = "data/rooms.json"
     settings.log_path = os.getenv("LOG_PATH", settings.log_path)
     return Settings.model_validate(settings.model_dump())

@@ -3,3 +3,23 @@
 
 .chat-message p,.composer textarea,.room-item strong,.composer-footer button,.quiet-button{font-size:14px}.message-name,.card-label{font-size:14px}.message-status,.message-time,.composer-footer>span,#char-count{font-size:12px}
 .chat-heading,.chat-notice,.composer{flex-shrink:0}.messages{min-height:80px}@media(max-width:640px){.chat-panel{height:540px;min-height:540px}}
+
+/* Member B: room directory persistence and generation-resource overview */
+.capacity-note{display:block;margin-top:8px;line-height:1.6;color:#8b879c}
+.capacity-note[data-tone="warn"]{color:#e8a8b4}
+.capacity-note[data-tone="notice"]{color:#d8bf8e}
+.capacity-note[data-tone="ok"]{color:#8eb6a3}
+.resource-details{margin-top:10px;border-top:1px solid #2a2632;padding-top:8px}
+.resource-details summary{cursor:pointer;font-size:12px;color:#a99fba;display:flex;justify-content:space-between;gap:8px}
+.resource-details summary::-webkit-details-marker{display:none}
+.resource-details summary:before{content:"▸";margin-right:6px}
+.resource-details[open] summary:before{content:"▾"}
+#resource-slots{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:11px;max-height:180px;overflow:auto}
+#resource-slots li{display:flex;justify-content:space-between;gap:8px;line-height:1.5}
+#resource-slots b{font-weight:500;color:#b7adc6;white-space:nowrap}
+#resource-slots span{color:#777182;text-align:right;overflow-wrap:anywhere}
+#resource-slots li[data-state="BUSY"] b{color:#8eb6a3}
+#resource-slots li[data-state="RESETTING"] b{color:#d8bf8e}
+#resource-slots li[data-state="QUARANTINED"] b{color:#e898a0}
+.saved-tag{margin-left:6px;padding:0 5px;border:1px solid #3a3344;border-radius:4px;color:#a99fba;font-size:10px;line-height:1.5}
+.new-room.blocked{opacity:.55}

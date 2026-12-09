@@ -43,11 +43,23 @@ class RoomView(BaseModel):
     first_frame_ms: float | None
     error: str | None
     prompt_seq: int
+    persisted: bool = False
 
 
 class RoomList(BaseModel):
     items: list[RoomView]
     next_cursor: str | None
+
+
+class WorkerSlot(BaseModel):
+    id: str
+    state: str
+    room_id: str | None = None
+    room_name: str | None = None
+    # Machine-readable reason for a QUARANTINED slot (for example
+    # reset_unverified or startup_probe_failed). Never a worker address.
+    reason: str | None = None
+    state_s: float | None = None
 
 
 class Capacity(BaseModel):
@@ -56,8 +68,12 @@ class Capacity(BaseModel):
     reserved_sessions: int
     resetting_slots: int
     quarantined_slots: int
+    free_slots: int
     available_slots: int
     effective_limit: int
+    # Explains why no new room can start. None when available_slots > 0.
+    reject_reason: str | None = None
+    slots: list[WorkerSlot] = Field(default_factory=list)
     policy: str = "reject"
 
 

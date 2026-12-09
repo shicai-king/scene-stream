@@ -56,4 +56,4 @@ docker compose -f compose.scope.local.yaml down
 
 只停止本项目。hub 不挂载 Docker socket，supervisor 仅管理自己创建的子进程。容器 stdout 使用每份 10 MB、最多 3 份的日志轮转；`logs/` 中的应用事件日志独立保存，由部署者按需清理。
 
-完整镜像不含权重。`models/` 与 `logs/` 通过目录挂载持久保存；下载先于启动，Worker 以离线模型模式运行。只对 hub 发布 `127.0.0.1` 端口，Scope 和控制端口保持在 Compose 内部网络。
+完整镜像不含权重。`models/`、`logs/` 与 `data/` 通过目录挂载持久保存；下载先于启动，Worker 以离线模型模式运行。`data/rooms.json` 只保存网页创建的房间目录和创建幂等记录，可能含用户输入的提示词，不进入 Git。只对 hub 发布 `127.0.0.1` 端口，Scope 和控制端口保持在 Compose 内部网络。
