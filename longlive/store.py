@@ -1,0 +1,108 @@
+"""Durable directory of user-created rooms.
+
+Only the room entry is persisted: ID, display name, color and the initial
+prompt. Generation state, viewers, prompts and video frames stay in memory and
+are intentionally *not* restored. Writes are atomic and best-effort; losing the
+store must never prevent the service from starting.
+"""
+from __future__ import annotations
+
+from collections import OrderedDict
+import json
+import os
+from pathlib import Path
+import tempfile
+
+from .config import RoomConfig
+from .schemas import CreateRoom
+
+STORE_VERSION = 1
+
+
+class RoomStore:
+    def __init__(self, path: str | None, log=None):
+        self.path = Path(path) if path else None
+        self.log = log
+        self.warning: str | None = None
+
+    @property
+    def enabled(self) -> bool:
+        return self.path is not None
+
+    def load(self) -> tuple[list[RoomConfig], OrderedDict]:
+        """Return valid saved rooms and create-key mappings.
+
+        A missing file is normal. A corrupt or unreadable file is reported and
+        treated as empty so a bad store cannot stop the room service.
+        """
+        if self.path is None:
+            return [], OrderedDict()
+        try:
+            data = json.loads(self.path.read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            return [], OrderedDict()
+        except (OSError, ValueError) as exc:
+            self._warn(f"房间目录读取失败，已按空目录启动：{type(exc).__name__}: {exc}")
+            return [], OrderedDict()
+        if not isinstance(data, dict) or data.get("version") != STORE_VERSION:
+            self._warn("房间目录版本或格式不支持，已按空目录启动")
+            return [], OrderedDict()
+
+        rooms: list[RoomConfig] = []
+        seen: set[str] = set()
+        for item in data.get("rooms") or []:
+            try:
+                room = RoomConfig(**(item if isinstance(item, dict) else {}))
+            except (TypeError, ValueError):
+                self._warn("忽略房间目录中的无效条目")
+                continue
+            if room.id in seen:
+                continue
+            seen.add(room.id)
+            rooms.append(room)
+
+        keys: OrderedDict = OrderedDict()
+        for item in data.get("create_keys") or []:
+            try:
+                key, body, room_id = item["key"], item["body"], item["room_id"]
+                if not isinstance(key, str) or not 1 <= len(key) <= 128 or room_id not in seen:
+                    continue
+                validated = CreateRoom(**body).model_dump()
+            except (KeyError, TypeError, ValueError):
+                self._warn("忽略房间目录中的无效创建幂等记录")
+                continue
+            keys[key] = (validated, room_id)
+        return rooms, keys
+
+    def save(self, rooms: list[RoomConfig], create_keys: OrderedDict) -> bool:
+        if self.path is None:
+            return True
+        payload = {
+            "version": STORE_VERSION,
+            "rooms": [room.model_dump() for room in rooms],
+            "create_keys": [{"key": key, "body": body, "room_id": room_id}
+                            for key, (body, room_id) in create_keys.items()],
+        }
+        tmp = None
+        try:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            fd, tmp = tempfile.mkstemp(prefix=f".{self.path.name}.", suffix=".tmp", dir=self.path.parent)
+            with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                json.dump(payload, handle, ensure_ascii=False, separators=(",", ":"))
+                handle.flush()
+                os.fsync(handle.fileno())
+            os.replace(tmp, self.path)
+            return True
+        except OSError as exc:
+            if tmp:
+                try:
+                    os.unlink(tmp)
+                except OSError:
+                    pass
+            self._warn(f"房间目录保存失败：{type(exc).__name__}: {exc}")
+            return False
+
+    def _warn(self, message: str):
+        self.warning = message
+        if self.log:
+            self.log.emit("room_store_unavailable", path=str(self.path), error=message)

@@ -3,7 +3,7 @@ import struct
 import json
 import pytest
 
-from longlive.config import Settings, WorkerConfig
+from longlive.config import RoomConfig, Settings, WorkerConfig
 from longlive.manager import RoomManager
 from longlive.schemas import ApiError, CreateRoom, PromptRequest
 
@@ -145,4 +145,86 @@ async def test_prompt_expiry_and_global_capacity_limit():
     message = await manager.accept_prompt(room.config.id, PromptRequest(client_id="test", message_id="test", text="late"))
     await settle(lambda: message.status == "expired")
     assert room.source.sent == []
+    await manager.shutdown()
+
+
+async def test_capacity_explains_reclaim_quarantine_and_reuse():
+    config = settings(2)
+    config.workers[0].fail_reset = True
+    manager = RoomManager(config, FakeSource)
+    a = await create_live(manager, "a")
+    b = await create_live(manager, "b")
+
+    full = manager.capacity()
+    assert full.active_sessions == 2 and full.free_slots == 0 and full.available_slots == 0
+    assert full.reject_reason == "ALL_IN_USE"
+    assert {(slot.state, slot.room_name) for slot in full.slots} == {("BUSY", "a"), ("BUSY", "b")}
+
+    await manager.stop(a.config.id)
+    reclaiming = manager.capacity()
+    assert reclaiming.resetting_slots == 1 and reclaiming.reject_reason == "RECLAIMING"
+    assert any(slot.state == "RESETTING" and slot.room_name == "a" and slot.state_s is not None
+               for slot in reclaiming.slots)
+    await settle(lambda: a.state == "FAILED")
+
+    degraded = manager.capacity()
+    assert b.state == "LIVE" and degraded.active_sessions == 1
+    assert degraded.quarantined_slots == 1 and degraded.available_slots == 0
+    assert degraded.reject_reason == "DEGRADED"
+    quarantined = next(slot for slot in degraded.slots if slot.state == "QUARANTINED")
+    assert quarantined.reason == "reset_unverified" and quarantined.room_name is None
+
+    # A safe stop releases a different worker for reuse; one room's failure
+    # does not stop the other room or consume its slot.
+    await manager.stop(b.config.id)
+    await settle(lambda: b.state == "STOPPED")
+    assert manager.capacity().available_slots == 1 and manager.capacity().reject_reason is None
+    c = await create_live(manager, "c")
+    assert c.state == "LIVE" and manager.capacity().active_sessions == 1
+    assert next(slot for slot in manager.capacity().slots if slot.room_id == c.config.id).state == "BUSY"
+    await manager.shutdown()
+
+
+async def test_saved_room_directory_restores_but_not_generation(tmp_path):
+    path = tmp_path / "rooms.json"
+    config = Settings(
+        workers=[WorkerConfig(id=f"w-{i}") for i in range(2)],
+        rooms=[RoomConfig(id="default", name="默认房间", initial_prompt="default scene")],
+        auto_start=True, room_store_path=str(path), prompt_interval_s=.025,
+    )
+    manager = RoomManager(config, FakeSource)
+    await manager.startup()
+    try:
+        saved, created = await manager.create(CreateRoom(name="保存的房间", initial_prompt="persisted scene"), "save-1")
+        assert created
+        await settle(lambda: manager.room(saved.id).state == "LIVE")
+        assert path.is_file()
+    finally:
+        await manager.shutdown()
+
+    restarted = RoomManager(config, FakeSource)
+    await restarted.startup()
+    try:
+        restored = restarted.room(saved.id)
+        assert restored.persisted and restored.state == "STOPPED"
+        assert restored.config.name == "保存的房间" and restored.config.initial_prompt == "persisted scene"
+        # Only configured rooms auto-start; a restored entry never implies that
+        # the previous video generation state survived the restart.
+        await settle(lambda: restarted.room("default").state == "LIVE")
+        replay, created_again = await restarted.create(CreateRoom(name="保存的房间", initial_prompt="persisted scene"), "save-1")
+        assert not created_again and replay.id == saved.id
+        await restarted.start(saved.id)
+        await settle(lambda: restarted.room(saved.id).state == "LIVE")
+    finally:
+        await restarted.shutdown()
+
+
+async def test_corrupt_room_store_does_not_block_service(tmp_path):
+    path = tmp_path / "rooms.json"
+    path.write_text("{not json", encoding="utf-8")
+    manager = RoomManager(settings(1, room_store_path=str(path)), FakeSource)
+    assert manager.rooms == {} and manager.store.warning
+    view, _ = await manager.create(CreateRoom(name="after-corrupt", initial_prompt="scene"), "key")
+    assert manager.room(view.id).state in {"STARTING", "LIVE"}
+    assert "after-corrupt" in path.read_text(encoding="utf-8")
     await manager.shutdown()

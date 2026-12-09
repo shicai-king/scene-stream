@@ -12,7 +12,8 @@ import httpx
 from .config import RoomConfig, Settings, WorkerConfig
 from .eventlog import EventLog, utc_now
 from .media import make_source
-from .schemas import ApiError, Capacity, CreateRoom, PromptRequest, PromptView, RoomView
+from .schemas import ApiError, Capacity, CreateRoom, PromptRequest, PromptView, RoomView, WorkerSlot
+from .store import RoomStore
 
 
 @dataclass
@@ -20,6 +21,8 @@ class Worker:
     config: WorkerConfig
     state: str = "FREE"
     room_id: str | None = None
+    reason: str | None = None
+    since: float = field(default_factory=time.monotonic)
 
 
 @dataclass
@@ -59,6 +62,7 @@ class Room:
     last_frame_time: float = 0
     error: str | None = None
     backend: str | None = None
+    persisted: bool = False
 
 
 class RoomManager:
@@ -66,12 +70,32 @@ class RoomManager:
         self.settings = settings
         self.log = EventLog(settings.log_path)
         self.workers = [Worker(w) for w in settings.workers]
+        self.configured_room_ids = [r.id for r in settings.rooms]
         self.rooms = {r.id: Room(r, current_prompt=r.initial_prompt) for r in settings.rooms}
         self.lock = asyncio.Lock()
+        self.store = RoomStore(settings.room_store_path, self.log)
+        self.restored_rooms = 0
+        stored_rooms, stored_keys = self.store.load()
+        for room in stored_rooms:
+            if room.id in self.rooms:
+                continue
+            if len(self.rooms) >= settings.max_rooms:
+                self.log.emit("room_restore_skipped", room_id=room.id, reason="room_limit")
+                break
+            self.rooms[room.id] = Room(room, current_prompt=room.initial_prompt, persisted=True)
+            self.restored_rooms += 1
         self.create_keys: OrderedDict = OrderedDict()
+        for key, value in stored_keys.items():
+            if value[1] in self.rooms and self.rooms[value[1]].persisted:
+                self.create_keys[key] = value
         self.source_factory = source_factory
         self.shutting_down = False
         self.monitor: asyncio.Task | None = None
+
+    def _set_worker(self, worker: Worker, state: str, reason: str | None = None):
+        if worker.state != state:
+            worker.since = time.monotonic()
+        worker.state, worker.reason = state, reason
 
     async def startup(self):
         async with httpx.AsyncClient(timeout=5, trust_env=False) as client:
@@ -82,16 +106,34 @@ class RoomManager:
                         if worker.config.control_endpoint:
                             (await client.get(worker.config.control_endpoint.rstrip("/") + "/healthz")).raise_for_status()
                     except httpx.HTTPError as exc:
-                        worker.state = "QUARANTINED"
+                        self._set_worker(worker, "QUARANTINED", "startup_probe_failed")
                         self.log.emit("worker_startup_probe_failed", worker_id=worker.config.id, error=str(exc))
         self.monitor = asyncio.create_task(self._monitor())
+        # auto_start applies to configured rooms only. Restored rooms keep their
+        # directory entry but return as STOPPED so a restart does not silently
+        # consume generation slots or imply that old generation state survived.
         if self.settings.auto_start:
-            for room_id in self.rooms:
+            for room_id in self.configured_room_ids:
                 try:
                     await self.start(room_id)
                 except ApiError as exc:
                     self.rooms[room_id].error = exc.message
-        self.log.emit("manager_started", workers=len(self.workers), rooms=len(self.rooms))
+        self.log.emit("manager_started", workers=len(self.workers), rooms=len(self.rooms),
+                      configured_rooms=len(self.configured_room_ids), restored_rooms=self.restored_rooms,
+                      room_store=str(self.store.path) if self.store.enabled else None,
+                      room_store_warning=self.store.warning)
+
+    def _persist(self):
+        """Best-effort save of the user-created room directory.
+
+        A failed write is logged but does not roll back an already-accepted
+        create; generation and the in-memory directory keep working.
+        """
+        if not self.store.enabled:
+            return
+        rooms = [room.config for room in self.rooms.values() if room.persisted]
+        if not self.store.save(rooms, self.create_keys):
+            self.log.emit("room_store_save_failed", path=str(self.store.path), rooms=len(rooms))
 
     def room(self, room_id: str) -> Room:
         if room_id not in self.rooms:
@@ -104,22 +146,63 @@ class RoomManager:
                         state=room.state, backend=room.backend, viewers=len(room.viewers),
                         frame_seq=room.frame_seq, source_frames=room.source_frames,
                         source_fps=room.source_fps, first_frame_ms=room.first_frame_ms,
-                        error=room.error, prompt_seq=room.sequence)
+                        error=room.error, prompt_seq=room.sequence, persisted=room.persisted)
+
+    def _reject_reason(self, available: int, states: list[str]) -> str | None:
+        free, resetting, quarantined = states.count("FREE"), states.count("RESETTING"), states.count("QUARANTINED")
+        busy = states.count("BUSY") + states.count("RESERVED")
+        if self.shutting_down:
+            return "SHUTTING_DOWN"
+        if available > 0:
+            return None
+        if not states:
+            return "NO_WORKERS"
+        if free > 0:
+            return "GENERATION_LIMIT"
+        if quarantined == len(states):
+            return "ALL_QUARANTINED"
+        if resetting:
+            return "RECLAIMING"
+        if quarantined:
+            return "DEGRADED"
+        if busy:
+            return "ALL_IN_USE"
+        return "NO_CAPACITY"
 
     def capacity(self) -> Capacity:
         states = [w.state for w in self.workers]
         active, reserved = states.count("BUSY"), states.count("RESERVED")
+        resetting, quarantined, free = states.count("RESETTING"), states.count("QUARANTINED"), states.count("FREE")
         healthy = sum(s in {"FREE", "RESERVED", "BUSY"} for s in states)
         limit = min(healthy, self.settings.active_limit or healthy)
+        available = max(0, min(free, limit - active - reserved))
+        slots = [WorkerSlot(id=w.config.id, state=w.state, room_id=w.room_id,
+                            room_name=self.rooms[w.room_id].config.name if w.room_id in self.rooms else None,
+                            reason=w.reason, state_s=round(time.monotonic() - w.since, 1))
+                 for w in self.workers]
         return Capacity(total_slots=healthy, active_sessions=active, reserved_sessions=reserved,
-                        resetting_slots=states.count("RESETTING"), quarantined_slots=states.count("QUARANTINED"),
-                        available_slots=max(0, min(states.count("FREE"), limit - active - reserved)), effective_limit=limit)
+                        resetting_slots=resetting, quarantined_slots=quarantined, free_slots=free,
+                        available_slots=available, effective_limit=limit,
+                        reject_reason=self._reject_reason(available, states), slots=slots)
+
+    def _allocation_message(self, reason: str | None) -> str:
+        return {
+            "SHUTTING_DOWN": "服务正在关闭，暂时不能开播",
+            "NO_WORKERS": "没有配置生成实例，暂时不能开播",
+            "GENERATION_LIMIT": "已达到配置的并发生成上限，现有直播间仍可加入",
+            "ALL_QUARANTINED": "生成资源因清理未通过验证被隔离，暂不可用，请检查部署日志",
+            "RECLAIMING": "生成资源正在回收，验证完成后自动释放，请稍后再试",
+            "DEGRADED": "部分生成资源因故障被隔离，当前没有空闲资源，可先停止一个直播间",
+            "ALL_IN_USE": "现有生成资源都在使用中，可先停止一个直播间再开播",
+        }.get(reason, "生成资源已满，现有直播间仍可加入")
 
     def _allocate(self, room: Room):
-        if self.shutting_down or self.capacity().available_slots <= 0:
-            raise ApiError(429, "NO_CAPACITY", "生成资源已满，现有直播间仍可加入")
+        capacity = self.capacity()
+        if self.shutting_down or capacity.available_slots <= 0:
+            raise ApiError(429, "NO_CAPACITY", self._allocation_message(capacity.reject_reason))
         worker = next(w for w in self.workers if w.state == "FREE")
-        worker.state, worker.room_id = "RESERVED", room.config.id
+        self._set_worker(worker, "RESERVED")
+        worker.room_id = room.config.id
         room.worker, room.state, room.backend = worker, "STARTING", worker.config.backend
         room.error, room.first_frame_ms = None, None
         room.frame_seq, room.source_frames, room.source_fps = 0, 0, 0
@@ -149,13 +232,16 @@ class RoomManager:
             if len(self.rooms) >= self.settings.max_rooms:
                 raise ApiError(429, "ROOM_LIMIT", "房间目录已达配置上限")
             room_id = "room-" + uuid.uuid4().hex[:12]
-            room = Room(RoomConfig(id=room_id, name=request.name, initial_prompt=request.initial_prompt), current_prompt=request.initial_prompt)
+            room = Room(RoomConfig(id=room_id, name=request.name, initial_prompt=request.initial_prompt),
+                        current_prompt=request.initial_prompt, persisted=True)
             self._allocate(room)
             self.rooms[room_id] = room
             self.create_keys[key] = (body, room_id)
             if len(self.create_keys) > 4096:
                 self.create_keys.popitem(last=False)
-            self.log.emit("room_created", room_id=room_id, worker_id=room.worker.config.id)
+            self._persist()
+            self.log.emit("room_created", room_id=room_id, worker_id=room.worker.config.id,
+                          persisted=self.store.enabled)
             return self.view(room), True
 
     async def _run(self, room: Room, worker: Worker):
@@ -189,7 +275,8 @@ class RoomManager:
             async with self.lock:
                 if room.state != "STARTING" or room.source is not source:
                     return
-                room.state, worker.state = "LIVE", "BUSY"
+                room.state = "LIVE"
+                self._set_worker(worker, "BUSY")
                 room.prompt_task = asyncio.create_task(self._deliver(room))
                 self._event(room, "room_state", {"room": self.view(room).model_dump()})
                 self.log.emit("room_live", room_id=room.config.id, worker_id=worker.config.id, backend=worker.config.backend)
@@ -292,7 +379,7 @@ class RoomManager:
                 return self.view(room)
             room.state = "CLOSING"
             if room.worker:
-                room.worker.state = "RESETTING"
+                self._set_worker(room.worker, "RESETTING")
             room.close_task = asyncio.create_task(self._cleanup(room, failed))
             self._event(room, "room_state", {"room": self.view(room).model_dump()})
             return self.view(room)
@@ -316,14 +403,17 @@ class RoomManager:
             self.log.emit("worker_recovery_failed", room_id=room.config.id, error=f"{type(exc).__name__}: {exc}")
         async with self.lock:
             if worker:
-                worker.state = "FREE" if safe else "QUARANTINED"
+                self._set_worker(worker, "FREE" if safe else "QUARANTINED",
+                                 None if safe else "reset_unverified")
                 worker.room_id = None
             room.worker, room.source, room.last_frame = None, None, None
             room.state = "FAILED" if failed or not safe else "STOPPED"
             if not safe and not room.error:
-                room.error = "Worker state could not be safely reset; worker quarantined"
+                room.error = "生成资源清理未通过验证，已隔离对应实例；其他直播间不受影响。"
             self._event(room, "room_state", {"room": self.view(room).model_dump()})
-            self.log.emit("room_closed", room_id=room.config.id, state=room.state, worker_state=worker.state if worker else None)
+            self.log.emit("room_closed", room_id=room.config.id, state=room.state,
+                          worker_state=worker.state if worker else None,
+                          worker_reason=worker.reason if worker else None)
 
     async def _monitor(self):
         while True:
@@ -332,7 +422,7 @@ class RoomManager:
                 if room.state == "LIVE":
                     self.log.emit("stream_stats", room_id=room.config.id, source_frames=room.source_frames, source_fps=room.source_fps, relay_frames=room.frame_seq, viewers=len(room.viewers))
                     if time.monotonic() - room.last_frame_time > self.settings.media_stall_timeout_s:
-                        room.error = "Upstream media stopped producing frames"
+                        room.error = "上游画面停止产生新帧，正在回收生成资源。"
                         await self.stop(room.config.id, failed=True)
 
     async def shutdown(self):

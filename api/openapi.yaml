@@ -320,12 +320,25 @@ components:
         quarantined_slots:
           type: integer
           title: Quarantined Slots
+        free_slots:
+          type: integer
+          title: Free Slots
         available_slots:
           type: integer
           title: Available Slots
         effective_limit:
           type: integer
           title: Effective Limit
+        reject_reason:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Reject Reason
+        slots:
+          items:
+            $ref: '#/components/schemas/WorkerSlot'
+          type: array
+          title: Slots
         policy:
           type: string
           title: Policy
@@ -337,6 +350,7 @@ components:
       - reserved_sessions
       - resetting_slots
       - quarantined_slots
+      - free_slots
       - available_slots
       - effective_limit
       title: Capacity
@@ -506,6 +520,10 @@ components:
         prompt_seq:
           type: integer
           title: Prompt Seq
+        persisted:
+          type: boolean
+          title: Persisted
+          default: false
       type: object
       required:
       - id
@@ -544,3 +562,36 @@ components:
       - msg
       - type
       title: ValidationError
+    WorkerSlot:
+      properties:
+        id:
+          type: string
+          title: Id
+        state:
+          type: string
+          title: State
+        room_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Room Id
+        room_name:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Room Name
+        reason:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Reason
+        state_s:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: State S
+      type: object
+      required:
+      - id
+      - state
+      title: WorkerSlot

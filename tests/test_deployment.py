@@ -30,6 +30,8 @@ def test_deployment_isolation_and_overwrite_guard(tmp_path):
     mock = yaml.safe_load((ROOT / 'compose.yaml').read_text())
     assert mock['name'] != compose['name']
     assert compose['services']['hub']['ports'] == ['127.0.0.1:8080:8080']
+    assert compose['services']['hub']['environment']['ROOM_STORE_PATH'] == '/app/data/rooms.json'
+    assert './data:/app/data' in compose['services']['hub']['volumes']
     for i, gpu in enumerate(['1', '2'], 1):
         worker = compose['services'][f'worker-{i}']
         assert worker['deploy']['resources']['reservations']['devices'][0]['device_ids'] == [gpu]

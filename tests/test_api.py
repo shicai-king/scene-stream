@@ -101,5 +101,30 @@ async def test_cancelled_stream_releases_viewer():
         assert not manager.room(room.id).viewers
 
 
+def test_capacity_detail_and_saved_room_restore(tmp_path):
+    store = str(tmp_path / "rooms.json")
+    config = settings(1)
+    config.room_store_path = store
+    with TestClient(create_app(config, RoomManager(config, FakeSource))) as client:
+        room = client.post('/api/v1/rooms', json={'name': 'saved', 'initial_prompt': 'scene'},
+                           headers={'Idempotency-Key': 'saved-key'}).json()
+        assert room['persisted'] is True
+        wait_state(client, room['id'], 'LIVE')
+        capacity = client.get('/api/v1/capacity').json()
+        assert capacity['free_slots'] == 0 and capacity['reject_reason'] == 'ALL_IN_USE'
+        assert capacity['slots'][0]['state'] == 'BUSY'
+        assert capacity['slots'][0]['room_name'] == 'saved'
+
+    config = settings(1)
+    config.room_store_path = store
+    with TestClient(create_app(config, RoomManager(config, FakeSource))) as client:
+        items = client.get('/api/v1/rooms').json()['items']
+        assert len(items) == 1 and items[0]['id'] == room['id']
+        assert items[0]['state'] == 'STOPPED' and items[0]['persisted'] is True
+        replay = client.post('/api/v1/rooms', json={'name': 'saved', 'initial_prompt': 'scene'},
+                             headers={'Idempotency-Key': 'saved-key'})
+        assert replay.status_code == 200 and replay.json()['id'] == room['id']
+
+
 def test_exported_openapi_matches_service():
     assert yaml.safe_load(Path('api/openapi.yaml').read_text())==create_app().openapi()

@@ -10,6 +10,11 @@
 *.local.py
 *.local.sh
 configs/workers.yaml
+
+# Host-specific runner notes and build files (not portable to other machines)
+run.txt
+Dockerfile.local
+.local-build/
 .aws/
 .codex/
 .agents/
@@ -41,6 +46,8 @@ checkpoints/
 .cache/
 .runtime/
 logs/
+# Persisted room directory entries may contain user-entered prompts.
+data/
 results/raw/
 *.log
 *.pid
@@ -62,3 +69,5 @@ releases/
 *.zip
 .idea/
 .vscode/
+*.docx
+
