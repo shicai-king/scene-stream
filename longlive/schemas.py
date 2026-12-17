@@ -77,6 +77,42 @@ class Capacity(BaseModel):
     policy: str = "reject"
 
 
+class PromptMetrics(BaseModel):
+    accepted: int
+    sent: int
+    superseded: int
+    expired: int
+    failed: int
+    pending: int
+    send_latency_samples: int
+    send_latency_mean_ms: float | None
+    send_latency_p95_ms: float | None
+
+
+class RoomPerformance(BaseModel):
+    room_id: str
+    name: str
+    backend: str | None
+    state: str
+    viewers: int
+    source_fps: float | None
+    relay_fps: float | None
+    viewer_render_fps_mean: float | None
+    viewer_render_samples: int
+    relay_frames: int
+    first_frame_ms: float | None
+    prompts: PromptMetrics
+
+
+class PerformanceSnapshot(BaseModel):
+    sampled_at_utc: str
+    uptime_s: float
+    active_rooms: int
+    total_viewers: int
+    capacity: Capacity
+    rooms: list[RoomPerformance]
+
+
 class ApiError(Exception):
     def __init__(self, status: int, code: str, message: str):
         self.status = status

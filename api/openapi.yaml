@@ -78,6 +78,25 @@ paths:
           description: Invalid state or idempotency conflict
         '429':
           description: Capacity exhausted
+  /api/v1/metrics:
+    get:
+      summary: Metrics
+      operationId: metrics_api_v1_metrics_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PerformanceSnapshot'
+        '400':
+          description: Invalid request; error.code/message/request_id envelope
+        '404':
+          description: Room not found
+        '409':
+          description: Invalid state or idempotency conflict
+        '429':
+          description: Capacity exhausted
   /api/v1/rooms:
     get:
       summary: List Rooms
@@ -381,6 +400,81 @@ components:
           title: Detail
       type: object
       title: HTTPValidationError
+    PerformanceSnapshot:
+      properties:
+        sampled_at_utc:
+          type: string
+          title: Sampled At Utc
+        uptime_s:
+          type: number
+          title: Uptime S
+        active_rooms:
+          type: integer
+          title: Active Rooms
+        total_viewers:
+          type: integer
+          title: Total Viewers
+        capacity:
+          $ref: '#/components/schemas/Capacity'
+        rooms:
+          items:
+            $ref: '#/components/schemas/RoomPerformance'
+          type: array
+          title: Rooms
+      type: object
+      required:
+      - sampled_at_utc
+      - uptime_s
+      - active_rooms
+      - total_viewers
+      - capacity
+      - rooms
+      title: PerformanceSnapshot
+    PromptMetrics:
+      properties:
+        accepted:
+          type: integer
+          title: Accepted
+        sent:
+          type: integer
+          title: Sent
+        superseded:
+          type: integer
+          title: Superseded
+        expired:
+          type: integer
+          title: Expired
+        failed:
+          type: integer
+          title: Failed
+        pending:
+          type: integer
+          title: Pending
+        send_latency_samples:
+          type: integer
+          title: Send Latency Samples
+        send_latency_mean_ms:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Send Latency Mean Ms
+        send_latency_p95_ms:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Send Latency P95 Ms
+      type: object
+      required:
+      - accepted
+      - sent
+      - superseded
+      - expired
+      - failed
+      - pending
+      - send_latency_samples
+      - send_latency_mean_ms
+      - send_latency_p95_ms
+      title: PromptMetrics
     PromptRequest:
       properties:
         client_id:
@@ -470,6 +564,68 @@ components:
       - items
       - next_cursor
       title: RoomList
+    RoomPerformance:
+      properties:
+        room_id:
+          type: string
+          title: Room Id
+        name:
+          type: string
+          title: Name
+        backend:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Backend
+        state:
+          type: string
+          title: State
+        viewers:
+          type: integer
+          title: Viewers
+        source_fps:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Source Fps
+        relay_fps:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Relay Fps
+        viewer_render_fps_mean:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: Viewer Render Fps Mean
+        viewer_render_samples:
+          type: integer
+          title: Viewer Render Samples
+        relay_frames:
+          type: integer
+          title: Relay Frames
+        first_frame_ms:
+          anyOf:
+          - type: number
+          - type: 'null'
+          title: First Frame Ms
+        prompts:
+          $ref: '#/components/schemas/PromptMetrics'
+      type: object
+      required:
+      - room_id
+      - name
+      - backend
+      - state
+      - viewers
+      - source_fps
+      - relay_fps
+      - viewer_render_fps_mean
+      - viewer_render_samples
+      - relay_frames
+      - first_frame_ms
+      - prompts
+      title: RoomPerformance
     RoomView:
       properties:
         id:

@@ -1,12 +1,13 @@
 import './style.css';
+import './studio.css';
 
-type Room = {id:string;name:string;color:string;state:string;backend:string|null;viewers:number;current_prompt:string;frame_seq:number;source_frames:number;source_fps:number;first_frame_ms:number|null;error:string|null;prompt_seq:number;persisted:boolean};
-type Prompt = {id:string;seq:number;nickname:string;text:string;status:string;accepted_at:string;sent_at:string|null};
-type FrameMeta = {room_id:string;frame_seq:number;source_frames:number;source_fps:number;width:number;height:number};
-type Slot = {id:string;state:string;room_id:string|null;room_name:string|null;reason:string|null;state_s:number|null};
-type CapacityInfo = {total_slots:number;active_sessions:number;reserved_sessions:number;resetting_slots:number;quarantined_slots:number;free_slots:number;available_slots:number;effective_limit:number;reject_reason:string|null;slots:Slot[]};
+import {type Room,type Prompt,type CapacityInfo,stateLabels,statusLabels,streamUrl,parseFrame} from './shared';
+import {MonitorPanel} from './monitor';
+import {RoomWall} from './wall';
+import {CanvasCapture} from './recording';
+import {MediaLibrary} from './media-library';
+
 const el = <T extends HTMLElement=HTMLElement>(id:string) => document.getElementById(id) as T;
-const stateLabels:Record<string,string> = {LIVE:'直播中',STARTING:'准备画面中',STOPPED:'未开播',CLOSING:'正在回收资源',FAILED:'连接异常'};
 const slotLabels:Record<string,string> = {FREE:'可用',RESERVED:'准备中',BUSY:'生成中',RESETTING:'回收中',QUARANTINED:'已隔离'};
 const quarantineLabels:Record<string,string> = {reset_unverified:'清理未通过验证',startup_probe_failed:'启动健康检查失败'};
 const rejectLabels:Record<string,string> = {
@@ -14,11 +15,10 @@ const rejectLabels:Record<string,string> = {
   ALL_QUARANTINED:'生成资源因清理失败被隔离，需要人工检查。',DEGRADED:'部分生成资源因故障被隔离，当前没有空闲资源。',
   GENERATION_LIMIT:'已达到配置的并发生成上限。',SHUTTING_DOWN:'服务正在关闭。',NO_WORKERS:'当前没有配置生成实例。',NO_CAPACITY:'当前没有可用的生成资源。'
 };
-const statusLabels:Record<string,string> = {accepted:'已提交',superseded:'已被更新的想法替代',sent:'已投递',expired:'已过期',failed:'投递失败'};
 const statusExplanations:Record<string,string> = {
   accepted:'已进入房间队列，等待发送给生成服务。',
   superseded:'这条尚未发送的提示词已被更新的想法替代。',
-  sent:'已发送给生成服务。画面会随生成进度逐步响应。',
+  sent:'已发送给生成服务，不代表视觉变化。画面会随生成进度逐步响应。',
   expired:'等待发送时已过期，没有发送给生成服务。',
   failed:'发送给生成服务失败。'
 };
@@ -29,12 +29,19 @@ let rooms:Room[] = [], activeRoom:string|null = null, socket:WebSocket|null = nu
 let heartbeat:ReturnType<typeof setInterval>|null = null, reconnect:ReturnType<typeof setTimeout>|null = null;
 let streamGeneration = 0, connectedAt = 0, firstFrameMs:number|null = null, renderedFrames = 0;
 let latestFrame:ArrayBuffer|null = null, decoding = false, danmakuEnabled = true, danmakuLane = 0;
-let availableSlots = 0, capacity:CapacityInfo|null = null, submitting = false, toastTimer:ReturnType<typeof setTimeout>;
+let availableSlots = 0, capacity:CapacityInfo|null = null, submitting = false, toggling=false, toastTimer:ReturnType<typeof setTimeout>;
+let page:'live'|'wall'|'monitor'|'library'='live', refreshing=false;
 let pendingRequest:{roomId:string;payload:{client_id:string;message_id:string;nickname:string;text:string}}|null = null;
 const messages = new Map<string,HTMLElement>();
+const thumbnails=new Map<string,string>();
+let lastThumbnailAt=0,roomSignature='';
 const canvas = el<HTMLCanvasElement>('video-canvas'), context = canvas.getContext('2d')!;
 const input = el<HTMLTextAreaElement>('prompt-input');
 el('nickname-label').textContent = nickname;
+const capture=new CanvasCapture(canvas,toast);
+const monitor=new MonitorPanel();
+const library=new MediaLibrary(toast);
+const wall=new RoomWall(()=>({clientId,nickname}),id=>selectRoom(id),toast);
 
 function toast(message:string){el('toast').textContent=message;el('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el('toast').hidden=true,4500);}
 async function api<T>(path:string,init?:RequestInit):Promise<T>{
@@ -44,17 +51,24 @@ async function api<T>(path:string,init?:RequestInit):Promise<T>{
   return data as T;
 }
 function renderRooms(){
-  const list=el('room-list'); list.replaceChildren();
-  for(const room of rooms){
+  const list=el('room-list'),q=el<HTMLInputElement>('room-search').value.trim().toLowerCase(),filter=el<HTMLSelectElement>('room-filter').value;
+  const visible=rooms.filter(r=>r.name.toLowerCase().includes(q)&&(filter==='all'||(filter==='other'?!['LIVE','STOPPED'].includes(r.state):r.state===filter)));
+  el('room-total').textContent=String(rooms.length);
+  const signature=JSON.stringify([activeRoom,q,filter,visible.map(r=>[r.id,r.name,r.color,r.state,r.persisted,r.viewers,thumbnails.get(r.id)])]);
+  if(signature===roomSignature)return;roomSignature=signature;const focused=document.activeElement instanceof HTMLElement?document.activeElement.dataset.roomId:null;list.replaceChildren();
+  if(!visible.length){const empty=document.createElement('p');empty.className='room-empty';empty.textContent=rooms.length?'没有匹配的直播间':'暂无直播间';list.append(empty);}
+  for(const room of visible){
     const button=document.createElement('button');button.className=`room-item${room.id===activeRoom?' active':''}`;button.dataset.roomId=room.id;button.setAttribute('aria-current',room.id===activeRoom?'true':'false');
-    const thumb=document.createElement('span');thumb.className='room-thumb';thumb.style.setProperty('--room-color',room.color);thumb.textContent='✧';
+    const thumb=document.createElement('span');thumb.className='room-thumb';thumb.style.setProperty('--room-color',room.color);const preview=thumbnails.get(room.id);if(preview){const img=document.createElement('img');img.src=preview;img.alt='';thumb.append(img);}else thumb.textContent='▹';
     const detail=document.createElement('span'),name=document.createElement('strong'),meta=document.createElement('span'),dot=document.createElement('i');
     name.textContent=room.name;meta.className='room-meta';dot.className=`live-dot${room.state==='LIVE'?' on':''}`;meta.append(dot,document.createTextNode(stateLabels[room.state]||room.state));
     if(room.persisted){const saved=document.createElement('span');saved.className='saved-tag';saved.textContent='已保存';saved.title='房间名称与初始描述已保存，服务重启后仍会出现在列表中；视频生成状态不会恢复。';meta.append(saved);}
-    detail.append(name,meta);button.append(thumb,detail);button.onclick=()=>selectRoom(room.id);list.append(button);
+    const audience=document.createElement('span');audience.className='room-audience';audience.textContent=`${room.viewers} 人观看`;
+    detail.append(name,meta,audience);button.append(thumb,detail);button.onclick=()=>selectRoom(room.id);list.append(button);
   }
-  el('room-total').textContent=String(rooms.length);
+  if(focused)Array.from(list.querySelectorAll<HTMLButtonElement>('button')).find(b=>b.dataset.roomId===focused)?.focus({preventScroll:true});
 }
+el('room-search').oninput=renderRooms;el('room-filter').onchange=renderRooms;
 function updateRoom(room:Room){
   const at=rooms.findIndex(r=>r.id===room.id);if(at>=0)rooms[at]=room;else rooms.push(room);
   renderRooms();if(room.id!==activeRoom)return;
@@ -65,8 +79,9 @@ function updateRoom(room:Room){
   el('live-badge').textContent=stateLabels[room.state]||room.state;
   el('live-badge').classList.toggle('is-live',room.state==='LIVE');
   el('model-badge').textContent=room.backend==='mock'?'MOCK 测试画面':room.backend==='scope'?'AI LIVE':'';
-  const toggle=el<HTMLButtonElement>('room-toggle');toggle.disabled=room.state==='CLOSING'||room.state==='STARTING';toggle.textContent=room.state==='LIVE'?'停止直播':room.state==='FAILED'?'重新启动直播':room.state==='STARTING'?'准备中':room.state==='CLOSING'?'正在回收':'开始直播';
+  const toggle=el<HTMLButtonElement>('room-toggle');toggle.disabled=toggling||room.state==='CLOSING'||room.state==='STARTING';toggle.textContent=room.state==='LIVE'?'停止直播':room.state==='FAILED'?'重新启动直播':room.state==='STARTING'?'准备中':room.state==='CLOSING'?'正在回收':'开始直播';
   el<HTMLButtonElement>('send-prompt').disabled=room.state!=='LIVE'||submitting;
+  capture.setReady(room.state==='LIVE'&&renderedFrames>0&&socket?.readyState===WebSocket.OPEN,room.name,room.backend);
   const reclaiming=capacity?.slots.find(slot=>slot.room_id===room.id&&slot.state==='RESETTING');
   if(room.state==='STARTING'){
     el('stage-placeholder').hidden=false;el('placeholder-title').textContent='正在准备直播画面';
@@ -120,23 +135,28 @@ function renderCapacity(cap:CapacityInfo){
   button.title=availableSlots===0?`${resourceBlockedText()}你仍然可以加入已有直播间。`:'创建新的直播间';
 }
 async function refresh(){
+  if(refreshing)return;refreshing=true;
   try{
     const [listing,cap]=await Promise.all([api<{items:Room[]}>('/api/v1/rooms?limit=100'),api<CapacityInfo>('/api/v1/capacity')]);
-    rooms=listing.items;renderCapacity(cap);renderRooms();
-    if(activeRoom){const room=rooms.find(r=>r.id===activeRoom);if(room)updateRoom(room);}
-    else if(rooms.length){const saved=localStorage.getItem('longlive.room');selectRoom(rooms.some(r=>r.id===saved)?saved!:rooms[0].id);}
-  }catch{el('capacity-text').textContent='服务连接暂时中断';el('capacity-note').textContent='资源信息暂时不可用，正在重试。';el('capacity-note').dataset.tone='warn';}
+    rooms=listing.items;renderCapacity(cap);renderRooms();el('service-status').textContent='服务在线';el('service-status').dataset.tone='ok';
+    if(page==='wall')wall.update(rooms);
+    if(page==='live'&&activeRoom){const room=rooms.find(r=>r.id===activeRoom);if(room)updateRoom(room);}
+    else if(page==='live'&&rooms.length){const saved=localStorage.getItem('longlive.room');selectRoom(rooms.some(r=>r.id===saved)?saved!:rooms[0].id);}
+  }catch{el('service-status').textContent='连接中断';el('service-status').dataset.tone='warn';el('capacity-text').textContent='服务连接暂时中断';el('capacity-note').textContent='资源信息暂时不可用，正在重试。';el('capacity-note').dataset.tone='warn';}
+  finally{refreshing=false;}
 }
 function clearConnection(){
+  capture.setReady(false,rooms.find(r=>r.id===activeRoom)?.name||'room',null);
   if(heartbeat)clearInterval(heartbeat);if(reconnect)clearTimeout(reconnect);
   if(socket){socket.onclose=null;socket.close();socket=null;}
   heartbeat=null;reconnect=null;latestFrame=null;
   el<HTMLButtonElement>('retry-connection').hidden=true;
 }
 function selectRoom(id:string){
-  if(id===activeRoom)return;
+  if(page!=='live')setPage('live',false);
+  if(id===activeRoom&&socket)return;
   clearConnection();streamGeneration++;activeRoom=id;localStorage.setItem('longlive.room',id);
-  firstFrameMs=null;renderedFrames=0;messages.clear();el('messages').replaceChildren();el('danmaku-layer').replaceChildren();
+  firstFrameMs=null;renderedFrames=0;lastThumbnailAt=0;messages.clear();el('messages').replaceChildren();el('danmaku-layer').replaceChildren();
   context.clearRect(0,0,canvas.width,canvas.height);el('stage-placeholder').hidden=false;el('stream-fps').textContent='— fps';el('stream-latency').textContent='共享实时画面';
   const room=rooms.find(r=>r.id===id);if(room)updateRoom(room);connectStream(id,streamGeneration);
 }
@@ -144,33 +164,36 @@ function connectStream(id:string,generation:number){
   if(generation!==streamGeneration)return;
   connectedAt=performance.now();
   el('stream-status').textContent='正在连接直播画面';
-  const ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/api/v1/rooms/${encodeURIComponent(id)}/stream`);
+  const ws=new WebSocket(streamUrl(id));
   socket=ws;ws.binaryType='arraybuffer';
   const ping=()=>{if(ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify({type:'ping',client_time:performance.now(),rendered_frames:renderedFrames,first_frame_ms:firstFrameMs}));};
-  ws.onopen=()=>{el<HTMLButtonElement>('retry-connection').hidden=true;el('stream-status').textContent='已连接，等待画面';ping();heartbeat=setInterval(ping,5000);};
+  const valid=()=>generation===streamGeneration&&socket===ws&&page==='live';
+  const scheduleHeartbeat=(interval:number)=>{if(heartbeat)clearInterval(heartbeat);heartbeat=setInterval(ping,interval);};
+  ws.onopen=()=>{if(!valid())return;el<HTMLButtonElement>('retry-connection').hidden=true;el('stream-status').textContent='已连接，等待画面';ping();scheduleHeartbeat(5000);};
   ws.onmessage=(event)=>{
-    if(generation!==streamGeneration)return;
+    if(!valid())return;
     if(event.data instanceof ArrayBuffer){latestFrame=event.data;void drawLatest(generation);return;}
-    const data=JSON.parse(event.data);
+    let data;try{data=JSON.parse(event.data);}catch{return;}
     if(data.type==='snapshot'){
+      if(typeof data.heartbeat_interval_s==='number'&&data.heartbeat_interval_s>0)scheduleHeartbeat(data.heartbeat_interval_s*1000);
       messages.clear();el('messages').replaceChildren();updateRoom(data.room);for(const item of data.history)appendMessage(item,false);if(!data.history.length)showEmpty();
     }else if(data.type==='prompt'){appendMessage(data.prompt,true);el('message-count').textContent=`${data.prompt.seq} 条弹幕`;}
     else if(data.type==='prompt_status'){appendMessage(data.prompt,false);if(data.prompt.status==='sent')el('current-prompt').textContent=data.prompt.text;}
-    else if(data.type==='room_state'){updateRoom(data.room);if(data.room.state==='STARTING'){renderedFrames=0;firstFrameMs=null;connectedAt=performance.now();}}
+    else if(data.type==='room_state'){if(data.room.state==='STARTING'){renderedFrames=0;firstFrameMs=null;connectedAt=performance.now();}updateRoom(data.room);}
     else if(data.type==='viewers'){el('viewer-count').textContent=`${data.count} 人正在观看`;}
     else if(data.type==='pong'){if(data.room)updateRoom(data.room);}
     else if(data.type==='error'){el<HTMLButtonElement>('retry-connection').hidden=false;el('stream-status').textContent='房间连接遇到问题，可尝试重新连接';toast(data.message||'房间连接遇到问题，可稍后重试');}
   };
   ws.onclose=()=>{
-    if(generation!==streamGeneration)return;
-    if(heartbeat)clearInterval(heartbeat);heartbeat=null;el<HTMLButtonElement>('retry-connection').hidden=false;el('stream-status').textContent='画面连接断开，正在自动重试';
-    reconnect=setTimeout(()=>connectStream(id,generation),1800);
+    if(!valid())return;
+    clearConnection();streamGeneration++;const next=streamGeneration;renderedFrames=0;firstFrameMs=null;el<HTMLButtonElement>('retry-connection').hidden=false;el('stream-status').textContent='画面连接断开，正在自动重试';
+    reconnect=setTimeout(()=>connectStream(id,next),1800);
   };
-  ws.onerror=()=>{if(generation!==streamGeneration)return;el<HTMLButtonElement>('retry-connection').hidden=false;el('stream-status').textContent='连接遇到问题，正在恢复';};
+  ws.onerror=()=>{if(!valid())return;el<HTMLButtonElement>('retry-connection').hidden=false;el('stream-status').textContent='连接遇到问题，正在恢复';};
 }
 function retryConnection(){
   if(!activeRoom)return;
-  clearConnection();
+  clearConnection();streamGeneration++;renderedFrames=0;firstFrameMs=null;
   connectStream(activeRoom,streamGeneration);
 }
 async function drawLatest(generation:number){
@@ -179,21 +202,27 @@ async function drawLatest(generation:number){
   try{
     while(latestFrame && generation===streamGeneration){
       const packet=latestFrame;latestFrame=null;
-      const size=new DataView(packet).getUint32(0);
-      const meta=JSON.parse(new TextDecoder().decode(new Uint8Array(packet,4,size))) as FrameMeta;
+      const {meta,image}=parseFrame(packet);
       if(meta.room_id!==activeRoom)continue;
-      const bitmap=await createImageBitmap(new Blob([packet.slice(4+size)],{type:'image/jpeg'}));
+      const bitmap=await createImageBitmap(image);
       if(generation!==streamGeneration){bitmap.close();break;}
+      const room=rooms.find(r=>r.id===activeRoom);
+      if(!room||!['LIVE','STARTING'].includes(room.state)){bitmap.close();continue;}
       if(canvas.width!==bitmap.width||canvas.height!==bitmap.height){canvas.width=bitmap.width;canvas.height=bitmap.height;}
       context.drawImage(bitmap,0,0);bitmap.close();renderedFrames++;
+      if(renderedFrames===1||performance.now()-lastThumbnailAt>=10000){
+        lastThumbnailAt=performance.now();
+        try{const miniature=document.createElement('canvas');miniature.width=120;miniature.height=68;miniature.getContext('2d')?.drawImage(canvas,0,0,120,68);thumbnails.set(room.id,miniature.toDataURL('image/jpeg',.65));if(thumbnails.size>100)thumbnails.delete(thumbnails.keys().next().value!);renderRooms();}catch{/* A thumbnail is optional. */}
+      }
+      capture.setReady(room.state==='LIVE',room.name,room.backend);
       canvas.dataset.frameSeq=String(meta.frame_seq);canvas.dataset.roomId=meta.room_id;canvas.dataset.renderedFrames=String(renderedFrames);
       if(firstFrameMs===null){firstFrameMs=Math.round(performance.now()-connectedAt);el('stream-latency').textContent=`首帧 ${(firstFrameMs/1000).toFixed(1)}s`;}
       el('stage-placeholder').hidden=true;el('stream-status').textContent='正在接收画面';el('stream-fps').textContent=`${meta.source_fps.toFixed(1)} fps · 源收帧`;
     }
-  }catch{el('stream-status').textContent='正在等待下一帧';}
+  }catch{if(generation===streamGeneration)el('stream-status').textContent='正在等待下一帧';}
   finally{decoding=false;if(latestFrame)void drawLatest(streamGeneration);}
 }
-function showEmpty(){const empty=document.createElement('div');empty.className='chat-empty';empty.innerHTML='<span>✧</span><p>灵感从你开始</p><small>发送第一条提示词</small>';el('messages').append(empty);}
+function showEmpty(){const empty=document.createElement('div');empty.className='chat-empty';empty.innerHTML='<span>✧</span><p>暂无弹幕</p><small>发送第一条提示词</small>';el('messages').append(empty);}
 function appendMessage(prompt:Prompt,animate:boolean){
   let item=messages.get(prompt.id);
   if(!item){
@@ -230,18 +259,47 @@ el<HTMLFormElement>('prompt-form').onsubmit=async(event)=>{
   finally{submitting=false;el<HTMLButtonElement>('send-prompt').disabled=rooms.find(r=>r.id===activeRoom)?.state!=='LIVE';}
 };
 el('toggle-danmaku').onclick=()=>{danmakuEnabled=!danmakuEnabled;el('toggle-danmaku').textContent=`弹幕 ${danmakuEnabled?'开':'关'}`;el('toggle-danmaku').setAttribute('aria-pressed',String(danmakuEnabled));if(!danmakuEnabled)el('danmaku-layer').replaceChildren();};
-el('fullscreen').onclick=()=>{if(document.fullscreenElement)void document.exitFullscreen();else void el('stage').requestFullscreen();};
+el('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await el('stage').requestFullscreen();}catch{toast('当前浏览器无法进入全屏。');}};
 el('edit-name').onclick=()=>{const value=window.prompt('你的昵称（最多 24 个字）',nickname)?.trim();if(value){nickname=value.slice(0,24);localStorage.setItem('longlive.nickname',nickname);el('nickname-label').textContent=nickname;}};
 document.querySelectorAll<HTMLButtonElement>('[data-prompt]').forEach(button=>button.onclick=()=>{input.value=button.dataset.prompt!;input.dispatchEvent(new Event('input'));input.focus();});
-el('room-toggle').onclick=async()=>{if(!activeRoom)return;const room=rooms.find(r=>r.id===activeRoom);try{await api(`/api/v1/rooms/${activeRoom}/${room?.state==='LIVE'?'stop':'start'}`,{method:'POST'});await refresh();}catch(error){toast((error as Error).message);}};
+el('room-toggle').onclick=async()=>{
+  if(!activeRoom||toggling)return;const room=rooms.find(r=>r.id===activeRoom);if(!room)return;
+  toggling=true;el<HTMLButtonElement>('room-toggle').disabled=true;
+  try{const updated=await api<Room>(`/api/v1/rooms/${encodeURIComponent(room.id)}/${room.state==='LIVE'?'stop':'start'}`,{method:'POST'});updateRoom(updated);await refresh();}
+  catch(error){toast((error as Error).message);}
+  finally{toggling=false;const selected=rooms.find(r=>r.id===activeRoom);if(selected)updateRoom(selected);}
+};
 el('retry-connection').onclick=retryConnection;
 const dialog=el<HTMLDialogElement>('create-dialog');
 el('new-room').onclick=()=>{if(availableSlots)dialog.showModal();else toast(`${resourceBlockedText()||'当前没有可用的生成资源。'}你仍然可以加入已有直播间；等待资源回收完成或先停止一个直播间后再试。`);};
 el('close-dialog').onclick=()=>dialog.close();
 el<HTMLFormElement>('create-form').onsubmit=async(event)=>{
   event.preventDefault();const form=event.currentTarget as HTMLFormElement;const button=form.querySelector<HTMLButtonElement>('[type=submit]')!;button.disabled=true;
-  try{const values=Object.fromEntries(new FormData(form));const room=await api<Room>('/api/v1/rooms',{method:'POST',headers:{'Idempotency-Key':crypto.randomUUID()},body:JSON.stringify(values)});rooms.push(room);dialog.close();form.reset();selectRoom(room.id);await refresh();}
+  try{const values=Object.fromEntries(new FormData(form));const room=await api<Room>('/api/v1/rooms',{method:'POST',headers:{'Idempotency-Key':crypto.randomUUID()},body:JSON.stringify(values)});rooms.push(room);dialog.close();form.reset();selectRoom(room.id);if(!room.persisted)toast('房间已创建，但目录未保存，重启后可能丢失。');await refresh();}
   catch(error){toast((error as Error).message);}finally{button.disabled=false;}
 };
-window.addEventListener('pagehide',clearConnection);
+function setPage(next:typeof page,openRoom=true){
+  if(page===next)return;
+  if(page==='live'){clearConnection();streamGeneration++;activeRoom=null;}
+  if(page==='wall')wall.hide();
+  if(page==='monitor')monitor.hide();
+  if(page==='library')library.hide();
+  page=next;
+  for(const name of ['live','wall','monitor','library']){
+    el(`${name}-view`).hidden=name!==page;const button=el(`nav-${name}`);button.classList.toggle('active',name===page);
+    if(name===page)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+  }
+  if(page==='wall')wall.show(rooms);
+  else if(page==='monitor')monitor.show();
+  else if(page==='library')library.show();
+  else if(openRoom&&rooms.length){const saved=localStorage.getItem('longlive.room');selectRoom(rooms.some(r=>r.id===saved)?saved!:rooms[0].id);}
+  renderRooms();
+}
+el('nav-live').onclick=()=>setPage('live');
+el('nav-wall').onclick=()=>setPage('wall');
+el('nav-monitor').onclick=()=>setPage('monitor');
+el('nav-library').onclick=()=>setPage('library');
+el('wall-layout').onchange=()=>{el('wall-grid').dataset.layout=el<HTMLSelectElement>('wall-layout').value;};
+window.addEventListener('pagehide',()=>{clearConnection();streamGeneration++;wall.hide();monitor.hide();library.hide();});
+window.addEventListener('pageshow',event=>{if(event.persisted){if(page==='wall')wall.show(rooms);else if(page==='monitor')monitor.show();else if(page==='library')library.show();else if(activeRoom)selectRoom(activeRoom);}});
 void refresh();setInterval(()=>void refresh(),5000);

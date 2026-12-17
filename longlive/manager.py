@@ -12,7 +12,8 @@ import httpx
 from .config import RoomConfig, Settings, WorkerConfig
 from .eventlog import EventLog, utc_now
 from .media import make_source
-from .schemas import ApiError, Capacity, CreateRoom, PromptRequest, PromptView, RoomView, WorkerSlot
+from .metrics import RoomMetrics, ViewerRenderSample
+from .schemas import ApiError, Capacity, CreateRoom, PromptRequest, PromptView, RoomView, WorkerSlot, PerformanceSnapshot, RoomPerformance
 from .store import RoomStore
 
 
@@ -33,6 +34,7 @@ class Viewer:
     frame: bytes | None = None
     last_seen: float = field(default_factory=time.monotonic)
     overflow: bool = False
+    render_sample: ViewerRenderSample = field(default_factory=ViewerRenderSample)
 
 
 @dataclass
@@ -63,11 +65,13 @@ class Room:
     error: str | None = None
     backend: str | None = None
     persisted: bool = False
+    metrics: RoomMetrics = field(default_factory=RoomMetrics)
 
 
 class RoomManager:
     def __init__(self, settings: Settings, source_factory=make_source):
         self.settings = settings
+        self.metrics_started = time.monotonic()
         self.log = EventLog(settings.log_path)
         self.workers = [Worker(w) for w in settings.workers]
         self.configured_room_ids = [r.id for r in settings.rooms]
@@ -131,9 +135,13 @@ class RoomManager:
         """
         if not self.store.enabled:
             return
-        rooms = [room.config for room in self.rooms.values() if room.persisted]
-        if not self.store.save(rooms, self.create_keys):
-            self.log.emit("room_store_save_failed", path=str(self.store.path), rooms=len(rooms))
+        dynamic_rooms = [room for room in self.rooms.values()
+                         if room.config.id not in self.configured_room_ids]
+        if self.store.save([room.config for room in dynamic_rooms], self.create_keys):
+            for room in dynamic_rooms:
+                room.persisted = True
+        else:
+            self.log.emit("room_store_save_failed", path=str(self.store.path), rooms=len(dynamic_rooms))
 
     def room(self, room_id: str) -> Room:
         if room_id not in self.rooms:
@@ -185,6 +193,26 @@ class RoomManager:
                         available_slots=available, effective_limit=limit,
                         reject_reason=self._reject_reason(available, states), slots=slots)
 
+    def performance(self) -> PerformanceSnapshot:
+        now = time.monotonic()
+        rows = []
+        for room in self.rooms.values():
+            live = room.state == "LIVE"
+            rates = [rate for viewer in room.viewers.values()
+                     if (rate := viewer.render_sample.current(now, self.settings.lease_ttl_s)) is not None]
+            rows.append(RoomPerformance(
+                room_id=room.config.id, name=room.config.name, backend=room.backend, state=room.state,
+                viewers=len(room.viewers), source_fps=room.source_fps if live else None,
+                relay_fps=room.metrics.relay_fps(now) if live else None,
+                viewer_render_fps_mean=round(sum(rates) / len(rates), 2) if live and rates else None,
+                viewer_render_samples=len(rates) if live else 0,
+                relay_frames=room.frame_seq, first_frame_ms=room.first_frame_ms,
+                prompts=room.metrics.prompt_summary()))
+        return PerformanceSnapshot(sampled_at_utc=utc_now(), uptime_s=round(now-self.metrics_started, 2),
+                                   active_rooms=sum(r.state == "LIVE" for r in self.rooms.values()),
+                                   total_viewers=sum(len(r.viewers) for r in self.rooms.values()),
+                                   capacity=self.capacity(), rooms=rows)
+
     def _allocation_message(self, reason: str | None) -> str:
         return {
             "SHUTTING_DOWN": "服务正在关闭，暂时不能开播",
@@ -206,6 +234,9 @@ class RoomManager:
         room.worker, room.state, room.backend = worker, "STARTING", worker.config.backend
         room.error, room.first_frame_ms = None, None
         room.frame_seq, room.source_frames, room.source_fps = 0, 0, 0
+        room.metrics.begin_generation()
+        for viewer in room.viewers.values():
+            viewer.render_sample = ViewerRenderSample()
         room.last_frame, room.started = None, time.monotonic()
         room.current_prompt = room.config.initial_prompt
         room.start_task = asyncio.create_task(self._run(room, worker))
@@ -233,7 +264,7 @@ class RoomManager:
                 raise ApiError(429, "ROOM_LIMIT", "房间目录已达配置上限")
             room_id = "room-" + uuid.uuid4().hex[:12]
             room = Room(RoomConfig(id=room_id, name=request.name, initial_prompt=request.initial_prompt),
-                        current_prompt=request.initial_prompt, persisted=True)
+                        current_prompt=request.initial_prompt)
             self._allocate(room)
             self.rooms[room_id] = room
             self.create_keys[key] = (body, room_id)
@@ -241,7 +272,7 @@ class RoomManager:
                 self.create_keys.popitem(last=False)
             self._persist()
             self.log.emit("room_created", room_id=room_id, worker_id=room.worker.config.id,
-                          persisted=self.store.enabled)
+                          persisted=room.persisted)
             return self.view(room), True
 
     async def _run(self, room: Room, worker: Worker):
@@ -252,6 +283,7 @@ class RoomManager:
             if room.source is not source or room.state not in {"STARTING", "LIVE"}:
                 return
             room.frame_seq += 1
+            room.metrics.frame()
             room.last_frame_time = time.monotonic()
             room.source_frames, room.source_fps = meta["source_frames"], meta["source_fps"]
             if room.first_frame_ms is None:
@@ -311,10 +343,12 @@ class RoomManager:
                 raise ApiError(409, "ROOM_NOT_LIVE", "直播间尚未开始生成，请稍候")
             if room.pending:
                 room.pending.status = "superseded"
+                room.metrics.finish(room.pending.id, "superseded")
                 self._event(room, "prompt_status", {"prompt": room.pending.model_dump()})
                 self.log.emit("prompt_superseded", room_id=room_id, seq=room.pending.seq)
             room.sequence += 1
             message = PromptView(id=uuid.uuid4().hex, seq=room.sequence, nickname=request.nickname, text=request.text, status="accepted", accepted_at=utc_now())
+            room.metrics.accept(message.id)
             room.history.append(message)
             while len(room.history) > self.settings.history_limit:
                 room.history.popleft()
@@ -345,9 +379,15 @@ class RoomManager:
                         await room.source.send_prompt(message.text)
                         message.status, message.sent_at = "sent", utc_now()
                         room.current_prompt = message.text
+                    except asyncio.CancelledError:
+                        message.status = "failed"
+                        room.metrics.finish(message.id, "failed")
+                        self._event(room, "prompt_status", {"prompt": message.model_dump()})
+                        raise
                     except Exception as exc:
                         message.status = "failed"
                         self.log.emit("prompt_delivery_failed", room_id=room.config.id, seq=message.seq, error=str(exc))
+                room.metrics.finish(message.id, message.status)
                 self._event(room, "prompt_status", {"prompt": message.model_dump()})
                 self.log.emit("prompt_" + message.status, room_id=room.config.id, seq=message.seq)
         except asyncio.CancelledError:
@@ -392,6 +432,7 @@ class RoomManager:
                 await asyncio.gather(task, return_exceptions=True)
         if room.pending:
             room.pending.status = "failed"
+            room.metrics.finish(room.pending.id, "failed")
             self._event(room, "prompt_status", {"prompt": room.pending.model_dump()})
             room.pending = None
         safe = False
