@@ -10,6 +10,7 @@ This is the current specification. It supersedes the independent-browser session
 - Default configuration starts two rooms. Worker count and optional generation limit are configurable. Viewing a room consumes no new generation slot.
 - The newest unsent prompt replaces the previous pending prompt. A single server-side data channel sends the selected prompt to the model. Already-sent prompts cannot be reliably revoked.
 - Switching rooms or closing a browser only closes that viewer connection. Rooms continue until explicitly stopped or an upstream failure triggers cleanup.
+- The multi-room workspace opens up to four ordinary viewer connections and never allocates workers itself. The monitoring workspace uses HTTP metrics only. Optional browser-side canvas capture exports local silent video/PNG, not model raw output.
 - Course demo: no account system, billing, public hosting, audio or automatic narrative LLM. Generation state, viewers and bounded chat history are in memory. A manager restart starts fresh generation.
 - Rooms created through the API have a durable directory entry (ID, display name, color, initial prompt) stored under `ROOM_STORE_PATH` (default `data/rooms.json`). After a restart the entry is listed again in `STOPPED` state and can be started explicitly. Restoring the directory does **not** restore video generation, the last sent prompt, viewers or prompt history. Configured rooms still auto-start; restored rooms do not.
 
@@ -49,6 +50,7 @@ The manager runs in exactly one Uvicorn process. Allocation, create-idempotency 
 - Prompt submission requires `(client_id, message_id)` for idempotency; the server assigns the room's ordering sequence. Retries never re-broadcast or resurrect superseded messages.
 - The current manager retains up to 4096 create keys and 2048 prompt idempotency entries per room. Persistent storage does not promise exactly-once processing if a write fails or the store is lost.
 - Stop returns 202 while cleanup proceeds. Poll room state for completion. Repeating stop does not free resources twice.
+- `GET /api/v1/metrics` returns a read-only process-lifetime performance snapshot: recent source/relay/viewer render rates, room startup time, viewer connections and prompt outcomes. No raw prompts or nicknames are included. Exported browser CSV sampling is bounded; reported rates are not model-output FPS.
 - Capacity counts generation slots; viewers are tracked separately. Full generation capacity returns 429 while existing rooms remain viewable. `/api/v1/capacity` also reports `free_slots`, a machine-readable `reject_reason` (`ALL_IN_USE`, `RECLAIMING`, `DEGRADED`, `ALL_QUARANTINED`, `GENERATION_LIMIT`, `SHUTTING_DOWN`, `NO_WORKERS`) and one bounded slot entry per generation instance with state, occupying room, reason and elapsed state time. Slot entries never include worker addresses or private Scope IDs.
 - Lists use limit/cursor pagination. The demo UI can display the configured directory of up to 100 rooms; the server default maximum is 100 rooms.
 - WebSocket protocol is specified in `docs/stream-protocol.md`.

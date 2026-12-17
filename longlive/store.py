@@ -50,7 +50,13 @@ class RoomStore:
 
         rooms: list[RoomConfig] = []
         seen: set[str] = set()
-        for item in data.get("rooms") or []:
+        room_entries = data.get("rooms")
+        if room_entries is None:
+            room_entries = []
+        elif not isinstance(room_entries, list):
+            self._warn("房间目录 rooms 字段格式无效，已忽略")
+            room_entries = []
+        for item in room_entries:
             try:
                 room = RoomConfig(**(item if isinstance(item, dict) else {}))
             except (TypeError, ValueError):
@@ -62,7 +68,13 @@ class RoomStore:
             rooms.append(room)
 
         keys: OrderedDict = OrderedDict()
-        for item in data.get("create_keys") or []:
+        key_entries = data.get("create_keys")
+        if key_entries is None:
+            key_entries = []
+        elif not isinstance(key_entries, list):
+            self._warn("房间目录 create_keys 字段格式无效，已忽略")
+            key_entries = []
+        for item in key_entries:
             try:
                 key, body, room_id = item["key"], item["body"], item["room_id"]
                 if not isinstance(key, str) or not 1 <= len(key) <= 128 or room_id not in seen:
@@ -92,6 +104,7 @@ class RoomStore:
                 handle.flush()
                 os.fsync(handle.fileno())
             os.replace(tmp, self.path)
+            self.warning = None
             return True
         except OSError as exc:
             if tmp:

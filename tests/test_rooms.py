@@ -228,3 +228,47 @@ async def test_corrupt_room_store_does_not_block_service(tmp_path):
     assert manager.room(view.id).state in {"STARTING", "LIVE"}
     assert "after-corrupt" in path.read_text(encoding="utf-8")
     await manager.shutdown()
+
+
+@pytest.mark.parametrize("rooms,keys", [(5, []), ([], True), ("invalid", {"bad": "value"})])
+def test_room_store_invalid_collection_shapes(tmp_path, rooms, keys):
+    path = tmp_path / "rooms.json"
+    path.write_text(json.dumps({"version": 1, "rooms": rooms, "create_keys": keys}))
+    manager = RoomManager(settings(1, room_store_path=str(path)), FakeSource)
+    assert manager.rooms == {} and manager.store.warning
+
+
+def test_room_store_salvages_valid_rooms_when_keys_invalid(tmp_path):
+    path = tmp_path / "rooms.json"
+    valid = RoomConfig(id="saved", name="saved", initial_prompt="scene")
+    path.write_text(json.dumps({"version": 1, "rooms": [None, valid.model_dump()], "create_keys": 7}))
+    manager = RoomManager(settings(1, room_store_path=str(path)), FakeSource)
+    assert manager.room("saved").persisted and not manager.create_keys
+
+
+async def test_room_created_without_store_is_not_persisted():
+    manager = RoomManager(settings(1, room_store_path=None), FakeSource)
+    try:
+        view, _ = await manager.create(CreateRoom(name="temporary", initial_prompt="scene"), "temp")
+        assert not view.persisted and not manager.room(view.id).persisted
+    finally:
+        await manager.shutdown()
+
+
+async def test_room_store_write_failure_retries_unsaved_rooms(tmp_path):
+    path = tmp_path / "rooms.json"
+    path.mkdir()  # Atomic replace cannot replace a directory with a file.
+    config = settings(2, room_store_path=str(path))
+    manager = RoomManager(config, FakeSource)
+    try:
+        first, _ = await manager.create(CreateRoom(name="first", initial_prompt="scene"), "first")
+        assert not first.persisted and manager.store.warning
+        path.rmdir()
+        second, _ = await manager.create(CreateRoom(name="second", initial_prompt="scene"), "second")
+        assert second.persisted and manager.room(first.id).persisted
+        assert manager.store.warning is None
+        reloaded = RoomManager(config, FakeSource)
+        assert reloaded.room(first.id).persisted and reloaded.room(second.id).persisted
+        assert set(reloaded.create_keys) == {"first", "second"}
+    finally:
+        await manager.shutdown()

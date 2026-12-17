@@ -3,48 +3,83 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#101014" />
-  <title>LongLive · 让想象持续发生</title>
+  <meta name="theme-color" content="#0c111b" />
+  <title>LongLive · AI 视频工作台</title>
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar">
       <a class="brand" href="/" aria-label="LongLive 首页"><span class="brand-mark">L<span></span></span><strong>LongLive<span>实时影像共创</span></strong></a>
-      <div class="nav-label">探索直播间 <span id="room-total">0</span></div>
+      <div class="nav-label">直播间 <span id="room-total">0</span></div>
+      <div class="room-filters"><label class="sr-only" for="room-search">搜索直播间</label><input id="room-search" type="search" placeholder="搜索直播间" autocomplete="off"><label class="sr-only" for="room-filter">按状态筛选</label><select id="room-filter"><option value="all">全部</option><option value="LIVE">直播中</option><option value="STOPPED">未开播</option><option value="other">其他状态</option></select></div>
       <nav id="room-list" aria-label="直播间列表" data-testid="room-list"></nav>
       <button class="new-room" id="new-room"><span>＋</span> 新建直播间</button>
-      <div class="sidebar-bottom"><span class="small-orbit">✳</span><p>每一句想象，<br>都能成为下一帧。</p><div class="capacity"><span id="capacity-text">正在连接服务</span><span class="capacity-bar"><i id="capacity-fill"></i></span><span class="capacity-note" id="capacity-note"></span><details class="resource-details" id="resource-details"><summary>生成资源明细 <span id="resource-count"></span></summary><ul id="resource-slots"></ul></details></div></div>
+      <div class="sidebar-bottom"><h2>生成资源</h2><div class="capacity"><span id="capacity-text">正在连接服务</span><span class="capacity-bar"><i id="capacity-fill"></i></span><span class="capacity-note" id="capacity-note"></span><details class="resource-details" id="resource-details"><summary>生成资源明细 <span id="resource-count"></span></summary><ul id="resource-slots"></ul></details></div></div>
     </aside>
     <div class="workspace">
-      <header class="topbar"><div><span class="breadcrumb">创作空间</span><span class="divider">/</span><span>直播</span></div><div class="top-right"><span class="private-label">课程演示</span><button class="avatar" id="edit-name" title="修改你的昵称" aria-label="修改昵称">你</button></div></header>
+      <header class="topbar"><nav class="workspace-tabs" aria-label="工作区"><button class="workspace-tab active" id="nav-live" type="button" aria-current="page">直播</button><button class="workspace-tab" id="nav-wall" type="button">多房间</button><button class="workspace-tab" id="nav-monitor" type="button">系统监控</button><button class="workspace-tab" id="nav-library" type="button">素材库</button></nav><div class="top-right"><span id="service-status" class="service-status" data-tone="pending" aria-live="polite">连接中</span><button class="avatar" id="edit-name" title="修改你的昵称" aria-label="修改昵称">你</button></div></header>
       <main>
-        <section class="room-heading"><div><div class="eyebrow">LIVE CANVAS</div><h1 id="room-title">选择一个直播间</h1><p>共同观看，也共同改变正在发生的画面。</p></div><button id="room-toggle" class="quiet-button" disabled>准备中</button></section>
+        <div id="live-view">
+        <section class="room-heading"><div><div class="eyebrow">直播工作台</div><h1 id="room-title">选择一个直播间</h1><p>实时视频与提示词交互</p></div><button id="room-toggle" class="quiet-button" disabled>准备中</button></section>
         <div class="live-layout">
           <section class="view-column" aria-label="实时视频">
             <div class="stage" id="stage">
               <canvas id="video-canvas" data-testid="video-canvas" width="576" height="320" aria-label="当前直播间实时画面"></canvas>
-              <div class="stage-placeholder" id="stage-placeholder"><div class="orbit-art"><i></i><i></i><i></i><span>✳</span></div><h2 id="placeholder-title">等待画面抵达</h2><p id="placeholder-detail">连接直播间后，想象将在这里展开</p></div>
+              <div class="stage-placeholder" id="stage-placeholder"><div class="orbit-art"><i></i><i></i><i></i><span>✳</span></div><h2 id="placeholder-title">等待画面抵达</h2><p id="placeholder-detail">连接直播间后自动显示实时画面</p></div>
               <div class="stage-top"><span class="live-badge" id="live-badge">连接中</span><span class="model-badge" id="model-badge"></span></div>
               <div class="danmaku-layer" id="danmaku-layer" aria-hidden="true"></div>
               <div class="stage-bottom"><span id="viewer-count">0 人正在观看</span><button id="toggle-danmaku" aria-pressed="true" title="显示或隐藏弹幕">弹幕 开</button><button id="fullscreen" title="全屏观看" aria-label="全屏观看">⛶</button></div>
             </div>
             <div class="stream-details"><div><span class="signal-icon">▥</span><strong id="stream-status" aria-live="polite">等待连接</strong><span class="subtle" id="stream-fps">— fps</span></div><div><span class="subtle" id="stream-latency">共享实时画面</span><button id="retry-connection" class="quiet-button retry-button" type="button" hidden>立即重连画面</button></div></div>
-            <div class="prompt-card"><div class="card-label"><span class="spark">✦</span> 最新投递提示词</div><p id="current-prompt">从右侧发送一句话，让画面跟随你的想象。</p><span class="prompt-footnote">画面会随生成进度逐步变化</span></div>
-            <div class="inspiration"><span>试试这些灵感</span><button data-prompt="A spectacular meteor shower crosses the night sky, glowing trails, cinematic wide shot.">一场流星雨</button><button data-prompt="The scene transforms into a colorful underwater world, glowing jellyfish drifting slowly, cinematic.">潜入海底</button><button data-prompt="Warm golden sunset light fills the scene, gentle wind, peaceful atmosphere, cinematic.">日落时分</button></div>
+            <div class="capture-controls"><button class="quiet-button" type="button" id="record-video" disabled>开始录制</button><button class="quiet-button" type="button" id="capture-frame" disabled>截图</button><span id="recording-status" aria-live="polite">截图和录像会下载并保存至本地素材库。录像无声，最长 2 分钟。</span></div>
+            <div class="prompt-card"><div class="card-label">最新投递提示词</div><p id="current-prompt">暂未收到已投递的提示词。</p><span class="prompt-footnote">画面会随生成进度逐步变化</span></div>
+            <div class="inspiration"><span>提示词示例</span><button data-prompt="A spectacular meteor shower crosses the night sky, glowing trails, cinematic wide shot.">一场流星雨</button><button data-prompt="The scene transforms into a colorful underwater world, glowing jellyfish drifting slowly, cinematic.">潜入海底</button><button data-prompt="Warm golden sunset light fills the scene, gentle wind, peaceful atmosphere, cinematic.">日落时分</button></div>
           </section>
           <section class="chat-panel" aria-label="直播间弹幕">
-            <div class="chat-heading"><h2>共同想象</h2><span id="message-count">0 条弹幕</span></div>
+            <div class="chat-heading"><h2>房间互动</h2><span id="message-count">0 条弹幕</span></div>
             <div class="chat-notice"><span>✦</span><p>提示词会先进入房间队列，画面优先响应最新的想法。<br>“已投递”表示已发送给生成服务，画面仍需时间逐步响应。</p></div>
-            <div class="messages" id="messages" role="log" aria-live="polite"><div class="chat-empty" id="chat-empty"><span>✧</span><p>灵感从你开始</p><small>发送第一条提示词</small></div></div>
+            <div class="messages" id="messages" role="log" aria-live="polite"><div class="chat-empty" id="chat-empty"><span>✧</span><p>暂无弹幕</p><small>发送第一条提示词</small></div></div>
             <form id="prompt-form" class="composer"><div class="composer-name"><span class="mini-avatar">你</span><span id="nickname-label">观众</span><span id="char-count">0 / 1500</span></div><label class="sr-only" for="prompt-input">输入提示词</label><textarea id="prompt-input" data-testid="prompt-input" maxlength="1500" rows="3" placeholder="想让下一刻发生什么？" required></textarea><div class="composer-footer"><span>Enter 发送 · Shift + Enter 换行</span><button type="submit" id="send-prompt" data-testid="send-prompt" disabled>发送</button></div></form>
           </section>
         </div>
-        <footer class="page-footer"><span>LONG LIVE YOUR IMAGINATION.</span><span>持续生成 · 共享观看 · 即时共创</span></footer>
+        </div>
+        <section id="wall-view" class="operations-view" hidden aria-label="多房间工作台">
+          <div class="operations-heading"><div><h1>多房间工作台</h1><p>同时查看最多四个已有直播间；观看不会启动新的生成实例。</p></div><span class="ops-chip" id="wall-count">0 / 4</span></div>
+          <div class="wall-toolbar"><span>选择直播间</span><label for="wall-layout">布局 <select id="wall-layout"><option value="auto">自动</option><option value="single">单列</option><option value="double">双列</option></select></label></div>
+          <div id="wall-picker" class="wall-picker" aria-label="选择同时观看的直播间"></div>
+          <p id="wall-empty" class="ops-empty">选择上方房间开始观看。</p>
+          <div id="wall-grid" class="wall-grid"></div>
+        </section>
+        <section id="monitor-view" class="operations-view" hidden aria-label="系统运行监控">
+          <div class="operations-heading"><div><h1>系统运行监控</h1><p>每 2 秒采样，保留最近 300 个采样点；不将 Mock 帧率当作真实模型性能。</p></div><span id="monitor-status" class="ops-chip" aria-live="polite">等待数据</span></div>
+          <div class="monitor-kpis">
+            <div class="metric-card"><span>直播中 / 已配置实例</span><strong id="monitor-active">—</strong></div>
+            <div class="metric-card"><span>在线观看连接</span><strong id="monitor-viewers">—</strong></div>
+            <div class="metric-card"><span>服务运行时间</span><strong id="monitor-uptime">—</strong></div>
+            <div class="metric-card"><span>直播间平均首帧等待</span><strong id="monitor-first">—</strong></div>
+          </div>
+          <div class="ops-panel"><div class="ops-panel-heading"><h2>生成资源状态</h2><span id="monitor-capacity-label" class="ops-note">—</span></div><div id="monitor-capacity" class="capacity-grid"></div></div>
+          <div class="ops-panel">
+            <div class="ops-panel-heading"><h2>房间实时帧率</h2><label for="monitor-room">房间 <select id="monitor-room"></select></label></div>
+            <div class="chart-key"><span style="--series:#80dcc2">上游收帧</span><span style="--series:#b4a0ff">JPEG 中继</span><span style="--series:#eebf82">观众渲染均值</span></div>
+            <canvas id="monitor-chart" width="640" height="220" aria-label="最近 30 个采样点的帧率趋势"></canvas>
+            <p class="ops-note">首帧指开播到服务端接收首帧；观众渲染均值仅来自有近期有效上报的连接。</p>
+          </div>
+          <div class="ops-panel"><div class="ops-panel-heading"><h2>提示词统计</h2><strong id="monitor-prompts">—</strong></div><div id="monitor-prompt-bar" class="prompt-bar" aria-hidden="true"></div><p id="monitor-terminal" class="ops-note">—</p><p class="ops-note">当前服务进程累计；已投递表示数据通道发送成功，不等同于视觉响应。</p></div>
+          <div class="ops-panel"><div class="ops-panel-heading"><h2>各房间运行明细</h2></div><div class="ops-table-wrap"><table class="ops-table"><thead><tr><th>房间</th><th>状态 / 后端</th><th>观众</th><th>上游 fps</th><th>中继 fps</th><th>渲染 fps</th><th>首帧</th><th>提交</th><th>投递</th><th>投递 p95</th></tr></thead><tbody id="monitor-rows"></tbody></table></div></div>
+          <div class="monitor-actions"><span id="monitor-count">已记录 0 / 300 个采样点</span><button class="quiet-button" id="monitor-refresh" type="button">立即刷新</button><button class="quiet-button" id="monitor-clear" type="button">清空采样</button><button class="primary-button" id="monitor-export" type="button" disabled>导出实验 CSV</button></div>
+        </section>
+        <section id="library-view" class="operations-view" hidden aria-label="本地素材库">
+          <div class="operations-heading"><div><h1>本地素材库</h1><p>截图与录像仅保存在当前浏览器，不会上传服务器。请下载备份重要素材。</p></div><span id="library-status" class="ops-chip" aria-live="polite">等待读取</span></div>
+          <div class="library-toolbar"><label class="sr-only" for="library-search">搜索素材</label><input id="library-search" type="search" placeholder="按直播间或文件名搜索"><label class="sr-only" for="library-filter">素材类型</label><select id="library-filter"><option value="all">全部素材</option><option value="image">截图</option><option value="video">录像</option></select></div>
+          <p id="library-empty" class="ops-empty">正在读取素材…</p><div id="library-grid" class="asset-grid"></div>
+        </section>
       </main>
     </div>
   </div>
   <div class="toast" id="toast" role="status" hidden></div>
   <dialog id="create-dialog"><form id="create-form"><div class="dialog-heading"><h2>开启一个新世界</h2><button type="button" class="icon-button" id="close-dialog" aria-label="关闭">×</button></div><label>直播间名称<input name="name" maxlength="60" placeholder="给这个世界起个名字" required /></label><label>最初的画面<textarea name="initial_prompt" maxlength="1500" rows="4" placeholder="描述你想看到的场景…" required></textarea></label><p>每个直播间使用独立的生成资源，观众共享同一画面。</p><button type="submit" class="primary-button">创建并开始直播</button></form></dialog>
+  <dialog id="media-preview"><div class="dialog-heading"><h2 id="preview-title">素材预览</h2><button type="button" class="icon-button" id="library-close" aria-label="关闭预览">×</button></div><div id="preview-media"></div></dialog>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

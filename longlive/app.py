@@ -17,7 +17,7 @@ from fastapi.openapi.utils import get_openapi
 
 from .config import Settings, load_settings
 from .manager import RoomManager
-from .schemas import ApiError, Capacity, CreateRoom, PromptRequest, PromptView, RoomList, RoomView
+from .schemas import ApiError, Capacity, CreateRoom, PromptRequest, PromptView, RoomList, RoomView, PerformanceSnapshot
 
 
 def create_app(settings: Settings | None = None, manager: RoomManager | None = None):
@@ -71,6 +71,10 @@ def create_app(settings: Settings | None = None, manager: RoomManager | None = N
     @app.get("/api/v1/capacity", response_model=Capacity)
     async def capacity():
         return manager.capacity()
+
+    @app.get("/api/v1/metrics", response_model=PerformanceSnapshot)
+    async def metrics():
+        return manager.performance()
 
     @app.get("/api/v1/rooms", response_model=RoomList)
     async def list_rooms(limit: int = Query(default=50, ge=1, le=100), cursor: str | None = None):
@@ -151,6 +155,7 @@ def create_app(settings: Settings | None = None, manager: RoomManager | None = N
                     await websocket.close(code=1008, reason="Expected heartbeat")
                     return
                 viewer.last_seen = time.monotonic()
+                viewer.render_sample.observe(data.get("rendered_frames"), viewer.last_seen)
                 if len(viewer.events) < 128:
                     viewer.events.append({"type": "pong", "client_time": data.get("client_time"), "room": manager.view(room).model_dump()})
                     viewer.notify.set()
