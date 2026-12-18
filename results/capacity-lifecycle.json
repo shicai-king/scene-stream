@@ -1,0 +1,946 @@
+[
+  {
+    "key": "elastic16",
+    "mode": "cuda",
+    "duration": 180.99013094604015,
+    "paired": 505,
+    "checked_cleanup": 5,
+    "stale_rejected": 2,
+    "admission_denied": 2,
+    "newest_slots": [
+      0,
+      1,
+      2,
+      1,
+      1
+    ],
+    "readings": 589,
+    "unhealthy": 0,
+    "first_ms": {
+      "A": 698.3,
+      "B": 715.1,
+      "C": 622.1,
+      "D": 598.3,
+      "E": 528.6
+    },
+    "peak_gib": 13.748837890625,
+    "busy": 43.960839160839164,
+    "watts": 187.2406713286713,
+    "estimates": [
+      11972,
+      12908,
+      14010
+    ],
+    "max_rss_gib": 10.572467803955078,
+    "stages": [
+      {
+        "name": "ready",
+        "used": 0,
+        "reserved": 0,
+        "available": 3,
+        "held": 0,
+        "budget": 16384,
+        "second": 0.0,
+        "median_owned_mib": 12060.0
+      },
+      {
+        "name": "extra_viewer",
+        "used": 2,
+        "reserved": 0,
+        "available": 1,
+        "held": 0,
+        "budget": 16384,
+        "second": 11.009,
+        "median_owned_mib": 12942
+      },
+      {
+        "name": "budget_cut",
+        "used": 2,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 11971,
+        "second": 11.177,
+        "median_owned_mib": 12942
+      },
+      {
+        "name": "still_playing",
+        "used": 2,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 11971,
+        "second": 16.008,
+        "median_owned_mib": 12942
+      },
+      {
+        "name": "restored",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 16384,
+        "second": 17.398,
+        "median_owned_mib": 14008
+      },
+      {
+        "name": "viewer_left",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 16384,
+        "second": 31.035,
+        "median_owned_mib": 14008.0
+      },
+      {
+        "name": "slot_clean",
+        "used": 2,
+        "reserved": 0,
+        "available": 1,
+        "held": 0,
+        "budget": 16384,
+        "second": 35.286,
+        "median_owned_mib": 13226.0
+      },
+      {
+        "name": "slot_reused",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 16384,
+        "second": 40.651,
+        "median_owned_mib": 14040.0
+      },
+      {
+        "name": "before_disconnect",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 16384,
+        "second": 56.007,
+        "median_owned_mib": 13218
+      },
+      {
+        "name": "isolated",
+        "used": 2,
+        "reserved": 0,
+        "available": 1,
+        "held": 0,
+        "budget": 16384,
+        "second": 56.256,
+        "median_owned_mib": 13404
+      },
+      {
+        "name": "recovered",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 16384,
+        "second": 64.562,
+        "median_owned_mib": 14078
+      },
+      {
+        "name": "all_live",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 16384,
+        "second": 180.018,
+        "median_owned_mib": 13124
+      },
+      {
+        "name": "closed",
+        "used": 0,
+        "reserved": 0,
+        "available": 3,
+        "held": 0,
+        "budget": 16384,
+        "second": 180.99,
+        "median_owned_mib": null
+      }
+    ],
+    "receivers": {
+      "A": {
+        "fps": 19.712181557560275,
+        "longest_ms": 2751.0730160283856,
+        "frames": 3535,
+        "seconds": 179.28000458399765,
+        "missing": 52,
+        "fault_ms": 2751.0730160283856,
+        "during_cut": 97
+      },
+      "A2": {
+        "fps": 19.963149824477675,
+        "longest_ms": 117.19920299947262,
+        "frames": 505,
+        "seconds": 25.246516929008067,
+        "missing": 1
+      },
+      "B": {
+        "fps": 20.005698910263316,
+        "longest_ms": 97.33193495776504,
+        "frames": 586,
+        "seconds": 29.241667717986275,
+        "missing": 0,
+        "during_cut": 96
+      },
+      "C": {
+        "fps": 19.708775493428654,
+        "longest_ms": 2766.957804968115,
+        "frames": 3211,
+        "seconds": 162.8716102159815,
+        "missing": 48,
+        "fault_ms": 2766.957804968115
+      },
+      "D": {
+        "fps": 16.700319076716806,
+        "longest_ms": 2744.1166440257803,
+        "frames": 258,
+        "seconds": 15.388927530031651,
+        "missing": 51
+      },
+      "E": {
+        "fps": 20.005593123868376,
+        "longest_ms": 87.61181397130713,
+        "frames": 2320,
+        "seconds": 115.91758293000748,
+        "missing": 0
+      }
+    },
+    "max_queue": 28,
+    "live_start_count": 5,
+    "isolated_ms": 247.81,
+    "close_verified_s": [
+      35.259,
+      56.247,
+      180.223,
+      180.468,
+      180.973
+    ],
+    "card": "NVIDIA A800-SXM4-80GB",
+    "budget_gib": 16.0,
+    "width": 384,
+    "height": 224,
+    "max_rooms": 3,
+    "recording": "synchronous"
+  },
+  {
+    "key": "stream16b",
+    "mode": "cuda",
+    "duration": 180.85149681498297,
+    "paired": 508,
+    "checked_cleanup": 5,
+    "stale_rejected": 2,
+    "admission_denied": 2,
+    "newest_slots": [
+      0,
+      1,
+      2,
+      1,
+      1
+    ],
+    "readings": 604,
+    "unhealthy": 0,
+    "first_ms": {
+      "A": 669.8,
+      "B": 617.4,
+      "C": 650.6,
+      "D": 515.8,
+      "E": 522.0
+    },
+    "peak_gib": 13.756650390625,
+    "busy": 44.053941908713696,
+    "watts": 185.0249377593361,
+    "estimates": [
+      11976,
+      12918,
+      13986
+    ],
+    "max_rss_gib": 10.652721405029297,
+    "stages": [
+      {
+        "name": "ready",
+        "used": 0,
+        "reserved": 0,
+        "available": 3,
+        "held": 0,
+        "budget": 16384,
+        "second": 0.0,
+        "median_owned_mib": 12118
+      },
+      {
+        "name": "extra_viewer",
+        "used": 2,
+        "reserved": 0,
+        "available": 1,
+        "held": 0,
+        "budget": 16384,
+        "second": 11.036,
+        "median_owned_mib": 12936
+      },
+      {
+        "name": "budget_cut",
+        "used": 2,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 11975,
+        "second": 11.265,
+        "median_owned_mib": 12936
+      },
+      {
+        "name": "still_playing",
+        "used": 2,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 11975,
+        "second": 16.033,
+        "median_owned_mib": 12936
+      },
+      {
+        "name": "restored",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 16384,
+        "second": 17.348,
+        "median_owned_mib": 14000.0
+      },
+      {
+        "name": "viewer_left",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 16384,
+        "second": 31.049,
+        "median_owned_mib": 14000.0
+      },
+      {
+        "name": "slot_clean",
+        "used": 2,
+        "reserved": 0,
+        "available": 1,
+        "held": 0,
+        "budget": 16384,
+        "second": 35.211,
+        "median_owned_mib": 13152
+      },
+      {
+        "name": "slot_reused",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 16384,
+        "second": 40.542,
+        "median_owned_mib": 14052.0
+      },
+      {
+        "name": "before_disconnect",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 16384,
+        "second": 56.013,
+        "median_owned_mib": null
+      },
+      {
+        "name": "isolated",
+        "used": 2,
+        "reserved": 0,
+        "available": 1,
+        "held": 0,
+        "budget": 16384,
+        "second": 56.168,
+        "median_owned_mib": 13346.0
+      },
+      {
+        "name": "recovered",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 16384,
+        "second": 64.566,
+        "median_owned_mib": 14086
+      },
+      {
+        "name": "all_live",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 16384,
+        "second": 180.009,
+        "median_owned_mib": 13286
+      },
+      {
+        "name": "closed",
+        "used": 0,
+        "reserved": 0,
+        "available": 3,
+        "held": 0,
+        "budget": 16384,
+        "second": 180.851,
+        "median_owned_mib": null
+      }
+    ],
+    "receivers": {
+      "A": {
+        "fps": 19.989977054284292,
+        "longest_ms": 143.41211202554405,
+        "frames": 3585,
+        "seconds": 179.2898506220081,
+        "missing": 2,
+        "fault_ms": 79.81450302759185,
+        "during_cut": 95
+      },
+      "A2": {
+        "fps": 20.040350640447713,
+        "longest_ms": 64.2808010452427,
+        "frames": 508,
+        "seconds": 25.298958541010506,
+        "missing": 0
+      },
+      "B": {
+        "fps": 20.023619016464895,
+        "longest_ms": 88.19012303138152,
+        "frames": 589,
+        "seconds": 29.365320999990217,
+        "missing": 0,
+        "during_cut": 95
+      },
+      "C": {
+        "fps": 20.0034060674149,
+        "longest_ms": 87.63897599419579,
+        "frames": 3260,
+        "seconds": 162.92225379101,
+        "missing": 0,
+        "fault_ms": 87.63897599419579
+      },
+      "D": {
+        "fps": 20.026774095324626,
+        "longest_ms": 74.68490197788924,
+        "frames": 311,
+        "seconds": 15.479277817008551,
+        "missing": 0
+      },
+      "E": {
+        "fps": 20.007327062777815,
+        "longest_ms": 92.72468095878139,
+        "frames": 2320,
+        "seconds": 115.90753691003192,
+        "missing": 0
+      }
+    },
+    "max_queue": 28,
+    "live_start_count": 5,
+    "isolated_ms": 154.47,
+    "close_verified_s": [
+      35.198,
+      56.146,
+      180.277,
+      180.467,
+      180.841
+    ],
+    "card": "NVIDIA A800-SXM4-80GB",
+    "budget_gib": 16.0,
+    "width": 384,
+    "height": 224,
+    "max_rooms": 3,
+    "recording": "background",
+    "hub_write_queue": {
+      "payload_limit": 4194304,
+      "item_limit": 2048,
+      "peak": 65510,
+      "items_peak": 4,
+      "blocks": 0,
+      "blocked_ms": 0.0,
+      "bytes_total": 3615092,
+      "jobs": 307,
+      "finished": 307,
+      "worst_file_ms": 437.9507189732976
+    }
+  },
+  {
+    "key": "elastic40",
+    "mode": "cuda",
+    "duration": 180.73189014196396,
+    "paired": 507,
+    "checked_cleanup": 5,
+    "stale_rejected": 2,
+    "admission_denied": 2,
+    "newest_slots": [
+      0,
+      1,
+      2,
+      1,
+      1
+    ],
+    "readings": 574,
+    "unhealthy": 0,
+    "first_ms": {
+      "A": 718.2,
+      "B": 642.6,
+      "C": 808.6,
+      "D": 549.4,
+      "E": 3381.5
+    },
+    "peak_gib": 13.764462890625,
+    "busy": 42.97687861271676,
+    "watts": 208.57374277456648,
+    "estimates": [
+      11972,
+      12908,
+      14010
+    ],
+    "max_rss_gib": 10.690326690673828,
+    "stages": [
+      {
+        "name": "ready",
+        "used": 0,
+        "reserved": 0,
+        "available": 3,
+        "held": 0,
+        "budget": 40960,
+        "second": 0.0,
+        "median_owned_mib": 12090
+      },
+      {
+        "name": "extra_viewer",
+        "used": 2,
+        "reserved": 0,
+        "available": 1,
+        "held": 0,
+        "budget": 40960,
+        "second": 11.007,
+        "median_owned_mib": 12942.0
+      },
+      {
+        "name": "budget_cut",
+        "used": 2,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 11971,
+        "second": 11.498,
+        "median_owned_mib": 12942
+      },
+      {
+        "name": "still_playing",
+        "used": 2,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 11971,
+        "second": 16.006,
+        "median_owned_mib": 12942
+      },
+      {
+        "name": "restored",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 40960,
+        "second": 17.954,
+        "median_owned_mib": 13994.0
+      },
+      {
+        "name": "viewer_left",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 40960,
+        "second": 31.029,
+        "median_owned_mib": 13994.0
+      },
+      {
+        "name": "slot_clean",
+        "used": 2,
+        "reserved": 0,
+        "available": 1,
+        "held": 0,
+        "budget": 40960,
+        "second": 35.16,
+        "median_owned_mib": 13244
+      },
+      {
+        "name": "slot_reused",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 40960,
+        "second": 40.581,
+        "median_owned_mib": 14044
+      },
+      {
+        "name": "before_disconnect",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 40960,
+        "second": 56.012,
+        "median_owned_mib": 14044
+      },
+      {
+        "name": "isolated",
+        "used": 2,
+        "reserved": 0,
+        "available": 1,
+        "held": 0,
+        "budget": 40960,
+        "second": 56.282,
+        "median_owned_mib": 13294
+      },
+      {
+        "name": "recovered",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 40960,
+        "second": 67.499,
+        "median_owned_mib": 14094
+      },
+      {
+        "name": "all_live",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 40960,
+        "second": 180.014,
+        "median_owned_mib": 12754
+      },
+      {
+        "name": "closed",
+        "used": 0,
+        "reserved": 0,
+        "available": 3,
+        "held": 0,
+        "budget": 40960,
+        "second": 180.732,
+        "median_owned_mib": null
+      }
+    ],
+    "receivers": {
+      "A": {
+        "fps": 19.52127473144768,
+        "longest_ms": 2888.6362760094926,
+        "frames": 3501,
+        "seconds": 179.29157025599852,
+        "missing": 86,
+        "fault_ms": 53.94362303195521,
+        "during_cut": 90
+      },
+      "A2": {
+        "fps": 20.008042515015763,
+        "longest_ms": 76.3457149732858,
+        "frames": 507,
+        "seconds": 25.28983030800009,
+        "missing": 0
+      },
+      "B": {
+        "fps": 20.01308949672572,
+        "longest_ms": 92.29014697484672,
+        "frames": 588,
+        "seconds": 29.330803727032617,
+        "missing": 0,
+        "during_cut": 90
+      },
+      "C": {
+        "fps": 19.51072639722493,
+        "longest_ms": 2860.4341620230116,
+        "frames": 3166,
+        "seconds": 162.21846053103218,
+        "missing": 80,
+        "fault_ms": 76.2912419741042
+      },
+      "D": {
+        "fps": 20.031916521940108,
+        "longest_ms": 82.59220601757988,
+        "frames": 310,
+        "seconds": 15.425383770023473,
+        "missing": 0
+      },
+      "E": {
+        "fps": 19.75386982251015,
+        "longest_ms": 1710.5853129760362,
+        "frames": 2231,
+        "seconds": 112.88927283801604,
+        "missing": 45
+      }
+    },
+    "max_queue": 28,
+    "live_start_count": 5,
+    "isolated_ms": 264.07,
+    "close_verified_s": [
+      35.129,
+      56.256,
+      180.159,
+      180.365,
+      180.717
+    ],
+    "card": "NVIDIA A800-SXM4-80GB",
+    "budget_gib": 40.0,
+    "width": 384,
+    "height": 224,
+    "max_rooms": 3,
+    "recording": "synchronous"
+  },
+  {
+    "key": "stream40",
+    "mode": "cuda",
+    "duration": 180.46677510498557,
+    "paired": 507,
+    "checked_cleanup": 5,
+    "stale_rejected": 2,
+    "admission_denied": 2,
+    "newest_slots": [
+      0,
+      1,
+      2,
+      1,
+      1
+    ],
+    "readings": 601,
+    "unhealthy": 0,
+    "first_ms": {
+      "A": 702.8,
+      "B": 668.8,
+      "C": 682.2,
+      "D": 561.1,
+      "E": 600.6
+    },
+    "peak_gib": 13.756650390625,
+    "busy": 43.927595628415304,
+    "watts": 200.30841530054647,
+    "estimates": [
+      11972,
+      12908,
+      14010
+    ],
+    "max_rss_gib": 10.664989471435547,
+    "stages": [
+      {
+        "name": "ready",
+        "used": 0,
+        "reserved": 0,
+        "available": 3,
+        "held": 0,
+        "budget": 40960,
+        "second": 0.0,
+        "median_owned_mib": 12120.0
+      },
+      {
+        "name": "extra_viewer",
+        "used": 2,
+        "reserved": 0,
+        "available": 1,
+        "held": 0,
+        "budget": 40960,
+        "second": 11.008,
+        "median_owned_mib": 12942
+      },
+      {
+        "name": "budget_cut",
+        "used": 2,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 11971,
+        "second": 11.277,
+        "median_owned_mib": 12942.0
+      },
+      {
+        "name": "still_playing",
+        "used": 2,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 11971,
+        "second": 16.021,
+        "median_owned_mib": 12942
+      },
+      {
+        "name": "restored",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 40960,
+        "second": 17.577,
+        "median_owned_mib": 14008.0
+      },
+      {
+        "name": "viewer_left",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 40960,
+        "second": 31.049,
+        "median_owned_mib": 14008.0
+      },
+      {
+        "name": "slot_clean",
+        "used": 2,
+        "reserved": 0,
+        "available": 1,
+        "held": 0,
+        "budget": 40960,
+        "second": 35.23,
+        "median_owned_mib": 13226
+      },
+      {
+        "name": "slot_reused",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 40960,
+        "second": 40.599,
+        "median_owned_mib": 14040.0
+      },
+      {
+        "name": "before_disconnect",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 40960,
+        "second": 56.02,
+        "median_owned_mib": 13712
+      },
+      {
+        "name": "isolated",
+        "used": 2,
+        "reserved": 0,
+        "available": 1,
+        "held": 0,
+        "budget": 40960,
+        "second": 56.175,
+        "median_owned_mib": 13506
+      },
+      {
+        "name": "recovered",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 40960,
+        "second": 64.661,
+        "median_owned_mib": 14086
+      },
+      {
+        "name": "all_live",
+        "used": 3,
+        "reserved": 0,
+        "available": 0,
+        "held": 0,
+        "budget": 40960,
+        "second": 180.02,
+        "median_owned_mib": 12726.0
+      },
+      {
+        "name": "closed",
+        "used": 0,
+        "reserved": 0,
+        "available": 3,
+        "held": 0,
+        "budget": 40960,
+        "second": 180.466,
+        "median_owned_mib": null
+      }
+    ],
+    "receivers": {
+      "A": {
+        "fps": 19.996774787742133,
+        "longest_ms": 119.285065040458,
+        "frames": 3586,
+        "seconds": 179.27891062700655,
+        "missing": 1,
+        "fault_ms": 79.95754899457097,
+        "during_cut": 95
+      },
+      "A2": {
+        "fps": 20.017262435376278,
+        "longest_ms": 77.87358696805313,
+        "frames": 507,
+        "seconds": 25.278181850968394,
+        "missing": 0
+      },
+      "B": {
+        "fps": 20.019073504776223,
+        "longest_ms": 87.62530598323792,
+        "frames": 588,
+        "seconds": 29.32203630002914,
+        "missing": 0,
+        "during_cut": 95
+      },
+      "C": {
+        "fps": 19.99994445910627,
+        "longest_ms": 87.86463900469244,
+        "frames": 3251,
+        "seconds": 162.50045127101475,
+        "missing": 0,
+        "fault_ms": 59.63627097662538
+      },
+      "D": {
+        "fps": 20.039475556734022,
+        "longest_ms": 80.38621698506176,
+        "frames": 310,
+        "seconds": 15.419565203948878,
+        "missing": 0
+      },
+      "E": {
+        "fps": 20.007535526812433,
+        "longest_ms": 85.77184902969748,
+        "frames": 2315,
+        "seconds": 115.65642339602346,
+        "missing": 0
+      }
+    },
+    "max_queue": 28,
+    "live_start_count": 5,
+    "isolated_ms": 154.29,
+    "close_verified_s": [
+      35.215,
+      56.16,
+      180.084,
+      180.272,
+      180.441
+    ],
+    "card": "NVIDIA A800-SXM4-80GB",
+    "budget_gib": 40.0,
+    "width": 384,
+    "height": 224,
+    "max_rooms": 3,
+    "recording": "background",
+    "hub_write_queue": {
+      "payload_limit": 4194304,
+      "item_limit": 2048,
+      "peak": 65522,
+      "items_peak": 4,
+      "blocks": 0,
+      "blocked_ms": 0.0,
+      "bytes_total": 3610030,
+      "jobs": 307,
+      "finished": 307,
+      "worst_file_ms": 418.2867920026183
+    }
+  }
+]

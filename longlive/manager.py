@@ -9,6 +9,7 @@ import time
 import uuid
 import httpx
 
+from .admission import PoolSample, RoomAdmission
 from .config import RoomConfig, Settings, WorkerConfig
 from .eventlog import EventLog, utc_now
 from .media import make_source
@@ -62,8 +63,9 @@ class Room:
 
 
 class RoomManager:
-    def __init__(self, settings: Settings, source_factory=make_source):
+    def __init__(self, settings: Settings, source_factory=make_source, *, admission: RoomAdmission | None = None):
         self.settings = settings
+        self.admission = admission
         self.log = EventLog(settings.log_path)
         self.workers = [Worker(w) for w in settings.workers]
         self.rooms = {r.id: Room(r, current_prompt=r.initial_prompt) for r in settings.rooms}
@@ -106,11 +108,24 @@ class RoomManager:
                         source_fps=room.source_fps, first_frame_ms=room.first_frame_ms,
                         error=room.error, prompt_seq=room.sequence)
 
+    async def observe_pool(self, sample: PoolSample):
+        """Use only observations from the pool owner, never viewer requests."""
+        if self.admission is None:
+            raise RuntimeError("Dynamic admission is disabled")
+        async with self.lock:
+            self.admission.observe(sample)
+
     def capacity(self) -> Capacity:
         states = [w.state for w in self.workers]
         active, reserved = states.count("BUSY"), states.count("RESERVED")
         healthy = sum(s in {"FREE", "RESERVED", "BUSY"} for s in states)
         limit = min(healthy, self.settings.active_limit or healthy)
+        if self.admission is not None:
+            # Resetting and unverified slots may still own memory. Reservations
+            # consume capacity immediately, even before the first GPU sample.
+            unverified = states.count("RESETTING") + states.count("QUARANTINED")
+            ceiling = self.admission.limit() - unverified
+            limit = max(active + reserved, min(limit, ceiling))
         return Capacity(total_slots=healthy, active_sessions=active, reserved_sessions=reserved,
                         resetting_slots=states.count("RESETTING"), quarantined_slots=states.count("QUARANTINED"),
                         available_slots=max(0, min(states.count("FREE"), limit - active - reserved)), effective_limit=limit)
