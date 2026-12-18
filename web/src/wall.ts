@@ -13,6 +13,9 @@ class RoomTile{
   private closed=false;private epoch=0;private packet:ArrayBuffer|null=null;private decoding=false;private rendered=0;private firstFrame:number|null=null;private connectedAt=0;
   private sending=false;private pending:{client_id:string;message_id:string;nickname:string;text:string}|null=null;
   private latestPromptId:string|null=null;
+  // A terminal socket event can arrive before the submit reply identifies
+  // its prompt. Keep only IDs and states for the current, bounded history.
+  private terminalStatuses=new Map<string,string>();
   constructor(private room:Room,private identity:()=>Identity,private enter:(id:string)=>void,private notify:(text:string)=>void){
     this.element.dataset.roomId=room.id;
     const head=node('div','wall-tile-head');const left=node('div');left.append(this.title,this.viewers);const open=node('button','quiet-button','进入房间');open.onclick=()=>this.enter(this.room.id);head.append(left,this.badge,open);
@@ -49,11 +52,11 @@ class RoomTile{
         if(msg.type==='snapshot'){
           if(typeof msg.heartbeat_interval_s==='number'&&msg.heartbeat_interval_s>0){pingInterval=msg.heartbeat_interval_s*1000;schedule();}
           if(msg.room)this.update(msg.room);
-          const latest=(msg.history as Prompt[]|undefined)?.find(p=>p.id===this.latestPromptId);if(latest)this.updateStatus(latest);
+          for(const prompt of (msg.history as Prompt[]|undefined)??[])this.updateStatus(prompt);
         }else if(msg.type==='room_state'||msg.type==='pong'){if(msg.room)this.update(msg.room);}
         else if(msg.type==='viewers')this.update({...this.room,viewers:msg.count});
         else if(msg.type==='prompt_status'){
-          if(msg.prompt.id===this.latestPromptId)this.updateStatus(msg.prompt);
+          this.updateStatus(msg.prompt);
           if(msg.prompt.status==='sent'){this.room.current_prompt=msg.prompt.text;this.prompt.textContent=`最新投递：${msg.prompt.text}`;}
         }else if(msg.type==='error')this.streamInfo.textContent=msg.message||'连接失败';
       }catch{this.streamInfo.textContent='收到无法识别的事件';}
@@ -84,16 +87,25 @@ class RoomTile{
     }catch{if(!this.closed)this.streamInfo.textContent='等待下一帧';}
     finally{this.decoding=false;if(this.packet&&!this.closed)void this.draw();}
   }
-  private updateStatus(prompt:Prompt){this.sendStatus.textContent=`${statusLabels[prompt.status]||prompt.status}${prompt.status==='sent'?' · 不代表画面已经改变':''}`;}
+  private updateStatus(prompt:Prompt){
+    if(prompt.status!=='accepted'){
+      this.terminalStatuses.set(prompt.id,prompt.status);
+      if(this.terminalStatuses.size>150)this.terminalStatuses.delete(this.terminalStatuses.keys().next().value!);
+    }
+    if(prompt.id!==this.latestPromptId)return;
+    const status=this.terminalStatuses.get(prompt.id)??prompt.status;
+    this.sendStatus.textContent=`${statusLabels[status]||status}${status==='sent'?' · 不代表画面已经改变':''}`;
+  }
   private async submit(){
     const text=this.input.value.trim();if(this.closed||!text||this.sending||this.room.state!=='LIVE')return;
     const identity=this.identity();if(!this.pending||this.pending.text!==text)this.pending={client_id:identity.clientId,message_id:crypto.randomUUID(),nickname:identity.nickname,text};
-    this.sending=true;this.send.disabled=true;this.sendStatus.textContent='正在提交…';
+    this.sending=true;this.latestPromptId=null;this.send.disabled=true;this.sendStatus.textContent='正在提交…';
     try{
       const response=await fetch(`/api/v1/rooms/${encodeURIComponent(this.room.id)}/prompts`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(this.pending)});
       const data=await response.json();if(!response.ok)throw new Error(data.error?.message||`HTTP ${response.status}`);
       if(this.closed)return;this.pending=null;this.latestPromptId=data.id;this.updateStatus(data);if(this.input.value.trim()===text)this.input.value='';
-      // A status event may have preceded the HTTP response; reconcile once.
+      // Only request history if the delivery state is still unknown.
+      if(this.terminalStatuses.has(data.id))return;
       try{
         const historyResponse=await fetch(`/api/v1/rooms/${encodeURIComponent(this.room.id)}/history?after_seq=${Math.max(0,data.seq-1)}`);
         if(historyResponse.ok&&!this.closed){const history=await historyResponse.json() as Prompt[];const latest=history.find(p=>p.id===this.latestPromptId);if(latest)this.updateStatus(latest);}

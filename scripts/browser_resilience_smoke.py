@@ -93,6 +93,7 @@ async def exercise(page, base, manager):
     await page.click("#send-prompt")
     await expect(page.locator("#prompt-input")).to_have_value("")
     terminal = await page.locator(".message-status.sent").count() == 1
+    await page.unroute("**/demo-0/prompts", late_post)
 
     # Lose the first reply AFTER the server has accepted the creation.
     attempts = []
@@ -139,12 +140,36 @@ async def exercise(page, base, manager):
     }""")
     await wait_for_viewers(manager, 4)
     assert manager.capacity().active_sessions == 5
+    # A wall tile must also remember delivery if its submit reply arrives
+    # late and the optional history lookup cannot reach the server.
+    tile = page.locator('.wall-tile[data-room-id="demo-0"]')
+    other = page.locator('.wall-tile[data-room-id="demo-1"]')
+
+    async def late_tile_post(route):
+        response = await route.fetch()
+        assert response.status == 202
+        await expect(tile.locator(".wall-current")).to_contain_text("reef test")
+        await route.fulfill(response=response)
+
+    async def unavailable_history(route):
+        await route.abort()
+
+    await page.route("**/demo-0/prompts", late_tile_post)
+    await page.route("**/demo-0/history**", unavailable_history)
+    await tile.locator("textarea").fill("reef test")
+    await tile.locator('button[type="submit"]').click()
+    await expect(tile.locator("textarea")).to_have_value("")
+    await expect(tile.locator('button[type="submit"]')).to_be_enabled()
+    await expect(tile).to_contain_text("已投递", timeout=2500)
+    await expect(other).not_to_contain_text("reef test")
+    await page.unroute("**/demo-0/prompts", late_tile_post)
+    await page.unroute("**/demo-0/history**", unavailable_history)
     await page.set_viewport_size({"width": 390, "height": 844})
     assert await page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
     await page.click("#nav-monitor")
     await wait_for_viewers(manager, 0)
     assert manager.capacity().active_sessions == 5
-    print("PASS: manual reconnect, late status, idempotent create retry, four live tiles, monitor cleanup.")
+    print("PASS: manual reconnect, late status in both views, idempotent create retry, four live tiles, monitor cleanup.")
 
 
 async def main(browser_path):
