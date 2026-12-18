@@ -1,9 +1,7 @@
 """Durable directory of user-created rooms.
 
-Only the room entry is persisted: ID, display name, color and the initial
-prompt. Generation state, viewers, prompts and video frames stay in memory and
-are intentionally *not* restored. Writes are atomic and best-effort; losing the
-store must never prevent the service from starting.
+Only directory entries and bounded create retries survive a restart. The
+initial prompt is part of the entry. Later prompts and video stay in memory.
 """
 from __future__ import annotations
 
@@ -17,6 +15,7 @@ from .config import RoomConfig
 from .schemas import CreateRoom
 
 STORE_VERSION = 1
+MAX_CREATE_KEYS = 4096
 
 
 class RoomStore:
@@ -24,6 +23,7 @@ class RoomStore:
         self.path = Path(path) if path else None
         self.log = log
         self.warning: str | None = None
+        self._unsupported_version = False
 
     @property
     def enabled(self) -> bool:
@@ -44,12 +44,14 @@ class RoomStore:
         except (OSError, ValueError) as exc:
             self._warn(f"房间目录读取失败，已按空目录启动：{type(exc).__name__}: {exc}")
             return [], OrderedDict()
-        if not isinstance(data, dict) or data.get("version") != STORE_VERSION:
+        if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] != STORE_VERSION:
+            # Never overwrite a newer service's directory with our empty view.
+            self._unsupported_version = True
             self._warn("房间目录版本或格式不支持，已按空目录启动")
             return [], OrderedDict()
 
         rooms: list[RoomConfig] = []
-        seen: set[str] = set()
+        seen: dict[str, RoomConfig] = {}
         room_entries = data.get("rooms")
         if room_entries is None:
             room_entries = []
@@ -64,7 +66,7 @@ class RoomStore:
                 continue
             if room.id in seen:
                 continue
-            seen.add(room.id)
+            seen[room.id] = room
             rooms.append(room)
 
         keys: OrderedDict = OrderedDict()
@@ -83,12 +85,20 @@ class RoomStore:
             except (KeyError, TypeError, ValueError):
                 self._warn("忽略房间目录中的无效创建幂等记录")
                 continue
+            entry = seen[room_id]
+            if validated != {"name": entry.name, "initial_prompt": entry.initial_prompt}:
+                self._warn("忽略与房间内容不一致的创建记录")
+                continue
             keys[key] = (validated, room_id)
+            if len(keys) > MAX_CREATE_KEYS:
+                keys.popitem(last=False)
         return rooms, keys
 
     def save(self, rooms: list[RoomConfig], create_keys: OrderedDict) -> bool:
         if self.path is None:
             return True
+        if self._unsupported_version:
+            return False
         payload = {
             "version": STORE_VERSION,
             "rooms": [room.model_dump() for room in rooms],

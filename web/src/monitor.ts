@@ -58,7 +58,7 @@ export class MonitorPanel{
     if(!sample){this.drawChart();return;}
     const cap=sample.capacity;
     $('monitor-capacity-label').textContent=`${cap.available_slots} 路可分配 / ${cap.effective_limit} 路并发上限`;
-    for(const [name,count,tone] of [['可用',cap.free_slots,'free'],['生成中',cap.active_sessions,'busy'],['准备中',cap.reserved_sessions,'reserved'],['回收中',cap.resetting_slots,'resetting'],['隔离',cap.quarantined_slots,'quarantined']] as const){
+    for(const [name,count,tone] of [['空闲',cap.free_slots,'free'],['生成中',cap.active_sessions,'busy'],['准备中',cap.reserved_sessions,'reserved'],['回收中',cap.resetting_slots,'resetting'],['隔离',cap.quarantined_slots,'quarantined']] as const){
       const tile=node('div','capacity-tile');tile.dataset.state=tone;tile.append(node('span','',name),node('strong','',String(count)));$('monitor-capacity').append(tile);
     }
     $('monitor-active').textContent=`${sample.active_rooms} / ${sample.capacity.slots.length}`;
@@ -79,7 +79,7 @@ export class MonitorPanel{
     }
     for(const r of sample.rooms){
       const row=node('tr');row.dataset.roomId=r.room_id;
-      const cells=[r.name,`${stateLabels[r.state]||r.state} · ${r.backend==='mock'?'Mock':r.backend==='scope'?'真实模型':'—'}`,String(r.viewers),value(r.source_fps),value(r.relay_fps),value(r.viewer_render_fps_mean),r.first_frame_ms===null?'—':value(r.first_frame_ms/1000,' s'),String(r.prompts.accepted),String(r.prompts.sent),value(r.prompts.send_latency_p95_ms,' ms')];
+      const cells=[r.name,`${stateLabels[r.state]||r.state} · ${r.backend==='mock'?'模拟':r.backend==='scope'?'真实模型':'—'}`,String(r.viewers),value(r.source_fps),value(r.relay_fps),value(r.viewer_render_fps_mean),r.first_frame_ms===null?'—':value(r.first_frame_ms/1000,' s'),String(r.prompts.accepted),String(r.prompts.sent),value(r.prompts.send_latency_p95_ms,' ms')];
       for(const text of cells)row.append(node('td','',text));body.append(row);
     }
     this.drawChart();
@@ -89,14 +89,14 @@ export class MonitorPanel{
     this.chart.width=Math.round(width*ratio);this.chart.height=Math.round(height*ratio);
     const ctx=this.chart.getContext('2d');if(!ctx)return;ctx.scale(ratio,ratio);
     const roomId=this.selector.value, recent=this.samples.slice(-30),rows=recent.map(s=>s.rooms.find(r=>r.room_id===roomId));
-    const maxValue=Math.max(24,...rows.flatMap(r=>r?keys.map(k=>r[k]??0):[]));const top=Math.ceil(maxValue/6)*6;
-    const left=40,right=width-12,bottom=height-28,upper=12;ctx.font='11px system-ui';ctx.fillStyle='#a5b2c9';ctx.strokeStyle='#29374c';
+    const maxValue=Math.max(24,...rows.flatMap(r=>r?keys.map(k=>r[k]??0):[]));const top=Math.ceil(maxValue/4)*4;
+    const left=40,right=width-12,bottom=height-28,upper=24;ctx.font='11px system-ui';ctx.fillStyle='#a5b2c9';ctx.strokeStyle='#29374c';
     for(let i=0;i<=4;i++){const y=bottom-(bottom-upper)*i/4;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillText(String(Math.round(top*i/4)),4,y+3);}
-    ctx.fillText('fps',4,12);ctx.fillText('最早',left,bottom+20);ctx.fillText('最新',right-26,bottom+20);
+    ctx.fillText('帧/秒',4,12);ctx.fillText('最早',left,bottom+20);ctx.fillText('最新',right-26,bottom+20);
     if(rows.length<2){ctx.fillText('等待连续采样…',left+12,upper+26);return;}
     // Keep gaps for missing/inactive/unsupported metrics instead of inventing zeroes.
     for(let k=0;k<keys.length;k++){
-      ctx.beginPath();ctx.strokeStyle=colors[k];ctx.lineWidth=2;let started=false;
+      ctx.beginPath();ctx.strokeStyle=colors[k];ctx.setLineDash([[],[7,4],[2,3]][k]);ctx.lineWidth=2;let started=false;
       for(let i=0;i<rows.length;i++){const v=rows[i]?.[keys[k]];if(v==null){started=false;continue;}const x=left+(right-left)*i/(rows.length-1),y=bottom-(bottom-upper)*v/top;if(started)ctx.lineTo(x,y);else{ctx.moveTo(x,y);started=true;}}
       ctx.stroke();
     }

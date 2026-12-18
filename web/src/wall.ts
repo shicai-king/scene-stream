@@ -27,7 +27,7 @@ class RoomTile{
     this.badge.textContent=stateLabels[room.state]||room.state;this.badge.dataset.state=room.state;
     this.prompt.textContent=room.current_prompt?`最新投递：${room.current_prompt}`:'暂无提示词';
     this.send.disabled=room.state!=='LIVE'||this.sending;
-    if(room.state==='STARTING'&&previous!=='STARTING'){this.epoch++;this.packet=null;this.firstFrame=null;this.rendered=0;this.connectedAt=performance.now();this.ctx.clearRect(0,0,this.canvas.width,this.canvas.height);}
+    if(room.state==='STARTING'&&previous!=='STARTING'){this.epoch++;this.packet=null;this.firstFrame=null;this.rendered=0;this.canvas.dataset.renderedFrames='0';delete this.canvas.dataset.frameSeq;this.connectedAt=performance.now();this.ctx.clearRect(0,0,this.canvas.width,this.canvas.height);}
     if(room.state!=='LIVE'){
       this.overlay.hidden=false;this.overlay.textContent=room.error||stateLabels[room.state]||room.state;
       if(room.state!=='STARTING'&&previous!==room.state){this.epoch++;this.packet=null;}
@@ -54,7 +54,7 @@ class RoomTile{
         else if(msg.type==='viewers')this.update({...this.room,viewers:msg.count});
         else if(msg.type==='prompt_status'){
           if(msg.prompt.id===this.latestPromptId)this.updateStatus(msg.prompt);
-          if(msg.prompt.status==='sent')this.prompt.textContent=`最新投递：${msg.prompt.text}`;
+          if(msg.prompt.status==='sent'){this.room.current_prompt=msg.prompt.text;this.prompt.textContent=`最新投递：${msg.prompt.text}`;}
         }else if(msg.type==='error')this.streamInfo.textContent=msg.message||'连接失败';
       }catch{this.streamInfo.textContent='收到无法识别的事件';}
     };
@@ -79,7 +79,7 @@ class RoomTile{
         this.ctx.drawImage(bitmap,0,0);bitmap.close();this.rendered++;
         this.canvas.dataset.roomId=meta.room_id;this.canvas.dataset.frameSeq=String(meta.frame_seq);this.canvas.dataset.renderedFrames=String(this.rendered);
         if(this.firstFrame===null)this.firstFrame=Math.round(performance.now()-this.connectedAt);
-        this.overlay.hidden=true;this.streamInfo.textContent=`源收帧 ${meta.source_fps.toFixed(1)} fps · 首帧 ${(this.firstFrame/1000).toFixed(2)} s`;
+        this.overlay.hidden=true;this.streamInfo.textContent=`服务端收图 ${meta.source_fps.toFixed(1)} 帧/秒 · 首帧 ${(this.firstFrame/1000).toFixed(2)} s`;
       }
     }catch{if(!this.closed)this.streamInfo.textContent='等待下一帧';}
     finally{this.decoding=false;if(this.packet&&!this.closed)void this.draw();}

@@ -51,23 +51,23 @@
           <div id="wall-grid" class="wall-grid"></div>
         </section>
         <section id="monitor-view" class="operations-view" hidden aria-label="系统运行监控">
-          <div class="operations-heading"><div><h1>系统运行监控</h1><p>每 2 秒采样，保留最近 300 个采样点；不将 Mock 帧率当作真实模型性能。</p></div><span id="monitor-status" class="ops-chip" aria-live="polite">等待数据</span></div>
+          <div class="operations-heading"><div><h1>系统运行监控</h1><p>每 2 秒更新一次，保留最近 300 次记录。模拟画面只用来测试功能。</p></div><span id="monitor-status" class="ops-chip" aria-live="polite">等待数据</span></div>
           <div class="monitor-kpis">
-            <div class="metric-card"><span>直播中 / 已配置实例</span><strong id="monitor-active">—</strong></div>
+            <div class="metric-card"><span>直播中 / 总生成名额</span><strong id="monitor-active">—</strong></div>
             <div class="metric-card"><span>在线观看连接</span><strong id="monitor-viewers">—</strong></div>
             <div class="metric-card"><span>服务运行时间</span><strong id="monitor-uptime">—</strong></div>
             <div class="metric-card"><span>直播间平均首帧等待</span><strong id="monitor-first">—</strong></div>
           </div>
           <div class="ops-panel"><div class="ops-panel-heading"><h2>生成资源状态</h2><span id="monitor-capacity-label" class="ops-note">—</span></div><div id="monitor-capacity" class="capacity-grid"></div></div>
           <div class="ops-panel">
-            <div class="ops-panel-heading"><h2>房间实时帧率</h2><label for="monitor-room">房间 <select id="monitor-room"></select></label></div>
-            <div class="chart-key"><span style="--series:#80dcc2">上游收帧</span><span style="--series:#b4a0ff">JPEG 中继</span><span style="--series:#eebf82">观众渲染均值</span></div>
+            <div class="ops-panel-heading"><h2>每秒处理的画面数</h2><label for="monitor-room">房间 <select id="monitor-room"></select></label></div>
+            <div class="chart-key"><span style="--series:#80dcc2">服务端收到</span><span style="--series:#b4a0ff">准备好分发</span><span style="--series:#eebf82">浏览器显示均值</span></div>
             <canvas id="monitor-chart" width="640" height="220" aria-label="最近 30 个采样点的帧率趋势"></canvas>
-            <p class="ops-note">首帧指开播到服务端接收首帧；观众渲染均值仅来自有近期有效上报的连接。</p>
+            <p class="ops-note">三条线分别表示服务端收到、处理好可分发、浏览器实际画出的图片数。只统计近期有上报的浏览器，空白表示暂无数据。这些数字不能直接衡量模型生成速度。</p>
           </div>
-          <div class="ops-panel"><div class="ops-panel-heading"><h2>提示词统计</h2><strong id="monitor-prompts">—</strong></div><div id="monitor-prompt-bar" class="prompt-bar" aria-hidden="true"></div><p id="monitor-terminal" class="ops-note">—</p><p class="ops-note">当前服务进程累计；已投递表示数据通道发送成功，不等同于视觉响应。</p></div>
-          <div class="ops-panel"><div class="ops-panel-heading"><h2>各房间运行明细</h2></div><div class="ops-table-wrap"><table class="ops-table"><thead><tr><th>房间</th><th>状态 / 后端</th><th>观众</th><th>上游 fps</th><th>中继 fps</th><th>渲染 fps</th><th>首帧</th><th>提交</th><th>投递</th><th>投递 p95</th></tr></thead><tbody id="monitor-rows"></tbody></table></div></div>
-          <div class="monitor-actions"><span id="monitor-count">已记录 0 / 300 个采样点</span><button class="quiet-button" id="monitor-refresh" type="button">立即刷新</button><button class="quiet-button" id="monitor-clear" type="button">清空采样</button><button class="primary-button" id="monitor-export" type="button" disabled>导出实验 CSV</button></div>
+          <div class="ops-panel"><div class="ops-panel-heading"><h2>提示词统计</h2><strong id="monitor-prompts">—</strong></div><div id="monitor-prompt-bar" class="prompt-bar" aria-hidden="true"></div><p id="monitor-terminal" class="ops-note">—</p><p class="ops-note">从服务启动开始累计。已投递表示指令发了出去，画面何时改变要另看视频。</p></div>
+          <div class="ops-panel"><div class="ops-panel-heading"><h2>各房间运行明细</h2></div><p class="ops-note">首帧等待从申请开播算到服务端收到第一张图。投递耗时按最近最多 256 条成功指令从快到慢排列，取排到 95% 时的耗时。</p><div class="ops-table-wrap"><table class="ops-table"><thead><tr><th>房间</th><th>状态 / 后端</th><th>观众</th><th>收到帧/秒</th><th>分发帧/秒</th><th>显示帧/秒</th><th>首帧</th><th>提交</th><th>投递</th><th>投递耗时 95%</th></tr></thead><tbody id="monitor-rows"></tbody></table></div></div>
+          <div class="monitor-actions"><span id="monitor-count">已记录 0 / 300 个采样点</span><button class="quiet-button" id="monitor-refresh" type="button">立即刷新</button><button class="quiet-button" id="monitor-clear" type="button">清空采样</button><button class="primary-button" id="monitor-export" type="button" disabled>导出数据表（CSV）</button></div>
         </section>
         <section id="library-view" class="operations-view" hidden aria-label="本地素材库">
           <div class="operations-heading"><div><h1>本地素材库</h1><p>截图与录像仅保存在当前浏览器，不会上传服务器。请下载备份重要素材。</p></div><span id="library-status" class="ops-chip" aria-live="polite">等待读取</span></div>
