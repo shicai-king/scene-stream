@@ -9,6 +9,7 @@ import time
 import uuid
 import httpx
 
+from .admission import PoolSample, RoomAdmission
 from .config import RoomConfig, Settings, WorkerConfig
 from .eventlog import EventLog, utc_now
 from .media import make_source
@@ -69,9 +70,10 @@ class Room:
 
 
 class RoomManager:
-    def __init__(self, settings: Settings, source_factory=make_source):
+    def __init__(self, settings: Settings, source_factory=make_source, *, admission: RoomAdmission | None = None):
         self.settings = settings
         self.metrics_started = time.monotonic()
+        self.admission = admission
         self.log = EventLog(settings.log_path)
         self.workers = [Worker(w) for w in settings.workers]
         self.configured_room_ids = [r.id for r in settings.rooms]
@@ -177,12 +179,24 @@ class RoomManager:
             return "ALL_IN_USE"
         return "NO_CAPACITY"
 
+    async def observe_pool(self, sample: PoolSample):
+        """Use only observations from the pool owner, never viewer requests."""
+        if self.admission is None:
+            raise RuntimeError("Dynamic admission is disabled")
+        async with self.lock:
+            self.admission.observe(sample)
+
     def capacity(self) -> Capacity:
         states = [w.state for w in self.workers]
         active, reserved = states.count("BUSY"), states.count("RESERVED")
         resetting, quarantined, free = states.count("RESETTING"), states.count("QUARANTINED"), states.count("FREE")
         healthy = sum(s in {"FREE", "RESERVED", "BUSY"} for s in states)
         limit = min(healthy, self.settings.active_limit or healthy)
+        if self.admission is not None:
+            # Count a reservation immediately. Even after stopping, a worker
+            # may own memory until its cleanup has been verified.
+            ceiling = self.admission.limit() - resetting - quarantined
+            limit = max(active + reserved, min(limit, ceiling))
         available = max(0, min(free, limit - active - reserved))
         slots = [WorkerSlot(id=w.config.id, state=w.state, room_id=w.room_id,
                             room_name=self.rooms[w.room_id].config.name if w.room_id in self.rooms else None,
