@@ -3456,8 +3456,9 @@
   "guide": {
     "author": "f17d764fa477d70f1f2b36ac3716110112541254",
     "capture": "既有真实模型实验的汇总与逐例数据。本次在本机复算，不包含新显卡测量。",
-    "decoder": "固定各段输入，384×224，141 帧，ms 为全段五个取样帧的 MUSIQ 分数。idx 是图示在数组中从 0 起的位置。mae/rmse 是相对完整还原器 wan 的每通道差异，edge 是四邻域二阶差分绝对值的均值。",
+    "decoder": "固定各段输入，384×224，141 帧，ms 为全段五个取样帧的 MUSIQ 分数。idx 是图示在数组中从 0 起的位置。mae/rmse 是相对完整解码器 wan 的每通道差异，edge 是四邻域二阶差分绝对值的均值。",
     "eventLabel": "events 只记实验房间、从 0 开始的循环和九选一目标代号。",
+    "fishScores": "trace.fishScores 是小丑鱼、种子 42 在第 14、44、74、104、134、164 帧的 MUSIQ 评分，stock 为甲，mapped 为乙。",
     "flagOrder": [
       "fbase18",
       "flean18",
@@ -3482,7 +3483,7 @@
       "帆船",
       "向日葵"
     ],
-    "schedule": "stock 直接标签，half2、half3、mapped 分别近似系数 2、3、5 变换后刻度。photo 是六张 MUSIQ 抽帧均值，motion 是跨 4 帧的典型角点位移。seconds 和 fps 只计跳过前四轮后的 132 帧生成耗时与汇总速度。",
+    "schedule": "labels 是四次去噪传给模型的时间步。stock 直接使用配置值，half2、half3、mapped 把噪声与上次估计之比分别乘 2、3、5 后换算取整。photo 是六帧的 MUSIQ 均分，motion 是跨 4 帧的典型角点位移。seconds 和 fps 只计前四轮之后的 132 帧。",
     "scope": "2aced4ded3513a76cd35f0dbfb42fbfbf5e98ab0",
     "scratch": "独立的六房临时空间复用对照，first 逐层分配，lean 顺序复用，temp_mib 是临时键值的唯一存储总量，update_ms 是有修正的整轮耗时中位数。",
     "traceGroups": "realRoundMs 从组号 60 到 75。第 64 号组对应第二房间改词。",
@@ -3980,6 +3981,24 @@
       "wire": 30.41108
     },
     "first": 766,
+    "fishScores": {
+      "mapped": [
+        72.6375,
+        73.3578,
+        73.3335,
+        73.7716,
+        67.912,
+        65.3061
+      ],
+      "stock": [
+        67.128,
+        68.6986,
+        68.5932,
+        63.895,
+        65.9183,
+        61.8193
+      ]
+    },
     "index": 64,
     "lengths": [
       46,

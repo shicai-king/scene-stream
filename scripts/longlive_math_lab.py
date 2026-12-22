@@ -12,12 +12,12 @@ from pathlib import Path
 
 
 def shift(u, factor=5):
-    """将均匀的噪声刻度变成训练用刻度。"""
+    """将噪声与上次估计的比例从 u : (1-u) 改成 factor*u : (1-u)。"""
     return factor * u / (1 + (factor - 1) * u)
 
 
 def nearest(label):
-    """用实数模拟 Scope 按标签查表，忽略浮点舍入。顺序与源码一致。"""
+    """给定传给模型的时间步，查出实际混合时的噪声比例。"""
     grid = (shift(i / 1000) for i in range(1000, 0, -1))
     return min(grid, key=lambda s: abs(1000 * s - label))
 
@@ -34,11 +34,12 @@ def flow_demo():
         estimate = predict_clean(noisy, s, exact_v + error)
         assert math.isclose(estimate - clean, -s * error, abs_tol=1e-12)
         print(f"速度偏差 {error:+.1f}，干净值估计 {estimate:.2f}，误差 {estimate-clean:+.2f}")
-    print("原数字   直接查标签    先按下标查表    取整再查标签")
+    print("每次去噪，甲直接用配置值，乙先换算再取整。")
+    print("甲时间步  甲噪声比例      乙取整前  乙时间步  乙噪声比例")
     for n in (1000, 750, 500, 250):
         warped = shift(n / 1000)
         label = round(warped * 1000)
-        print(f"{n:>6}   {nearest(n):.6f}      {warped:.6f}       {nearest(label):.6f}")
+        print(f"{n:>6}    {nearest(n):9.4%}    {warped*1000:9.3f}   {label:>5}    {nearest(label):9.4%}")
 
 
 def rotate(x, pos):
@@ -106,6 +107,10 @@ def recache(history, anchors, query_count, *, remove_anchors=False, reset_pos=Fa
 
 
 def cache_demo(trials=64):
+    keys, values = [(1,)] * 9, [1] * 3 + [0] * 6
+    print("给 191 算结果，开头三帧的值为 1，最近六帧为 0，权重相同。")
+    print(f"跳过 183 至 185 三行仍得 {attention((0,), keys, values):.4f}，"
+          f"再误删开头三列得到 {attention((0,), keys[3:], values[3:]):.4f}。")
     rng = random.Random(42)
 
     def pair():
@@ -157,6 +162,12 @@ def records(data):
     """根据逐例摘要复算统计。网络、显卡和生成模型均不参与。"""
     clips = data["clips"]
     assert len({(q["scene"], q["seed"]) for q in clips}) == len(clips) == 18
+    if scores := data["trace"].get("fishScores"):
+        fish = next(q for q in clips if (q["scene"], q["seed"]) == (1, 42))
+        for title, path in (("甲", "stock"), ("乙", "mapped")):
+            avg = statistics.mean(scores[path])
+            assert abs(avg - fish[path]["photo"]) < 0.0001
+            print(f"小丑鱼{title}，第 74 帧 {scores[path][2]:.2f}，六帧平均 {avg:.2f}")
     for path in ("stock", "half2", "half3", "mapped"):
         tag = "、".join(map(str, data["schedule"][path]["labels"]))
         for key in ("photo", "motion"):
@@ -168,7 +179,7 @@ def records(data):
             metric = "抽帧评分" if key == "photo" else "四帧位移"
             delta = "（基准）" if path == "stock" else f"  高于基准 {wins} / 18"
             print(f"{tag}  {metric}均值 {avg:.4f}{delta}")
-    for name, key in (("完整还原", "wan"), ("轻量还原", "tae")):
+    for name, key in (("完整解码", "wan"), ("轻量解码", "tae")):
         rows = [d[key] for d in data["decoders"]]
         for record in rows:
             assert abs(statistics.mean(record["ms"]) - record["mean"]) < 1e-4
