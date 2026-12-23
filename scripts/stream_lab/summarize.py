@@ -26,7 +26,9 @@ def tidy(data):
     return round(data, 3) if isinstance(data, float) else data
 
 
-def playback_screen(trace, start, seconds, target=20):
+def playback_screen(
+    trace, start, seconds, target=20, *, history=None, include_depth=True, drain_events=None
+):
     """Replay the speed condition only; never infer memory for an untested room.
 
     A new room needs five seconds of playback before reading rates. Sample
@@ -36,7 +38,7 @@ def playback_screen(trace, start, seconds, target=20):
     """
 
     def depth(r, point):
-        history = r.get("depths", ())
+        history = r.get("depths", ()) if include_depth else ()
         i = bisect_left(history, point, key=lambda row: row[0])
         return history[i - 1][1] if i else 0
 
@@ -59,6 +61,8 @@ def playback_screen(trace, start, seconds, target=20):
         valid = [r for r in active if arrivals[r["session"]][0] <= left]
         if not valid or len(valid) != len(active):
             summary["settling"] += 1
+            if history is not None:
+                history.append([sec, "settling", None, None])
             streak = 0
             continue
         fps = []
@@ -71,6 +75,13 @@ def playback_screen(trace, start, seconds, target=20):
         ids = {r["session"] for r in valid}
         latencies = [(end - t) * 1000 for s, t, end in commands if s in ids and left <= end < right]
         pending = [(right - t) * 1000 for s, t, end in commands if s in ids and t < right <= end]
+        depths = [(r["session"], depth(r, left), depth(r, right)) for r in valid]
+        if drain_events is not None:
+            drain_events.extend(
+                [sec, session, before, after]
+                for session, before, after in depths
+                if before - after > 12
+            )
         w = PlaybackWindow(
             right,
             len(ids),
@@ -79,14 +90,17 @@ def playback_screen(trace, start, seconds, target=20):
             max(gaps),
             percentile(latencies) or 0,
             max(pending, default=0),
-            max(0, *(depth(r, left) - depth(r, right) for r in valid)),
+            max(0, *(before - after for _, before, after in depths)),
         )
         if not w.ceiling(target):
             streak = 0
-            summary["slow"] += 1
+            state = "slow"
         else:
             streak += 1
-            summary["recovering" if streak < 3 else "ready"] += 1
+            state = "recovering" if streak < 3 else "ready"
+        summary[state] += 1
+        if history is not None:
+            history.append([sec, state, w.slowest_fps, w.longest_gap_ms])
     return dict(summary)
 
 
@@ -168,12 +182,22 @@ def summarize(trace, samples):
     aligned = [e for e in samples if a <= e["t"] <= b]
     assert aligned and batches
 
+    def longest_interval(records):
+        return max((b["t"] - a["t"] for a, b in zip(records, records[1:])), default=0.0)
+
     def stats(items):
         if not items:
             return {"count": 0}
         return dict(
             count=len(items),
             median_ms=median(e["ms"] for e in items),
+            # When compression is sequential, pair the two measurements
+            # from the same round before taking the median. No schedule gap.
+            sequential_work_ms=(
+                median(e["ms"] + e["jpeg_ms"] for e in items if "jpeg_ms" in e)
+                if not args.get("overlap")
+                else None
+            ),
             p95_ms=percentile([e["ms"] for e in items]),
             stages_ms={k: median(e["stages"][k] for e in items) for k in items[0]["stages"]},
             jpeg_ms=median(e["jpeg_ms"] for e in items if "jpeg_ms" in e),
@@ -182,12 +206,25 @@ def summarize(trace, samples):
     cleaned = [e for e in events if e["event"] == "retire"]
     assert sorted(e["session"] for e in cleaned if e["cleaned"]) == sorted(all_receipts)
     early = [e["ms"] for e in cleaned if e["t"] < b]
+    speed_trace = []
+    drain_events = []
+    speed_checks = playback_screen(
+        trace, a, args["seconds"], history=speed_trace, drain_events=drain_events
+    )
     return tidy(
         dict(
             config=args,
+            allocator_expandable=next(
+                (e["expandable_segments"] for e in events if e["event"] == "allocator"), None
+            ),
             examples=examples,
             prime_seconds=sum(e["elapsed"] for e in events if e["event"] == "prime"),
-            speed_checks=playback_screen(trace, a, args["seconds"]),
+            speed_checks=speed_checks,
+            receiver_checks=playback_screen(trace, a, args["seconds"], include_depth=False),
+            speed_trace=speed_trace,
+            drain_events=drain_events,
+            engine_load_s=next((e["elapsed"] for e in events if e["event"] == "loaded"), None),
+            worker_to_play_s=a - samples[0]["t"] if samples else None,
             depth_observed=all(r.get("depths") for r in trace["rooms"]),
             max_ready_frames=max(
                 (v for r in trace["rooms"] for _, v in r.get("depths", [])), default=None
@@ -201,12 +238,15 @@ def summarize(trace, samples):
             update_p95_ms=percentile(latency),
             update_median_ms=percentile(latency, 50),
             new_first_ms=[r["start_ms"] for r in rows if r["late_open"]],
+            peak_mib=math.ceil(max(e["dev"][0][0] for e in samples)),
             memory_gib=max(e["dev"][0][0] for e in samples) / 1024,
             live_memory_gib=max(e["dev"][0][0] for e in aligned) / 1024,
             host_gib=max(e.get("VmHWM", 0) for e in samples) / 1024,
             busy_pct=mean(e["dev"][0][1] for e in aligned),
             power_w=mean(e["dev"][0][3] for e in aligned),
             samples=len(aligned),
+            longest_sample_gap_s=longest_interval(samples),
+            longest_live_sample_gap_s=longest_interval(aligned),
             initial_quiet=stats(start_period),
             full_quiet=stats(steady),
             batches=Counter(len(e["rooms"]) for e in batches),
@@ -216,6 +256,11 @@ def summarize(trace, samples):
             cleanup_ms=early,
             prompt_ms=latency,
             prefetched=events[-1].get("consumed", 0),
+            early_releases=events[-1].get("early_releases", 0),
+            torch_peak_mib=events[-1]["memory"][0][1] if events[-1].get("memory") else None,
+            torch_reserved_peak_mib=events[-1]["memory"][0][3]
+            if events[-1].get("memory")
+            else None,
             discarded=events[-1].get("discarded", 0),
             prefetch_ms=[e["ms"] for e in events if e["event"] == "prefetch"],
             changed_batches=stats(

@@ -34,7 +34,10 @@ def main(argv=None):
     parser.add_argument("--rooms", type=int, help="只看指定房数，省略时优先列出并发多的组合")
     parser.add_argument("--engine", help="只比较指定生成和传输实现")
     parser.add_argument("--fps", type=int, default=20)
-    parser.add_argument("--data", type=Path, default=ROOT / "results" / "capacity.json")
+    records = parser.add_mutually_exclusive_group()
+    records.add_argument("--data", type=Path, default=ROOT / "results" / "capacity.json")
+    records.add_argument("--streaming", action="store_true",
+                         help="改用单卡共享模型、两次中途换房、每房一个本机收图端的记录")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     if args.gpu is not None and args.gpu < 0:
@@ -46,10 +49,16 @@ def main(argv=None):
     try:
         card = (device(args.gpu) if args.gpu is not None else
                 Card(name="待确认的显卡", total_mib=args.gib * 1024, free_mib=args.gib * 1024))
-        raw = json.loads(args.data.read_text(encoding="utf-8"))
-        if not isinstance(raw, list):
-            raise ValueError("实验记录应为数组")
-        rows = [Run.model_validate(r) for r in raw]
+        if args.streaming:
+            from scripts.stream_lab.profiles import profiles
+
+            path = ROOT / "results" / "streaming.json"
+            rows = profiles(json.loads(path.read_text(encoding="utf-8")))
+        else:
+            raw = json.loads(args.data.read_text(encoding="utf-8"))
+            if not isinstance(raw, list):
+                raise ValueError("实验记录应为数组")
+            rows = [Run.model_validate(r) for r in raw]
         if len({r.run for r in rows}) != len(rows):
             raise ValueError("实验名重复，请检查输入文件")
         options = ranked([
@@ -64,6 +73,8 @@ def main(argv=None):
             dict(**o.run.model_dump(), margin_mib=o.margin_mib, verdict=o.verdict) for o in options
         ]), ensure_ascii=False, indent=2))
         return
+    if args.streaming:
+        print("动态多房实验。每房一个本机收图端，三分钟内替换两次房间。这里只检查整场数据。")
     labels = dict(observed="同型卡有三分钟达标记录", retest_card="换卡需复测",
                   retest_budget="更低预算需复测", short="未满三分钟", tight="显存余量不足", slow="未达流畅或响应目标")
     effective = min(card.free_mib, args.budget_mib if args.budget_mib is not None else card.free_mib)
