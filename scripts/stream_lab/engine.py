@@ -70,6 +70,7 @@ class Engine:
         fused=False,
         packed=False,
         normalize=False,
+        release_text=False,
     ):
         constrain()
         self.width, self.height = width, height
@@ -77,6 +78,8 @@ class Engine:
         self.graph_sizes = frozenset(graph_sizes)
         self.joint = joint
         self.packed = packed
+        self.release_text = release_text
+        self.early_releases = 0
         if normalize and not fused:
             raise ValueError("merged normalization requires fused rotation")
         self.pool = deferred_load(width, height)
@@ -330,12 +333,20 @@ class Engine:
         sessions, items, qs, swaps = self.pack(requests)
         timer.mark("pack")
         starts = tuple(r.position for r in items)
+        owner = tuple((r.session, r.prompt) for r in items)
+        # The cross-attention cache encodes text for this exact ordered
+        # group. On a different owner or prompt it will be rebuilt anyway.
+        # Don't retain it during text encoding and video-history refresh.
+        # This does not touch any room's self-attention KV or VAE state.
+        if self.release_text and self.cross is not None and owner != self.last:
+            self.cross = None
+            self.last = ()
+            self.early_releases += 1
         changed = self.prepare(items, qs, timer)
         kv = view(self.kv, 0, size)
         emb = torch.cat([q.state.get("conditioning_embeds") for q in qs])
         if starts[0] > 9 and changed:
             self.refresh(qs, starts, changed, kv, emb)
-        owner = tuple((r.session, r.prompt) for r in items)
         if not self.cross or owner != self.last or changed:
             self.cross = initialize_crossattn_cache(self.gen, size, DT, D)
             self.last = owner

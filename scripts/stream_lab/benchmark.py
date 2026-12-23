@@ -420,6 +420,7 @@ class Replay:
                 fused=a.fused,
                 packed=a.packed,
                 normalize=a.normalize,
+                release_text=a.release_text,
             )
         )
         self.event("loaded", elapsed=now() - before)
@@ -484,6 +485,7 @@ class Replay:
             "end",
             memory=await self.gpu(stats),
             consumed=self.engine.consumed,
+            early_releases=self.engine.early_releases,
             discarded=self.engine.discarded,
         )
         out = Path(os.environ["BENCH_DIR"]) / (os.environ["BENCH_LABEL"] + ".json")
@@ -530,6 +532,7 @@ def main():
     p.add_argument("--fused", action="store_true")
     p.add_argument("--packed", action="store_true")
     p.add_argument("--normalize", action="store_true")
+    p.add_argument("--release-text", action="store_true")
     p.add_argument("--prefetch", action="store_true")
     p.add_argument("--overlap", action="store_true")
     p.add_argument("--native-jpeg", action="store_true")

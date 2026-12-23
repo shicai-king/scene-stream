@@ -69,6 +69,8 @@ def main():
         b, _ = run(pool, neighbor=5)
         c, _ = run(pool, reverse=True)
         d, _ = run(pool, prefetch=True)
+        pool.release_text = True
+        e, _ = run(pool)
 
         def summarize(x, y, k):
             return dict(
@@ -103,6 +105,8 @@ def main():
             changed_neighbor=[summarize(a, b, k) for k in (1, 2, 3)],
             reversed=[summarize(a, c, k) for k in (1, 2, 3)],
             prefetched=[summarize(a, d, k) for k in (1, 2, 3)],
+            released_text=[summarize(a, e, k) for k in (1, 2, 3)],
+            early_releases=pool.early_releases,
             used=pool.consumed,
             discarded=pool.discarded,
             swaps=swaps,
@@ -112,9 +116,11 @@ def main():
             time=round(time.monotonic() - start, 3),
         )
         print("proof", json.dumps(result), flush=True)
-        assert pool.consumed == 2 and pool.discarded == 2
+        assert pool.consumed == 2 and pool.discarded == 2 and pool.early_releases > 0
         assert all(
-            t["equal"] == t["total"] for name in ("prefetched", "reversed") for t in result[name]
+            t["equal"] == t["total"]
+            for name in ("prefetched", "reversed", "released_text")
+            for t in result[name]
         )
         assert all(
             result["changed_neighbor"][k]["equal"] == result["changed_neighbor"][k]["total"]
