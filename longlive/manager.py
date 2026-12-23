@@ -12,7 +12,7 @@ import httpx
 from .admission import PoolSample, RoomAdmission
 from .config import RoomConfig, Settings, WorkerConfig
 from .eventlog import EventLog, utc_now
-from .media import make_source
+from .media import ReadyProcess, ScopeSource, make_source
 from .metrics import RoomMetrics, ViewerRenderSample
 from .schemas import ApiError, Capacity, CreateRoom, PromptRequest, PromptView, RoomView, WorkerSlot, PerformanceSnapshot, RoomPerformance
 from .store import MAX_CREATE_KEYS, RoomStore
@@ -25,6 +25,7 @@ class Worker:
     room_id: str | None = None
     reason: str | None = None
     since: float = field(default_factory=time.monotonic)
+    ready_process: ReadyProcess | None = field(default=None, repr=False)
 
 
 @dataclass
@@ -330,6 +331,8 @@ class RoomManager:
                     self._event(room, "room_state", {"room": self.view(room).model_dump()})
                     self.log.emit("source_init_failed", room_id=room.config.id, error=type(exc).__name__)
             return
+        if isinstance(source, ScopeSource):
+            source.ready_process, worker.ready_process = worker.ready_process, None
         room.source = source
 
         async def on_frame(jpeg, meta):
@@ -508,6 +511,8 @@ class RoomManager:
             self.log.emit("worker_recovery_failed", room_id=room.config.id, error=f"{type(exc).__name__}: {exc}")
         async with self.lock:
             if worker:
+                worker.ready_process = (source.ready_process
+                                        if safe and isinstance(source, ScopeSource) else None)
                 self._set_worker(worker, "FREE" if safe else "QUARANTINED",
                                  None if safe else "reset_unverified")
                 worker.room_id = None

@@ -33,7 +33,7 @@ async def spawn():
     generation = uuid.uuid4().hex
     child = await asyncio.create_subprocess_exec(
         sys.executable, "/opt/longlive/scope_bootstrap.py", "--host", "0.0.0.0", "--port", "8000", "-N",
-        start_new_session=True,
+        start_new_session=True, env={**os.environ, "LONGLIVE_CHILD_GENERATION": generation},
     )
     deadline = time.monotonic() + float(os.getenv("WORKER_STARTUP_TIMEOUT_S", "90"))
     async with httpx.AsyncClient(timeout=3, trust_env=False) as client:

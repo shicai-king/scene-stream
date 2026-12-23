@@ -8,6 +8,7 @@ longlive/*
 deploy/*
 !deploy/supervisor.py
 !deploy/scope_bootstrap.py
+!deploy/handoff.py
 !scripts/
 scripts/*
 !scripts/probe_gpu.py

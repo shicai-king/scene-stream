@@ -4,6 +4,8 @@ from __future__ import annotations
 import asyncio
 from collections import deque
 from fractions import Fraction
+from dataclasses import dataclass, field
+import re
 import io
 import json
 import math
@@ -167,11 +169,25 @@ class MockSource(WebRTCSource):
         return not self.config.fail_reset
 
 
+@dataclass(frozen=True)
+class ReadyProcess:
+    """Ephemeral proof held only by the dedicated worker's manager."""
+
+    generation: str
+    ticket: str = field(repr=False)
+    configuration: str = field(repr=False)
+    status: str = field(repr=False)
+    prepared_at: float
+
+
 class ScopeSource(WebRTCSource):
     def __init__(self, *args):
         super().__init__(*args)
         self.http = httpx.AsyncClient(base_url=self.config.endpoint.rstrip("/"), timeout=30, trust_env=False)
         self.upstream_id = None
+        self.ready_process: ReadyProcess | None = None
+        self.generation: str | None = None
+        self.ownership_uncertain = False
 
     async def reset_owned_process(self):
         if self.config.launch_mode != "managed" or not self.config.control_endpoint:
@@ -182,29 +198,68 @@ class ScopeSource(WebRTCSource):
             data = response.json()
             if not data.get("process_replaced") or not data.get("generation"):
                 raise RuntimeError("Supervisor did not verify process replacement")
+            self.generation = data["generation"]
         return True
 
-    async def load_pipeline(self):
+    async def load_pipeline(self, *, prepare=False):
         params = {"height": self.config.height, "width": self.config.width, "base_seed": self.config.seed, "quantization": None, "vace_enabled": False, **self.config.load_params}
-        response = await self.http.post("/api/v1/pipeline/load", json={"pipeline_ids": [self.config.pipeline_id], "load_params": params})
+        extra = {}
+        if prepare and self.config.reuse_clean_process and self.generation:
+            extra["headers"] = {"x-longlive-prepare": self.generation}
+        response = await self.http.post("/api/v1/pipeline/load", json={"pipeline_ids": [self.config.pipeline_id], "load_params": params}, **extra)
         response.raise_for_status()
+        ticket = response.headers.get("x-longlive-ticket", "") if extra else ""
         deadline = time.monotonic() + self.settings.pipeline_ready_timeout_s
         while time.monotonic() < deadline:
             response = await self.http.get("/api/v1/pipeline/status")
             response.raise_for_status()
             data = response.json()
             if data.get("status") == "loaded":
+                if (ticket and re.fullmatch("[a-f0-9]{48}", ticket)
+                        and data.get("pipeline_id") == self.config.pipeline_id):
+                    self.ready_process = ReadyProcess(
+                        self.generation, ticket, self.config.model_dump_json(),
+                        json.dumps(data, sort_keys=True), time.monotonic(),
+                    )
                 return
             if data.get("status") == "error":
                 raise RuntimeError(str(data.get("error", "Pipeline load failed")))
             await asyncio.sleep(1)
         raise TimeoutError("Pipeline loading deadline exceeded")
 
+    async def _claim_headers(self) -> dict:
+        """Consume local eligibility before any await. The child checks it again at offer."""
+        ready, self.ready_process = self.ready_process, None
+        if (ready is None or not self.config.reuse_clean_process
+                or self.config.launch_mode != "managed" or not self.config.control_endpoint):
+            return {}
+        self.ownership_uncertain = True
+        async with httpx.AsyncClient(timeout=self.settings.reset_timeout_s, trust_env=False) as client:
+            response = await client.get(self.config.control_endpoint.rstrip("/") + "/healthz")
+            response.raise_for_status()
+            info = response.json()
+        if info.get("status") != "running" or info.get("generation") != ready.generation:
+            raise RuntimeError("Managed child changed before handoff")
+        response = await self.http.get("/api/v1/pipeline/status",
+                                       headers={"x-longlive-check": ready.ticket})
+        response.raise_for_status()
+        if response.headers.get("x-longlive-verified") != "1":
+            raise RuntimeError("Exclusive handoff unavailable")
+        if (not 0 <= time.monotonic() - ready.prepared_at <= 120
+                or ready.configuration != self.config.model_dump_json()
+                or json.dumps(response.json(), sort_keys=True) != ready.status):
+            # Known unused child, expired or differently configured. Cold start.
+            self.ownership_uncertain = False
+            return {}
+        return {"headers": {"x-longlive-claim": ready.ticket}}
+
     async def start(self, on_frame: FrameCallback, on_error: ErrorCallback):
         self.on_frame, self.on_error = on_frame, on_error
-        if self.config.launch_mode == "managed":
-            await self.reset_owned_process()
-        await self.load_pipeline()
+        extra = await self._claim_headers()
+        if not extra:
+            if self.config.launch_mode == "managed":
+                await self.reset_owned_process()
+            await self.load_pipeline()
         pipeline_id = self.config.pipeline_id
         sink_id = f"{pipeline_id}-output"
         # An explicit sink selects Scope's output-only track. Its legacy video
@@ -218,8 +273,9 @@ class ScopeSource(WebRTCSource):
         parameters = {"pipeline_ids": [pipeline_id], "graph": graph, "input_mode": "text", "manage_cache": True, "denoising_step_list": [1000, 750, 500, 250], **self.config.runtime_params, "prompts": [{"text": self.prompt, "weight": 1.0}]}
         async with asyncio.timeout(self.settings.connect_timeout_s):
             await self.pc.setLocalDescription(await self.pc.createOffer())
-            response = await self.http.post("/api/v1/webrtc/offer", json={"type": self.pc.localDescription.type, "sdp": self.pc.localDescription.sdp, "initialParameters": parameters}, timeout=self.settings.connect_timeout_s)
+            response = await self.http.post("/api/v1/webrtc/offer", json={"type": self.pc.localDescription.type, "sdp": self.pc.localDescription.sdp, "initialParameters": parameters}, timeout=self.settings.connect_timeout_s, **extra)
             response.raise_for_status()
+            self.ownership_uncertain = False
             answer = response.json()
             self.upstream_id = answer["sessionId"]
             await self.pc.setRemoteDescription(RTCSessionDescription(type=answer["type"], sdp=answer["sdp"]))
@@ -228,7 +284,10 @@ class ScopeSource(WebRTCSource):
 
     async def stop(self) -> bool:
         await self.close_peer()
+        self.ready_process = None
         try:
+            if self.ownership_uncertain:
+                return False
             if self.upstream_id:
                 try:
                     await self.http.delete(f"/api/v1/webrtc/offer/{self.upstream_id}", timeout=self.settings.reset_timeout_s)
@@ -236,7 +295,10 @@ class ScopeSource(WebRTCSource):
                     pass  # Owned process replacement below is the isolation boundary.
             if not await self.reset_owned_process():
                 return False  # Never recycle external workers on HTTP health alone.
-            await self.load_pipeline()
+            if self.config.reuse_clean_process:
+                await self.load_pipeline(prepare=True)
+            else:
+                await self.load_pipeline()
             return True
         finally:
             await self.http.aclose()

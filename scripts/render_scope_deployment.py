@@ -11,6 +11,8 @@ parser.add_argument("--node-image", default="node:22.16.0-bookworm-slim")
 parser.add_argument("--port", type=int, default=8080)
 parser.add_argument("--width", type=int, default=384)
 parser.add_argument("--height", type=int, default=224)
+parser.add_argument("--reuse-clean-process", action="store_true",
+                    help="Enable a verified, single-use handoff after managed cleanup")
 parser.add_argument("--force", action="store_true", help="Replace existing generated deployment files")
 parser.add_argument("--worker-startup-timeout", type=int, default=90, help="Seconds for the owned Scope process to reach HTTP readiness")
 parser.add_argument("--pipeline-ready-timeout", type=int, default=600, help="Separate model-loading deadline in seconds")
@@ -40,6 +42,8 @@ for i, gpu in enumerate(ids):
     name = f"worker-{i+1}"
     Path("logs", name).mkdir(parents=True, exist_ok=True)
     base["workers"].append({"id": name, "backend": "scope", "endpoint": f"http://{name}:8000", "control_endpoint": f"http://{name}:9100", "launch_mode": "managed", "pipeline_id": "longlive", "width": args.width, "height": args.height, "seed": 42+i})
+    if args.reuse_clean_process:
+        base["workers"][-1]["reuse_clean_process"] = True
     services[name] = {"build": {"context": ".", "dockerfile": "deploy/Dockerfile.scope", "args": {"SCOPE_IMAGE": args.scope_image}}, "image": "longlive-scope:0.2.5", "init": True, "restart": "unless-stopped", "shm_size": "2gb", "environment": {"CUDA_VISIBLE_DEVICES": "0", "NVIDIA_VISIBLE_DEVICES": gpu, "DISABLE_SAGEATTENTION": "1", "HF_HUB_DISABLE_TELEMETRY": "1", "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"}, "volumes": ["./models:/models", f"./logs/{name}:/logs"], "expose": ["8000", "9100"], "deploy": {"resources": {"reservations": {"devices": [{"driver": "nvidia", "device_ids": [gpu], "capabilities": ["gpu"]}]}}}, "healthcheck": {"test": ["CMD", "/app/.venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9100/healthz', timeout=2)"], "interval": "10s", "timeout": "3s", "start_period": "90s", "retries": 12}}
     services["hub"]["depends_on"][name] = {"condition": "service_healthy"}
     services[name]["environment"]["WORKER_STARTUP_TIMEOUT_S"] = str(args.worker_startup_timeout)

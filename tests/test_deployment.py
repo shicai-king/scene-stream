@@ -70,3 +70,16 @@ def test_invalid_deployment_does_not_write_config(tmp_path, args):
     assert render(tmp_path, *args).returncode != 0
     assert not (tmp_path / 'compose.scope.local.yaml').exists()
     assert not (tmp_path / 'configs/workers.local.yaml').exists()
+
+
+def test_managed_handoff_is_opt_in(tmp_path):
+    prepare(tmp_path)
+    workers = tmp_path / "configs/workers.local.yaml"
+    assert render(tmp_path).returncode == 0
+    assert not any(w.get("reuse_clean_process") for w in yaml.safe_load(workers.read_text())["workers"])
+    assert render(tmp_path, "--force", "--reuse-clean-process").returncode == 0
+    assert all(w["reuse_clean_process"] for w in yaml.safe_load(workers.read_text())["workers"])
+    for variant in ("scope", "runtime"):
+        dockerfile = ROOT / "deploy" / f"Dockerfile.{variant}"
+        assert "deploy/handoff.py" in dockerfile.read_text()
+        assert "!deploy/handoff.py" in Path(str(dockerfile) + ".dockerignore").read_text()

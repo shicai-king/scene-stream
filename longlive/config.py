@@ -20,11 +20,14 @@ class WorkerConfig(BaseModel):
     seed: int = 42
     load_params: dict = Field(default_factory=dict)
     runtime_params: dict = Field(default_factory=dict)
+    reuse_clean_process: bool = False
     fail_reset: bool = False
     first_frame_delay_s: float = 0
 
     @model_validator(mode="after")
     def validate_backend(self):
+        if self.reuse_clean_process and (self.backend != "scope" or self.launch_mode != "managed"):
+            raise ValueError("Ready handoff requires a managed Scope worker")
         if self.backend not in {"mock", "scope"}:
             raise ValueError("backend must be mock or scope")
         if self.launch_mode not in {"managed", "external"}:
@@ -75,6 +78,15 @@ class Settings(BaseModel):
     def unique_ids(self):
         if len({w.id for w in self.workers}) != len(self.workers):
             raise ValueError("Duplicate worker ID")
+        for worker in self.workers:
+            if not worker.reuse_clean_process:
+                continue
+            for other in self.workers:
+                if other is worker:
+                    continue
+                if any((getattr(worker, k) or "").rstrip("/") == (getattr(other, k) or "").rstrip("/")
+                       for k in ("endpoint", "control_endpoint")):
+                    raise ValueError("Ready handoff requires dedicated worker endpoints")
         if len({r.id for r in self.rooms}) != len(self.rooms):
             raise ValueError("Duplicate room ID")
         for field in ("heartbeat_interval_s", "lease_ttl_s", "connect_timeout_s", "first_frame_timeout_s", "media_stall_timeout_s", "reset_timeout_s", "worker_startup_timeout_s", "pipeline_ready_timeout_s", "prompt_interval_s", "prompt_ttl_s"):

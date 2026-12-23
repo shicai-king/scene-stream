@@ -1,5 +1,6 @@
 """Small, documented compatibility layer for the pinned Scope release."""
 import json
+import os
 import time
 
 from aiortc import RTCConfiguration
@@ -25,7 +26,12 @@ def track_batch(self, num_frames, processing_time):
 
 PipelineProcessor._track_output_batch = track_batch
 
-from scope.server.app import main
+from scope.server.app import app, main
+
+# The supervisor supplies a different identity on every owned process restart.
+if generation := os.getenv("LONGLIVE_CHILD_GENERATION"):
+    from handoff import CleanProcess
+    app.add_middleware(CleanProcess, generation=generation)
 
 if __name__ == "__main__":
     print(json.dumps({"event": "scope_bootstrap", "ice_servers": [], "monotonic_s": time.monotonic()}), flush=True)
