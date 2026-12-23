@@ -3,6 +3,7 @@
 GPU telemetry belongs to the owner of the model. The hub never needs GPU
 access, shell commands, or a public endpoint accepting capacity reports.
 """
+
 from __future__ import annotations
 
 from collections import deque
@@ -13,6 +14,62 @@ import time
 
 def _valid_time(value: float) -> bool:
     return type(value) in (float, int) and 0 <= value < math.inf
+
+
+@dataclass(frozen=True)
+class PlaybackWindow:
+    """Owner's last play interval, across *all* active streams, not viewers.
+
+    Use the worst receiving stream. Include the elapsed tail since its last
+    frame and outstanding commands even if no new frame has arrived. Compare
+    buffered frames at the start and end of the same observation window.
+    The empty pool has no delivery history and can start just one room.
+    """
+
+    ended_at: float
+    streams: int
+    seconds: float
+    slowest_fps: float
+    longest_gap_ms: float
+    update_p95_ms: float = 0
+    oldest_pending_ms: float = 0
+    max_buffer_loss: int = 0
+    missed_updates: int = 0
+
+    def ceiling(self, target_fps: float) -> int:
+        if (
+            type(self.streams) is not int
+            or self.streams < 0
+            or type(self.missed_updates) is not int
+            or self.missed_updates != 0
+            or type(self.max_buffer_loss) is not int
+            or self.max_buffer_loss < 0
+        ):
+            return 0
+        values = (
+            self.seconds,
+            self.slowest_fps,
+            self.longest_gap_ms,
+            self.update_p95_ms,
+            self.oldest_pending_ms,
+        )
+        if not all(_valid_time(x) for x in values):
+            return 0
+        if not self.streams:
+            return int(not any(values[1:]) and self.max_buffer_loss == 0)
+        # Match the offline screen. At least five seconds avoids treating
+        # a handful of frames as a rate. One full 12-frame block of drain
+        # may simply be the phase of the normal sawtooth between deliveries.
+        if (
+            self.seconds < 5
+            or self.slowest_fps < 0.975 * target_fps
+            or self.longest_gap_ms > 500
+            or self.update_p95_ms > 2500
+            or self.oldest_pending_ms > 2500
+            or self.max_buffer_loss > 12
+        ):
+            return 0
+        return self.streams + 1
 
 
 @dataclass(frozen=True)
@@ -30,6 +87,7 @@ class PoolSample:
     owned_mib: int
     healthy: bool
     budget_mib: int | None = None
+    playback: PlaybackWindow | None = None
 
     def usable_mib(self) -> int:
         values = self.total_mib, self.free_mib, self.owned_mib
@@ -62,6 +120,7 @@ class RoomAdmission:
         reserve_mib: int = 1024,
         max_age_s: float = 3.0,
         recovery_samples: int = 3,
+        target_fps: float | None = None,
     ):
         if not isinstance(pool, str) or not pool.strip():
             raise ValueError("A pool identity is required")
@@ -73,6 +132,12 @@ class RoomAdmission:
             raise ValueError("Invalid telemetry lifetime")
         if type(recovery_samples) is not int or not 1 <= recovery_samples <= 100:
             raise ValueError("Invalid recovery window")
+        if target_fps is not None and (not _valid_time(target_fps) or not target_fps):
+            raise ValueError("Invalid playback target")
+        self.target_fps = target_fps
+        self._speeds: deque[int] = deque(maxlen=recovery_samples)
+        self._last_window: float | None = None
+        self._streams: int | None = None
         self.pool = pool
         self.peaks_mib = tuple(peaks_mib)
         self.reserve_mib = reserve_mib
@@ -88,6 +153,7 @@ class RoomAdmission:
             return
         if not _valid_time(stamp) or not _valid_time(now) or not 0 <= now - stamp <= self.max_age_s:
             self._limits.clear()
+            self._speeds.clear()
             return
         if self._last is not None:
             if stamp <= self._last:
@@ -102,11 +168,45 @@ class RoomAdmission:
                 break
             limit += 1
         self._limits.append(limit)
+        if self.target_fps is None:
+            return
+        window = sample.playback
+        if (
+            not isinstance(window, PlaybackWindow)
+            or not _valid_time(window.ended_at)
+            or not 0 <= now - window.ended_at <= self.max_age_s
+            or window.ended_at > stamp
+        ):
+            self._speeds.clear()
+            return
+        if self._last_window is not None:
+            if window.ended_at <= self._last_window:
+                return
+            if window.ended_at - self._last_window > self.max_age_s:
+                self._speeds.clear()
+        if window.streams != self._streams:
+            self._speeds.clear()
+        self._streams = window.streams
+        self._last_window = window.ended_at
+        self._speeds.append(window.ceiling(self.target_fps))
 
-    def limit(self, *, now: float | None = None) -> int:
+    def limit(self, *, now: float | None = None, running: int | None = None) -> int:
         now = time.monotonic() if now is None else now
-        if self._last is None or not _valid_time(now) or not 0 <= now - self._last <= self.max_age_s:
+        if (
+            self._last is None
+            or not _valid_time(now)
+            or not 0 <= now - self._last <= self.max_age_s
+        ):
             return 0
         if len(self._limits) < self._limits.maxlen:
             return 0
-        return min(self._limits)
+        if self.target_fps is None:
+            return min(self._limits)
+        if (
+            self._last_window is None
+            or not 0 <= now - self._last_window <= self.max_age_s
+            or len(self._speeds) < self._speeds.maxlen
+            or (running is not None and running != self._streams)
+        ):
+            return 0
+        return min(min(self._limits), min(self._speeds))

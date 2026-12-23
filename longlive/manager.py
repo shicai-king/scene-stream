@@ -214,7 +214,7 @@ class RoomManager:
         if self.admission is not None:
             # Count a reservation immediately. Even after stopping, a worker
             # may own memory until its cleanup has been verified.
-            ceiling = self.admission.limit(now=now) - resetting - quarantined
+            ceiling = self.admission.limit(now=now, running=active) - resetting - quarantined
             pool_limited = ceiling < limit and active + reserved < limit
             limit = max(active + reserved, min(limit, ceiling))
         available = 0 if self.shutting_down else max(0, min(free, limit - active - reserved))
