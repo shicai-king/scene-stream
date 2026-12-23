@@ -426,6 +426,14 @@ class Replay:
         self.event("loaded", elapsed=now() - before)
         start_seats = list(range(a.rooms))
         try:
+            if a.expandable:
+                from scripts.stream_lab.allocator_check import settings
+
+                actual = await self.gpu(settings)
+                self.event("allocator", **actual)
+                print("allocator", json.dumps(actual), flush=True)
+                if not actual["expandable_segments"]:
+                    raise RuntimeError("CUDA allocator did not enable expandable segments")
             if a.prime:
                 await self.calibrate(sizes)
             # Open all initial seats before scheduling the first group.
@@ -533,6 +541,7 @@ def main():
     p.add_argument("--packed", action="store_true")
     p.add_argument("--normalize", action="store_true")
     p.add_argument("--release-text", action="store_true")
+    p.add_argument("--expandable", action="store_true")
     p.add_argument("--prefetch", action="store_true")
     p.add_argument("--overlap", action="store_true")
     p.add_argument("--native-jpeg", action="store_true")
@@ -546,6 +555,10 @@ def main():
     if args.normalize and not args.fused:
         p.error("--normalize requires --fused")
     assert (args.width, args.height) in ((384, 224), (352, 192))
+    if args.expandable:
+        from scripts.stream_lab.allocator_check import enable_expansion
+
+        enable_expansion()
     with concurrent.futures.ThreadPoolExecutor(max_workers=1) as worker:
         asyncio.run(Replay(args, worker).loop())
 
