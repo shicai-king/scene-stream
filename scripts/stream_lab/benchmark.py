@@ -407,12 +407,15 @@ class Replay:
         a = self.args
         before = now()
         sizes = {1, a.rooms, max(a.rooms - 1, 1)} if a.policy != "serial" else {1}
+        # Each recorded GPU batch shape keeps private scratch allocations.
+        # A smaller pool can opt out or retain only the full-sized graph.
+        graphs = {"common": sizes, "full": {a.rooms}, "off": set()}[a.graphs]
         self.engine = await self.gpu(
             lambda: Engine(
                 a.rooms,
                 a.width,
                 a.height,
-                graph_sizes=sizes,
+                graph_sizes=graphs,
                 joint=not a.split_decode,
                 fused=a.fused,
                 packed=a.packed,
@@ -533,6 +536,7 @@ def main():
     p.add_argument("--sample", action="store_true")
     p.add_argument("--fixed", action="store_true")
     p.add_argument("--split-decode", action="store_true")
+    p.add_argument("--graphs", choices=("common", "full", "off"), default="common")
     args = p.parse_args()
     if args.sample and args.rooms < 3:
         p.error("the sampling scene needs a persistent second room")
