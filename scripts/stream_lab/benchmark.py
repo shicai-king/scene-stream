@@ -74,6 +74,7 @@ class Live:
     first: asyncio.Event = field(default_factory=asyncio.Event)
     tasks: list = field(default_factory=list)
     receipts: list = field(default_factory=list)
+    depths: list = field(default_factory=list)  # bounded by this replay's 180-second cap
 
     def request(self):
         return Request(self.session, self.seed, self.prompt, self.position, self.revision)
@@ -167,6 +168,7 @@ class Replay:
                 if r.retired:
                     return
                 at = now()
+                r.depths.append((at, r.frames.qsize()))
                 r.next_frame = max(r.next_frame, at - 0.015) + PERIOD
                 r.sent += 1
                 writer.write(HEADER.pack(len(body), r.session, r.sent, revision) + body)
@@ -286,6 +288,7 @@ class Replay:
             assert r.frames.qsize() + len(chunk) <= r.frames.maxsize
             for jpeg in chunk:
                 r.frames.put_nowait((req.revision, jpeg))
+            r.depths.append((now(), r.frames.qsize()))
             if r.frames.qsize() >= self.args.lead:
                 r.warm.set()
             if req.position == 0:
@@ -490,6 +493,7 @@ class Replay:
                     opened=r.opened,
                     closed=r.closed,
                     receipts=r.receipts,
+                    depths=r.depths,
                 )
                 for r in self.history
             ],

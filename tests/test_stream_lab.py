@@ -140,3 +140,18 @@ async def test_compression_never_has_two_outstanding_groups(monkeypatch, overlap
     assert not first.in_flight
     assert first.frames.qsize() == (21 if overlap else 9)
     assert not server.failures
+
+
+def test_screen_includes_drain_and_waiting_for_prompts():
+    from scripts.stream_lab.summarize import playback_screen
+
+    r = dict(session=1, opened=0, closed=50, receipts=[[i / 20, 0, 90] for i in range(400)])
+    trace = dict(rooms=[r], events=[])
+    assert playback_screen(trace, 1, 10) == {"recovering": 2, "ready": 4}
+    # Fast delivery but running out of previously generated pictures.
+    r["depths"] = [[0, 21], [5.5, 3]]
+    assert playback_screen(trace, 1, 10) == {"slow": 5, "recovering": 1}
+    r["depths"] = [[0, 21], [5.5, 9]]
+    assert playback_screen(trace, 1, 10) == {"recovering": 2, "ready": 4}
+    trace["events"].append(dict(event="change", session=1, revision=1, t=3.1))
+    assert playback_screen(trace, 1, 10) == {"slow": 6}

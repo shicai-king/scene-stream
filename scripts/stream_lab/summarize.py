@@ -31,9 +31,15 @@ def playback_screen(trace, start, seconds, target=20):
 
     A new room needs five seconds of playback before reading rates. Sample
     every second, require three healthy observations, and exclude warmup.
-    Buffer depth was not recorded on every frame. Test only the observable
-    rate, gap and prompt conditions. Keep the telemetry labels separate.
+    Older captures don't contain buffer depth. Test only their observable
+    rate, gap and prompt conditions, and mark the difference in the summary.
     """
+
+    def depth(r, point):
+        history = r.get("depths", ())
+        i = bisect_left(history, point, key=lambda row: row[0])
+        return history[i - 1][1] if i else 0
+
     arrivals = {r["session"]: [t for t, _, _ in r["receipts"]] for r in trace["rooms"]}
     revisions = {}
     for r in trace["rooms"]:
@@ -73,6 +79,7 @@ def playback_screen(trace, start, seconds, target=20):
             max(gaps),
             percentile(latencies) or 0,
             max(pending, default=0),
+            max(0, *(depth(r, left) - depth(r, right) for r in valid)),
         )
         if not w.ceiling(target):
             streak = 0
@@ -181,6 +188,10 @@ def summarize(trace, samples):
             examples=examples,
             prime_seconds=sum(e["elapsed"] for e in events if e["event"] == "prime"),
             speed_checks=playback_screen(trace, a, args["seconds"]),
+            depth_observed=all(r.get("depths") for r in trace["rooms"]),
+            max_ready_frames=max(
+                (v for r in trace["rooms"] for _, v in r.get("depths", [])), default=None
+            ),
             streams=rows,
             slowest=min(r["fps"] for r in rows),
             longest_ms=max(r["longest_ms"] for r in rows),
