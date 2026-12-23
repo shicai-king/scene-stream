@@ -87,7 +87,7 @@ def run():
     if (
         not label.replace("_", "").replace("-", "").isalnum()
         or len(label) > 60
-        or script not in {"probe.py", "benchmark.py", "compare.py"}
+        or script not in {"probe.py", "benchmark.py", "compare.py", "managed_probe.py"}
         or not devices.isdigit()
         or not 8 <= float(os.environ["LAB_GIB"]) <= 80
         or not __debug__

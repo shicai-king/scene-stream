@@ -40,6 +40,19 @@ def compress(rgb):
     return result
 
 
+def native_jpeg(rgb):
+    """Same RGB input and JPEG quality, a native CPU encode per frame.
+
+    This backend is provided by the pinned model runtime. Copy the small
+    read-only NumPy block once to avoid writable aliases to shared data.
+    """
+    import torch
+    from torchvision.io import encode_jpeg
+
+    frames = torch.from_numpy(rgb.copy()).permute(0, 3, 1, 2)
+    return [encode_jpeg(frame, quality=90).numpy().tobytes() for frame in frames]
+
+
 @dataclass
 class Live:
     session: int
@@ -90,6 +103,9 @@ class Replay:
 
     async def gpu(self, fn, *args):
         return await asyncio.get_running_loop().run_in_executor(self.worker, fn, *args)
+
+    def encode(self, rgb):
+        return (native_jpeg if getattr(self.args, "native_jpeg", False) else compress)(rgb)
 
     def event(self, kind, **values):
         self.events.append(dict(event=kind, t=now(), **values))
@@ -259,7 +275,7 @@ class Replay:
 
     async def publish(self, selected, reqs, frames, block):
         t = now()
-        jobs = [asyncio.to_thread(compress, frames[r.session]) for r in selected]
+        jobs = [asyncio.to_thread(self.encode, frames[r.session]) for r in selected]
         encoded = await asyncio.gather(*jobs)
         block["jpeg_ms"] = (now() - t) * 1000
         for r, req, chunk in zip(selected, reqs, encoded, strict=True):
@@ -369,7 +385,7 @@ class Replay:
                 if i >= 4:
                     if not self.args.overlap:
                         await asyncio.gather(
-                            *[asyncio.to_thread(compress, v) for v in rgb.values()]
+                            *[asyncio.to_thread(self.encode, v) for v in rgb.values()]
                         )
                     trials.append(now() - at)
                 del rgb
@@ -509,6 +525,7 @@ def main():
     p.add_argument("--normalize", action="store_true")
     p.add_argument("--prefetch", action="store_true")
     p.add_argument("--overlap", action="store_true")
+    p.add_argument("--native-jpeg", action="store_true")
     p.add_argument("--sample", action="store_true")
     p.add_argument("--fixed", action="store_true")
     p.add_argument("--split-decode", action="store_true")

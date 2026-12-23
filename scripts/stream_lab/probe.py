@@ -7,6 +7,7 @@ import time
 import numpy as np
 from engine import Engine
 from scripts.stream_lab.requests_lab import Request
+from scripts.stream_lab.benchmark import compress, native_jpeg
 from scope_model import stats
 
 
@@ -60,7 +61,8 @@ def run(pool, *, neighbor=4, reverse=False, prefetch=False):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--fused", action="store_true")
-    pool = Engine(2, 384, 224, graph_sizes=(1, 2), fused=parser.parse_args().fused)
+    opt = parser.parse_args().fused
+    pool = Engine(2, 384, 224, graph_sizes=(1, 2), fused=opt, normalize=opt, packed=opt)
     try:
         start = time.monotonic()
         a, swaps = run(pool)
@@ -88,7 +90,16 @@ def main():
         def digest(block):
             return hashlib.sha256(block.tobytes()).hexdigest()[:16]
 
+        total = equal = 0
+        for blocks in a.values():
+            for block in blocks:
+                baseline, native = compress(block), native_jpeg(block)
+                total += len(baseline)
+                equal += sum(u == v for u, v in zip(baseline, native, strict=True))
+        assert total == equal > 0
+
         result = dict(
+            jpeg=dict(total=total, equal=equal),
             changed_neighbor=[summarize(a, b, k) for k in (1, 2, 3)],
             reversed=[summarize(a, c, k) for k in (1, 2, 3)],
             prefetched=[summarize(a, d, k) for k in (1, 2, 3)],
