@@ -137,6 +137,21 @@ def summarize(trace, samples):
             missing.append((e["session"], e["revision"]))
         else:
             latency.append((point - e["t"]) * 1000)
+    examples = []
+    if trace.get("samples"):
+        switch = next(e for e in events if e["event"] == "change" and e["session"] == 2)
+        assert switch["prompt"] == 8 and switch["revision"] == 1
+        for frame in trace["samples"]:
+            t, rev, _ = all_receipts[2][frame["seq"] - 1]
+            assert t == frame["time"] and rev == int(frame["offset"] >= 0)
+            examples.append(
+                dict(
+                    offset=frame["offset"],
+                    seq=frame["seq"],
+                    sha256=frame["sha256"],
+                    ms=(t - switch["t"]) * 1000,
+                )
+            )
     batches = [e for e in events if e["event"] == "batch" and a <= e["t"] < b]
     steady = [e for e in batches if e["changes"] == 0 and len(e["rooms"]) == args["rooms"]]
     start_period = [
@@ -163,6 +178,8 @@ def summarize(trace, samples):
     return tidy(
         dict(
             config=args,
+            examples=examples,
+            prime_seconds=sum(e["elapsed"] for e in events if e["event"] == "prime"),
             speed_checks=playback_screen(trace, a, args["seconds"]),
             streams=rows,
             slowest=min(r["fps"] for r in rows),
@@ -187,6 +204,12 @@ def summarize(trace, samples):
             cleanups=len(cleaned),
             cleanup_ms=early,
             prompt_ms=latency,
+            prefetched=events[-1].get("consumed", 0),
+            discarded=events[-1].get("discarded", 0),
+            prefetch_ms=[e["ms"] for e in events if e["event"] == "prefetch"],
+            changed_batches=stats(
+                [e for e in batches if e["changes"] and all(r["position"] for r in e["rooms"])]
+            ),
         )
     )
 

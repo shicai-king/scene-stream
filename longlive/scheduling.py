@@ -50,6 +50,8 @@ def choose(
     *,
     maximum: int,
     reserve: float = 0.0,
+    lookahead: bool = False,
+    split_threshold: float | None = None,
 ) -> Decision | None:
     """Choose a compatible EDF prefix. Don't wait to fill a batch.
 
@@ -61,6 +63,10 @@ def choose(
     """
     if maximum < 1 or not math.isfinite(now) or not math.isfinite(reserve) or reserve < 0:
         raise ValueError("invalid bounds")
+    if split_threshold is not None and (
+        not lookahead or not math.isfinite(split_threshold) or split_threshold < 0
+    ):
+        raise ValueError("split threshold needs lookahead and a nonnegative duration")
     if not ready:
         return None
     if len({r.session for r in ready}) != len(ready):
@@ -84,10 +90,34 @@ def choose(
         rest = next((r for r in ordered if r not in batch), None)
         other_ok = rest is None or finish + estimate([rest]) <= rest.deadline
         decision = Decision(tuple(r.session for r in batch), finish, slack, slack < 0)
+        if lookahead:
+            # Price every remaining compatibility group in EDF order.
+            # A quick prefix can strand far more than one room. Minimize
+            # the worst predicted stall, then prefer fewer launches and
+            # stable full batches. Never postpone a ready head for arrivals.
+            pending = [r for r in ordered if r not in batch]
+            worst = max(0.0, -slack)
+            until = finish
+            while pending:
+                group = [r for r in pending if r.group == pending[0].group][:maximum]
+                until += estimate(group) + reserve
+                worst = max(worst, until - group[0].deadline)
+                pending = [r for r in pending if r not in group]
+            choices.append(((-worst, -until, size), decision))
+            continue
         # Prefer a feasible plan, then one meeting at least the head's
         # deadline. Within each category prefer more frames per second.
         choices.append(((slack >= 0, other_ok, size / duration, size), decision))
-    return max(choices, key=lambda pair: pair[0])[1]
+    best_score, best = max(choices, key=lambda pair: pair[0])
+    if split_threshold is not None:
+        # Avoid reshuffling when the predicted advantage is smaller than
+        # one delivery interval, including the all-on-time case.
+        full_score, full = choices[-1]
+        if full_score[0] == 0 or (
+            best_score[0] < 0 and best_score[0] - full_score[0] <= split_threshold
+        ):
+            return full
+    return best
 
 
 class Placement:

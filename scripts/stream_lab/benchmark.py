@@ -49,6 +49,7 @@ class Live:
     opened: float = field(default_factory=now)
     revision: int = 0
     adopted: int = -1
+    prefetched: int = -1
     position: int = 0
     last: float = 0.0
     sent: int = 0
@@ -84,6 +85,8 @@ class Replay:
         self.start = None
         self.stop = False
         self.total = 0
+        self.examples = {}
+        self.sample_at = 0
 
     async def gpu(self, fn, *args):
         return await asyncio.get_running_loop().run_in_executor(self.worker, fn, *args)
@@ -121,6 +124,22 @@ class Replay:
                 r.first.set()
             count += 1
             r.receipts.append((at, revision, size))
+            if (
+                getattr(self.args, "sample", False)
+                and r.seat == 1
+                and self.start is not None
+                and revision in (0, 1)
+            ):
+                # Bounded subset of a built-in public teaching scene. Retain
+                # the original JPEG bytes, without disk writes during timing.
+                if not revision:
+                    offset = -1
+                else:
+                    if not self.sample_at:
+                        self.sample_at = count
+                    offset = count - self.sample_at
+                if offset in (-1, 0, 6, 12, 24, 36, 48, 60, 72, 96, 120):
+                    self.examples[offset] = (count, at, data)
 
     async def send(self, r, writer):
         await r.warm.wait()
@@ -198,7 +217,9 @@ class Replay:
         candidates = [
             r
             for r in self.rooms.values()
-            if self.valid(r) and r.frames.qsize() + r.in_flight <= min(24, self.args.lead + 3)
+            if self.valid(r)
+            and r.frames.qsize() + r.in_flight
+            <= (24 if self.args.policy == "steady" else min(24, self.args.lead + 3))
         ]
         # A paced send can wake this loop one event before its peers.
         # Let already ready partners join without waiting or overflowing.
@@ -211,6 +232,8 @@ class Replay:
             return [oldest]
         if self.args.policy == "cohort":
             return [r for r in candidates if r.position == oldest.position]
+        if self.args.policy == "steady" and oldest.position == 0:
+            return [r for r in candidates if r.position == 0]
         offers = [
             Ready(
                 r.session,
@@ -222,7 +245,15 @@ class Replay:
             )
             for r in candidates
         ]
-        plan = choose(offers, now(), self.predict, maximum=self.args.rooms, reserve=0.01)
+        plan = choose(
+            offers,
+            now(),
+            self.predict,
+            maximum=self.args.rooms,
+            reserve=0.01,
+            lookahead=self.args.policy in ("forecast", "steady"),
+            split_threshold=PERIOD if self.args.policy == "steady" else None,
+        )
         by_key = {r.session: r for r in candidates}
         return [by_key[s] for s in plan.sessions]
 
@@ -247,12 +278,32 @@ class Replay:
                 )
         self.wake.set()
 
+    async def prefetch(self):
+        if not self.args.prefetch:
+            return False
+        selected = [
+            r
+            for r in self.rooms.values()
+            if self.valid(r) and r.position and r.revision > max(r.adopted, r.prefetched)
+        ]
+        if not selected:
+            return False
+        requests = [r.request() for r in selected]
+        for r in selected:
+            r.prefetched = r.revision
+        start = now()
+        n = await self.gpu(self.engine.prefetch, requests)
+        self.event("prefetch", n=n, ms=(now() - start) * 1000)
+        return True
+
     async def dispatch(self):
         while not self.stop:
             if self.failures:
                 raise self.failures[0]
             selected = self.select()
             if not selected:
+                if await self.prefetch():
+                    continue
                 self.wake.clear()
                 await self.wake.wait()
                 continue
@@ -284,10 +335,19 @@ class Replay:
                 continue
             for r, _ in live:
                 r.in_flight += len(frames[r.session])
-            await self.publish(*zip(*live), frames, block)
+            # At most one group on the CPU and one in generation. Drain
+            # the preceding job before submitting another to preserve order.
+            if self.packing:
+                await asyncio.gather(*tuple(self.packing))
+            task = self.watch(asyncio.create_task(self.publish(*zip(*live), frames, block)))
+            self.packing.add(task)
+            task.add_done_callback(self.packing.discard)
+            await self.prefetch()
+            if not self.args.overlap:
+                await task
             if not changes and min(x.position for x in reqs) >= 12:
                 n = len(reqs)
-                val = now() - start
+                val = end - start if self.args.overlap else now() - start
                 self.prices[n] = 0.8 * self.prices.get(n, val) + 0.2 * val
 
     async def until(self, offset):
@@ -297,6 +357,30 @@ class Replay:
                 raise self.failures[0]
             await asyncio.sleep(min(0.25, deadline - now()))
 
+    async def calibrate(self, sizes):
+        """Prime common batch shapes with disposable streams, before the test clock."""
+        for count in sorted(sizes, reverse=True):
+            started = now()
+            trials = []
+            for i in range(7):
+                reqs = [Request(-j - 1, 5000 + j, (j + 1) % 6, i * 3) for j in range(count)]
+                at = now()
+                rgb, _, _ = await self.gpu(self.engine.generate, reqs)
+                if i >= 4:
+                    if not self.args.overlap:
+                        await asyncio.gather(
+                            *[asyncio.to_thread(compress, v) for v in rgb.values()]
+                        )
+                    trials.append(now() - at)
+                del rgb
+            for j in range(count):
+                assert await self.gpu(self.engine.reset, -j - 1)
+            self.prices[count] = sorted(trials)[1]
+            self.event("prime", n=count, elapsed=now() - started, price=self.prices[count])
+            print(
+                "primed", count, round(now() - started, 3), round(self.prices[count], 3), flush=True
+            )
+
     async def loop(self):
         from engine import Engine
         from scope_model import stats
@@ -305,11 +389,22 @@ class Replay:
         before = now()
         sizes = {1, a.rooms, max(a.rooms - 1, 1)} if a.policy != "serial" else {1}
         self.engine = await self.gpu(
-            lambda: Engine(a.rooms, a.width, a.height, graph_sizes=sizes, joint=not a.split_decode)
+            lambda: Engine(
+                a.rooms,
+                a.width,
+                a.height,
+                graph_sizes=sizes,
+                joint=not a.split_decode,
+                fused=a.fused,
+                packed=a.packed,
+                normalize=a.normalize,
+            )
         )
         self.event("loaded", elapsed=now() - before)
         start_seats = list(range(a.rooms))
         try:
+            if a.prime:
+                await self.calibrate(sizes)
             # Open all initial seats before scheduling the first group.
             for seat in start_seats:
                 await self.attach(seat, seat % 6)
@@ -363,7 +458,12 @@ class Replay:
                 await self.gpu(self.engine.close)
         if self.failures:
             raise self.failures[0]
-        self.event("end", memory=await self.gpu(stats))
+        self.event(
+            "end",
+            memory=await self.gpu(stats),
+            consumed=self.engine.consumed,
+            discarded=self.engine.discarded,
+        )
         out = Path(os.environ["BENCH_DIR"]) / (os.environ["BENCH_LABEL"] + ".json")
         result = dict(
             events=self.events,
@@ -378,6 +478,16 @@ class Replay:
                 for r in self.history
             ],
         )
+        samples = []
+        if self.examples:
+            directory = out.with_suffix(".examples")
+            directory.mkdir(exist_ok=False)
+            for offset, (seq, at, data) in sorted(self.examples.items()):
+                (directory / (str(offset) + ".jpg")).write_bytes(data)
+                samples.append(
+                    dict(offset=offset, seq=seq, time=at, sha256=hashlib.sha256(data).hexdigest())
+                )
+        result["samples"] = samples
         with out.open("x") as f:
             json.dump(result, f, separators=(",", ":"))
         print("finished", len(self.events), flush=True)
@@ -387,13 +497,26 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--rooms", type=int, choices=range(1, 9), required=True)
     p.add_argument("--seconds", type=int, default=180, choices=range(15, 181))
-    p.add_argument("--policy", choices=["cohort", "serial", "dynamic"], default="dynamic")
+    p.add_argument(
+        "--policy", choices=["cohort", "serial", "dynamic", "forecast", "steady"], default="dynamic"
+    )
     p.add_argument("--width", type=int, default=384)
     p.add_argument("--height", type=int, default=224)
     p.add_argument("--lead", type=int, choices=range(9, 25), default=18)
+    p.add_argument("--prime", action="store_true")
+    p.add_argument("--fused", action="store_true")
+    p.add_argument("--packed", action="store_true")
+    p.add_argument("--normalize", action="store_true")
+    p.add_argument("--prefetch", action="store_true")
+    p.add_argument("--overlap", action="store_true")
+    p.add_argument("--sample", action="store_true")
     p.add_argument("--fixed", action="store_true")
     p.add_argument("--split-decode", action="store_true")
     args = p.parse_args()
+    if args.sample and args.rooms < 3:
+        p.error("the sampling scene needs a persistent second room")
+    if args.normalize and not args.fused:
+        p.error("--normalize requires --fused")
     assert (args.width, args.height) in ((384, 224), (352, 192))
     with concurrent.futures.ThreadPoolExecutor(max_workers=1) as worker:
         asyncio.run(Replay(args, worker).loop())

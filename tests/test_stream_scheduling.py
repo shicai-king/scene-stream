@@ -72,3 +72,37 @@ def test_placement_swaps_preserve_unselected_rows_and_new_lifetime():
             table.pack(values)
     with pytest.raises(ValueError):
         table.bind(19)
+
+
+def test_accounts_for_all_pending_work_before_opening_a_new_batch_shape():
+    six = [room(i, 0.603) for i in range(6)]
+
+    def predicted(items):
+        # Five has the best immediate throughput, but starting six at
+        # once can meet every deadline without the extra singleton call.
+        return [0.0, 0.145, 0.22, 0.29, 0.36, 0.425, 0.540][len(items)]
+
+    previous = choose(six, 0, predicted, maximum=6, reserve=0.01)
+    assert len(previous.sessions) == 5
+    revised = choose(six, 0, predicted, maximum=6, reserve=0.01, lookahead=True)
+    assert len(revised.sessions) == 6
+    # The original two-room lesson must still hold.
+    assert choose([room(1, 0.2), room(2, 0.5)], 0, cost, maximum=2, lookahead=True).sessions == (1,)
+    assert choose([room(1, 0.3), room(2, 0.5)], 0, cost, maximum=2, lookahead=True).sessions == (
+        1,
+        2,
+    )
+
+
+def test_keep_full_cohort_when_splitting_has_no_stall_benefit():
+    def pred(items):
+        return [0.0, 0.117, 0.215, 0.285, 0.355, 0.527, 0.601][len(items)]
+
+    six = [room(i, 1) for i in range(6)]
+    assert len(choose(six, 0, pred, maximum=6, lookahead=True).sessions) < 6
+    stable = dict(maximum=6, lookahead=True, split_threshold=0.05)
+    assert len(choose(six, 0, pred, **stable).sessions) == 6
+    assert choose([room(1, 0.2), room(2, 0.5)], 0, cost, **stable).sessions == (1,)
+    assert choose([room(1, 0.3), room(2, 0.5)], 0, cost, **stable).sessions == (1, 2)
+    with pytest.raises(ValueError):
+        choose(six, 0, pred, maximum=6, split_threshold=0.05)

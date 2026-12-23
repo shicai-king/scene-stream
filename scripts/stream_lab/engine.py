@@ -59,12 +59,26 @@ class Timings:
 
 
 class Engine:
-    def __init__(self, maximum, width, height, *, graph_sizes=(), joint=True):
+    def __init__(
+        self,
+        maximum,
+        width,
+        height,
+        *,
+        graph_sizes=(),
+        joint=True,
+        fused=False,
+        packed=False,
+        normalize=False,
+    ):
         constrain()
         self.width, self.height = width, height
         self.placement = Placement(maximum)
         self.graph_sizes = frozenset(graph_sizes)
         self.joint = joint
+        self.packed = packed
+        if normalize and not fused:
+            raise ValueError("merged normalization requires fused rotation")
         self.pool = deferred_load(width, height)
         self.c = self.pool.components
         self.gen = self.c.generator
@@ -84,11 +98,19 @@ class Engine:
         ] + [PrepareLatentsBlock(), ALL_BLOCKS["recache_frames"]()]
         self.post = [ALL_BLOCKS[k]() for k in ("prepare_recache_frames", "prepare_next")]
         self.slots = {}
+        self.prepared = {}
+        self.consumed = 0
+        self.discarded = 0
         self.cross = None
         self.last = ()
         self.graphs = {}
         self.patch = ordered_attention()
         self.kernel = self.patch.__enter__()
+        if fused:
+            from rotation import rotate
+
+            self.kernel.fused = rotate
+            self.kernel.normalize = normalize
 
     @contextmanager
     def forward(self, size):
@@ -117,6 +139,7 @@ class Engine:
         if session not in self.slots:
             return False
         q = self.slots.pop(session)
+        self._forget(session)
         refs = [weakref.ref(q), weakref.ref(q.components.vae)]
         q.components.vae.clear_cache()
         del q
@@ -175,6 +198,31 @@ class Engine:
             )
         return sessions, items, qs, len(swaps)
 
+    def _forget(self, session):
+        cached = self.prepared.pop(session, None)
+        if cached:
+            cached[2].zero_()
+            self.discarded += 1
+
+    def prefetch(self, items):
+        """Prepare the latest text only. Never advance the video or edit its KV."""
+        requests = {}
+        for r in items:
+            if r.session not in self.slots:
+                continue
+            self._forget(r.session)
+            requests[r.session] = PROMPTS[r.prompt]
+        if not requests:
+            return 0
+        batch = PendingText(self.c.text_encoder, requests)
+        with torch.autocast("cuda", dtype=DT):
+            batch.evaluate()
+        sync()
+        for r in items:
+            if r.session in requests:
+                self.prepared[r.session] = (r.revision, r.prompt, batch.rows.pop(r.session))
+        return len(requests)
+
     def prepare(self, items, qs, timer):
         texts = {
             r.session: PROMPTS[r.prompt]
@@ -183,12 +231,25 @@ class Engine:
             or q.state.get("_text_conditioning_last_encoded_prompts")
             != [dict(text=PROMPTS[r.prompt], weight=1.0)]
         }
-        batch = PendingText(self.c.text_encoder, texts)
-        if texts:
-            # Match the pinned text-conditioning block even when encoding
-            # before prefix(), outside its original autocast context.
+        ready = {}
+        for r in items:
+            candidate = self.prepared.get(r.session)
+            if candidate is None:
+                continue
+            if candidate[:2] == (r.revision, r.prompt) and r.session in texts:
+                ready[r.session] = self.prepared.pop(r.session)[2]
+                self.consumed += 1
+            else:
+                self._forget(r.session)
+        pending = {s: text for s, text in texts.items() if s not in ready}
+        batch = PendingText(self.c.text_encoder, pending)
+        if pending:
+            # Match the precision of the pinned text-conditioning block.
             with torch.autocast("cuda", dtype=DT):
                 batch.evaluate()
+            ready.update(batch.rows)
+        batch.requests = texts
+        batch.rows = ready
         timer.mark("text")
         for q, r in zip(qs, items):
             # SetupCaches reuses precisely this row's tensors. During initial
@@ -344,7 +405,15 @@ class Engine:
             q.state.set("latents", x[i : i + 1].clone())
             blocks(q, self.post)
             assert q.state.get("current_start_frame") == starts[i] + 3
-        frames = {s: byte_video(y) for s, y in zip(sessions, rgb)}
+        if self.packed:
+            # Interleave RGB channels on the GPU before a single D2H copy.
+            # Views are read-only and never exposed across sessions.
+            stacked = torch.stack(rgb).mul_(255).round_().clamp_(0, 255).byte()
+            array = stacked.contiguous().cpu().numpy()
+            array.setflags(write=False)
+            frames = dict(zip(sessions, array, strict=True))
+        else:
+            frames = {s: byte_video(y) for s, y in zip(sessions, rgb)}
         timer.mark("copy")
         assert all(len(y) == (12 if starts[0] else 9) for y in frames.values())
         return frames, timer.result(), swaps

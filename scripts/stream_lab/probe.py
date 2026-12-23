@@ -1,5 +1,6 @@
 """GPU invariance tests. Only generated digests and aggregate errors leave memory."""
 
+import argparse
 import hashlib
 import json
 import time
@@ -9,7 +10,7 @@ from scripts.stream_lab.requests_lab import Request
 from scope_model import stats
 
 
-def run(pool, *, neighbor=4, reverse=False):
+def run(pool, *, neighbor=4, reverse=False, prefetch=False):
     source, other, new = (1, 2, 3)
     pos = {source: 0, other: 0, new: 0}
     output = {source: [], other: [], new: []}
@@ -25,6 +26,13 @@ def run(pool, *, neighbor=4, reverse=False):
             new: 2 if pos[new] < 15 else 9,
         }
         reqs = [Request(k, 41 + k, ids[k], pos[k]) for k in keys]
+        if prefetch:
+            for req in reqs:
+                if (req.session, req.position) in ((source, 24), (new, 15)):
+                    assert pool.prefetch([req]) == 1
+                elif (req.session, req.position) in ((source, 21), (new, 12)):
+                    # Deliberately complete a stale instruction first.
+                    assert pool.prefetch([Request(req.session, req.seed, 3, req.position, 99)]) == 1
         rgb, stages, n = pool.generate(reqs)
         swaps += n
         for k in keys:
@@ -50,12 +58,15 @@ def run(pool, *, neighbor=4, reverse=False):
 
 
 def main():
-    pool = Engine(2, 384, 224, graph_sizes=(1, 2))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--fused", action="store_true")
+    pool = Engine(2, 384, 224, graph_sizes=(1, 2), fused=parser.parse_args().fused)
     try:
         start = time.monotonic()
         a, swaps = run(pool)
         b, _ = run(pool, neighbor=5)
         c, _ = run(pool, reverse=True)
+        d, _ = run(pool, prefetch=True)
 
         def summarize(x, y, k):
             return dict(
@@ -80,6 +91,9 @@ def main():
         result = dict(
             changed_neighbor=[summarize(a, b, k) for k in (1, 2, 3)],
             reversed=[summarize(a, c, k) for k in (1, 2, 3)],
+            prefetched=[summarize(a, d, k) for k in (1, 2, 3)],
+            used=pool.consumed,
+            discarded=pool.discarded,
             swaps=swaps,
             first=[digest(a[k][0]) for k in (1, 2, 3)],
             replays={k: v.n for k, v in pool.graphs.items()},
@@ -87,6 +101,10 @@ def main():
             time=round(time.monotonic() - start, 3),
         )
         print("proof", json.dumps(result), flush=True)
+        assert pool.consumed == 2 and pool.discarded == 2
+        assert all(
+            t["equal"] == t["total"] for name in ("prefetched", "reversed") for t in result[name]
+        )
         assert all(
             result["changed_neighbor"][k]["equal"] == result["changed_neighbor"][k]["total"]
             for k in (0, 2)

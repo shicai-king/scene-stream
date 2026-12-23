@@ -91,3 +91,52 @@ def test_optimization_lesson_tracks_recorded_runs():
     assert len(runs) == 3 and all(row.items() <= ref[k].items() for k, row in runs.items())
     assert not re.search(r'<(?:script|link|img|source)\b[^>]+(?:href|src)="https?://', page)
     assert "第二轮" in page and "停 40 毫秒" in page
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("overlap", [False, True])
+async def test_compression_never_has_two_outstanding_groups(monkeypatch, overlap):
+    import threading
+    from scripts.stream_lab import benchmark
+    from scripts.stream_lab.benchmark import Live
+
+    server = replay()
+    server.args.overlap = overlap
+    server.args.prefetch = False
+    server.args.lead = 18
+    first = Live(1, 0, 0, 42)
+    server.rooms = {0: first}
+    entered = threading.Event()
+    unblock = threading.Event()
+    calls = []
+
+    def render(req):
+        calls.append(req[0].position)
+        return {1: [None] * (9 if not req[0].position else 12)}, {}, 0
+
+    def slow_pack(frames):
+        entered.set()
+        assert unblock.wait(3)
+        return [b"image"] * len(frames)
+
+    server.engine.generate = render
+    monkeypatch.setattr(benchmark, "compress", slow_pack)
+    task = asyncio.create_task(server.dispatch())
+    try:
+        assert await asyncio.to_thread(entered.wait, 2)
+        for _ in range(30):
+            if len(calls) >= 2:
+                break
+            await asyncio.sleep(0.003)
+        assert calls == ([0, 3] if overlap else [0])
+        assert len(server.packing) == 1
+        assert first.in_flight + first.frames.qsize() <= 36
+    finally:
+        server.stop = True
+        server.wake.set()
+        unblock.set()
+        await asyncio.wait_for(task, 2)
+        await asyncio.gather(*list(server.packing))
+    assert not first.in_flight
+    assert first.frames.qsize() == (21 if overlap else 9)
+    assert not server.failures

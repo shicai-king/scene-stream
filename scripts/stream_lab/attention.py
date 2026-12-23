@@ -31,6 +31,8 @@ class CacheKernel:
         self.rope_key = self.rope_table = None
         self.starts = None
         self.graph_table = None
+        self.fused = None
+        self.normalize = False
 
     def phase(self, f, h, w, freqs, origins):
         if self.graph_table is not None:
@@ -81,8 +83,12 @@ class CacheKernel:
         stop = min(cap * t, ends)
         starts = self.starts or (start,)
         assert len(starts) in (1, b) and (len(set(starts)) == 1 or min(starts) + f >= cap)
-        q = m.norm_q(m.q(x)).view(b, s, heads, hd)
-        k = m.norm_k(m.k(x)).view(b, s, heads, hd)
+        if self.normalize:
+            q = m.q(x).view(b, s, heads, hd)
+            k = m.k(x).view(b, s, heads, hd)
+        else:
+            q = m.norm_q(m.q(x)).view(b, s, heads, hd)
+            k = m.norm_k(m.k(x)).view(b, s, heads, hd)
         v = m.v(x).view(b, s, heads, hd)
         phase = self.phase(f, h, w, freqs, starts)
 
@@ -90,7 +96,11 @@ class CacheKernel:
             zc = torch.view_as_complex(z.double().reshape(b, s, heads, hd // 2, 2))
             return torch.view_as_real(zc * phase).flatten(3).type_as(v)
 
-        q, k = rotate(q), rotate(k)
+        if self.fused is None:
+            q, k = rotate(q), rotate(k)
+        else:
+            q, k = self.fused(q, k, phase, (m.norm_q, m.norm_k) if self.normalize else None)
+            assert q.dtype == v.dtype
         # Move the retained frames only on the first visit to each new triplet.
         if start + f > cap and ends != kv_cache.get("_end") and f == 3 and cap > 6:
             K[:, 3 * t : (cap - 3) * t].copy_(K[:, 6 * t : cap * t].clone())
