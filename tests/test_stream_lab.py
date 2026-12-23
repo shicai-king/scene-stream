@@ -1,0 +1,93 @@
+"""CPU-only tests of the actual replay boundary. No model speed assertions."""
+
+import asyncio
+from types import SimpleNamespace
+from pathlib import Path
+import re
+import json
+
+import numpy as np
+import pytest
+
+from scripts.stream_lab.benchmark import Replay
+from scripts.stream_lab.summarize import summarize
+
+
+def replay():
+    r = Replay(SimpleNamespace(rooms=2, lead=9, width=384, height=224, policy="dynamic"), None)
+    r.engine = SimpleNamespace(reset=lambda key: True)
+    return r
+
+
+@pytest.mark.asyncio
+async def test_reuse_and_late_compression_results():
+    server = replay()
+    room = await server.attach(0, 1)
+    assert server.select() == [room]
+    req = room.request()
+    frames = {room.session: np.zeros((9, 224, 384, 3), dtype=np.uint8)}
+    room.in_flight = 9
+    await server.publish([room], [req], frames, {})
+    await asyncio.wait_for(room.first.wait(), 1)
+    assert room.receipts[0][1] == 0
+    server.update(0, 8)
+    server.update(0, 1)
+    assert room.request().revision == 2
+    assert len([e for e in server.events if e["event"] == "change"]) == 2
+    await server.detach(room)
+    new = await server.attach(0, 2)
+    try:
+        room.in_flight = 9
+        await server.publish([room], [req], frames, {})
+        assert new.frames.empty() and not new.first.is_set()
+        assert server.events[-1]["event"] == "discard"
+        assert not server.valid(room) and new.session != room.session
+    finally:
+        await server.detach(new)
+
+
+def test_replay_counts_the_tail_gap_and_missed_revisions():
+    trace = dict(
+        events=[
+            dict(event="start", config=dict(seconds=3, rooms=1), t=10),
+            dict(event="change", session=1, revision=1, t=11),
+            dict(event="change", session=1, revision=2, t=11.5),
+            dict(
+                event="batch",
+                t=10,
+                rooms=[{"position": 33}],
+                changes=0,
+                stages={"copy": 2},
+                jpeg_ms=6,
+                ms=188,
+                swaps=0,
+            ),
+            dict(event="finish", planned=13, t=13),
+            dict(event="retire", session=1, cleaned=True, t=14),
+            dict(event="end"),
+        ],
+        rooms=[
+            dict(
+                session=1,
+                seat=0,
+                opened=4,
+                closed=13.001,
+                receipts=[[9, 0, 10], [10.125, 0, 10], [11, 0, 10], [11.625, 2, 10], [13, 3, 10]],
+            )
+        ],
+    )
+    result = summarize(trace, [dict(t=10, dev=[[12000, 93, 70, 212]])])
+    assert result["slowest"] == 1
+    assert result["missed"] == [[1, 1]]
+    assert result["longest_ms"] == 1375
+    assert result["update_p95_ms"] == 125
+
+
+def test_optimization_lesson_tracks_recorded_runs():
+    root = Path(__file__).resolve().parents[1]
+    page = (root / "longlive-optimization.html").read_text()
+    runs = json.loads(re.search(r'<script id="opt-data"[^>]*>(.*?)</script>', page, re.S)[1])
+    ref = json.loads((root / "results" / "v1-algorithms.json").read_text())["cohorts"]
+    assert len(runs) == 3 and all(row.items() <= ref[k].items() for k, row in runs.items())
+    assert not re.search(r'<(?:script|link|img|source)\b[^>]+(?:href|src)="https?://', page)
+    assert "第二轮" in page and "停 40 毫秒" in page
