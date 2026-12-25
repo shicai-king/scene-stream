@@ -4,9 +4,9 @@ import time
 
 import pytest
 
-from longlive.admission import PoolSample, RoomAdmission
-from longlive.manager import RoomManager
-from longlive.schemas import ApiError, CreateRoom
+from longlive.rooms.admission import PoolSample, RoomAdmission
+from longlive.rooms.manager import RoomManager
+from longlive.rooms.schemas import ApiError, CreateRoom
 from tests.test_rooms import FakeSource, create_live, settings, settle
 
 

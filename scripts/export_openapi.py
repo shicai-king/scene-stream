@@ -1,6 +1,6 @@
 from pathlib import Path
 import yaml
-from longlive.app import create_app
+from longlive.rooms.app import create_app
 
 schema = create_app().openapi()
 Path("api").mkdir(exist_ok=True)

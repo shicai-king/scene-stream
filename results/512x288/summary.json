@@ -1,0 +1,1629 @@
+{
+ "date": "2026-12-23",
+ "scope": "Shared inference on one A800-SXM4-80GB. Local socketpair from one model process to the existing rooms server. Private SSH tunnel to Chromium. Frame clocks are not mixed.",
+ "config": {
+  "width": 512,
+  "height": 288,
+  "playout_fps": 20,
+  "seed": [
+   42,
+   43
+  ],
+  "queues_per_room": 36,
+  "slots": 2,
+  "decode": "TAE",
+  "first_steps": 4,
+  "later_steps": 2,
+  "guidance": "CLIP gate + opening replacement",
+  "device_budget_gib": 40,
+  "allocator_limit_gib": 39
+ },
+ "single": [
+  {
+   "room": "reef",
+   "elapsed_seconds_server": 32.92,
+   "relay_frames": 657,
+   "relay_rate": 19.9575,
+   "first": 2804,
+   "last": 3458,
+   "drawn": 655,
+   "missing": 0,
+   "longest_browser_gap_ms": 110.8,
+   "browser_gaps_over_250ms": 0,
+   "prompts_sent": 2
+  }
+ ],
+ "paired": [
+  {
+   "room": "reef",
+   "elapsed_seconds_server": 196.85,
+   "relay_frames": 3896,
+   "relay_rate": 19.7917,
+   "first": 3496,
+   "last": 7384,
+   "drawn": 3889,
+   "missing": 0,
+   "longest_browser_gap_ms": 263.3,
+   "browser_gaps_over_250ms": 1,
+   "prompts_sent": 6
+  },
+  {
+   "room": "forest",
+   "elapsed_seconds_server": 196.85,
+   "relay_frames": 3898,
+   "relay_rate": 19.8019,
+   "first": 22,
+   "last": 3916,
+   "drawn": 3893,
+   "missing": 2,
+   "longest_browser_gap_ms": 277.8,
+   "browser_gaps_over_250ms": 2,
+   "prompts_sent": 6
+  }
+ ],
+ "sharing": [
+  {
+   "count": 3,
+   "active": 2
+  },
+  {
+   "count": 0,
+   "active": 2
+  }
+ ],
+ "samples": {
+  "n": 19,
+  "sampled_gib": [
+   15.3
+  ],
+  "notes": "Approx. 10 s spacing. Sparse readings, not a peak.",
+  "deltas": {
+   "scans": 65,
+   "openings": 12,
+   "corrections": 9
+  }
+ },
+ "matched": {
+  "scope": "Unpaced, 4 simultaneous rows. Cue changes start at frames 202/502/802/1006. Baseline means the same optimized code with both controls off. Buffer gate held open at 36. JPEG 90 pre-transcode. Independent SigLIP nine-subject top-1 at the end of each 12-frame block. A seed contains four dependent transitions.",
+  "seeds": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49
+  ],
+  "seconds": 60,
+  "displayed_seed": 42,
+  "inputs": [
+   "clownfish",
+   "tram",
+   "sunflower",
+   "fox",
+   "sea turtle"
+  ],
+  "n_jpegs": 2656,
+  "observers": [
+   {
+    "load_seconds": 1.434,
+    "params": 151277313,
+    "cpu_mib": 577.0771522521973,
+    "rss_increase_mib": 642.32421875,
+    "devices": [
+     "cpu"
+    ]
+   },
+   {
+    "load_seconds": 1.387,
+    "params": 151277313,
+    "cpu_mib": 577.0771522521973,
+    "rss_increase_mib": 610.7109375,
+    "devices": [
+     "cpu"
+    ]
+   }
+  ],
+  "scores": [
+   {
+    "mode": "plain",
+    "early": 19,
+    "late": 31,
+    "median_first": [
+     8,
+     1,
+     5,
+     2,
+     5,
+     1,
+     2,
+     2,
+     3,
+     5,
+     2,
+     2,
+     11,
+     10,
+     2,
+     2,
+     2,
+     6,
+     2,
+     2,
+     4,
+     1,
+     2,
+     2,
+     4,
+     1,
+     2,
+     2,
+     7,
+     1,
+     2,
+     2
+    ],
+    "by_target": [
+     4,
+     0,
+     7,
+     8
+    ],
+    "errors": [
+     [
+      42,
+      9,
+      1
+     ],
+     [
+      42,
+      5,
+      1
+     ],
+     [
+      42,
+      0,
+      1
+     ],
+     [
+      43,
+      9,
+      1
+     ],
+     [
+      43,
+      5,
+      1
+     ],
+     [
+      44,
+      5,
+      1
+     ],
+     [
+      45,
+      9,
+      1
+     ],
+     [
+      45,
+      5,
+      1
+     ],
+     [
+      46,
+      5,
+      1
+     ],
+     [
+      47,
+      5,
+      1
+     ],
+     [
+      48,
+      5,
+      1
+     ],
+     [
+      49,
+      9,
+      1
+     ],
+     [
+      49,
+      5,
+      1
+     ]
+    ],
+    "events": [],
+    "checked": 0
+   },
+   {
+    "mode": "residual",
+    "early": 25,
+    "late": 30,
+    "median_first": [
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     2,
+     1,
+     2,
+     10,
+     2,
+     2,
+     2,
+     null,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     4,
+     1,
+     2,
+     2
+    ],
+    "by_target": [
+     8,
+     1,
+     8,
+     8
+    ],
+    "errors": [
+     [
+      42,
+      5,
+      1
+     ],
+     [
+      43,
+      5,
+      1
+     ],
+     [
+      44,
+      5,
+      1
+     ],
+     [
+      45,
+      5,
+      1
+     ],
+     [
+      46,
+      5,
+      1
+     ],
+     [
+      47,
+      5,
+      1
+     ],
+     [
+      48,
+      5,
+      1
+     ]
+    ],
+    "events": [
+     [
+      42,
+      225,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      42,
+      825,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      43,
+      225,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      43,
+      825,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      44,
+      225,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      44,
+      525,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      44,
+      825,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      44,
+      1029,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      45,
+      225,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      45,
+      525,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      45,
+      825,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      45,
+      1029,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      46,
+      225,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      46,
+      825,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      46,
+      1029,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      47,
+      225,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      47,
+      825,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      47,
+      1029,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      48,
+      225,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      48,
+      825,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      48,
+      1029,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      49,
+      225,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      49,
+      825,
+      true,
+      null,
+      null,
+      null
+     ],
+     [
+      49,
+      1029,
+      true,
+      null,
+      null,
+      null
+     ]
+    ],
+    "checked": 32
+   },
+   {
+    "mode": "opening",
+    "early": 28,
+    "late": 32,
+    "median_first": [
+     8,
+     1,
+     2,
+     1,
+     5,
+     4,
+     2,
+     2,
+     3,
+     1,
+     2,
+     2,
+     11,
+     1,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     4,
+     1,
+     2,
+     3,
+     4,
+     1,
+     1,
+     2,
+     7,
+     4,
+     1,
+     2
+    ],
+    "by_target": [
+     4,
+     8,
+     8,
+     8
+    ],
+    "errors": [
+     [
+      42,
+      9,
+      1
+     ],
+     [
+      43,
+      9,
+      1
+     ],
+     [
+      45,
+      9,
+      1
+     ],
+     [
+      49,
+      9,
+      1
+     ]
+    ],
+    "events": [
+     [
+      42,
+      321,
+      false,
+      322,
+      321,
+      2
+     ],
+     [
+      42,
+      561,
+      false,
+      562,
+      561,
+      1
+     ],
+     [
+      42,
+      921,
+      false,
+      922,
+      921,
+      2
+     ],
+     [
+      42,
+      1065,
+      false,
+      1066,
+      1017,
+      1
+     ],
+     [
+      43,
+      381,
+      false,
+      382,
+      357,
+      3
+     ],
+     [
+      43,
+      561,
+      false,
+      562,
+      561,
+      1
+     ],
+     [
+      43,
+      921,
+      false,
+      922,
+      873,
+      2
+     ],
+     [
+      43,
+      1065,
+      false,
+      1066,
+      1041,
+      1
+     ],
+     [
+      44,
+      261,
+      false,
+      262,
+      249,
+      1
+     ],
+     [
+      44,
+      561,
+      false,
+      562,
+      549,
+      1
+     ],
+     [
+      44,
+      861,
+      false,
+      862,
+      837,
+      1
+     ],
+     [
+      44,
+      1065,
+      false,
+      1066,
+      1053,
+      1
+     ],
+     [
+      45,
+      381,
+      false,
+      382,
+      369,
+      3
+     ],
+     [
+      45,
+      561,
+      false,
+      562,
+      525,
+      1
+     ],
+     [
+      45,
+      861,
+      false,
+      862,
+      861,
+      1
+     ],
+     [
+      45,
+      1065,
+      false,
+      1066,
+      1065,
+      1
+     ],
+     [
+      46,
+      261,
+      false,
+      262,
+      237,
+      1
+     ],
+     [
+      46,
+      561,
+      false,
+      562,
+      549,
+      1
+     ],
+     [
+      46,
+      861,
+      false,
+      862,
+      837,
+      1
+     ],
+     [
+      46,
+      1065,
+      false,
+      1066,
+      1065,
+      1
+     ],
+     [
+      47,
+      261,
+      false,
+      262,
+      261,
+      1
+     ],
+     [
+      47,
+      561,
+      false,
+      562,
+      525,
+      1
+     ],
+     [
+      47,
+      861,
+      false,
+      862,
+      861,
+      1
+     ],
+     [
+      47,
+      1065,
+      false,
+      1066,
+      1065,
+      1
+     ],
+     [
+      48,
+      261,
+      false,
+      262,
+      261,
+      1
+     ],
+     [
+      48,
+      561,
+      false,
+      562,
+      549,
+      1
+     ],
+     [
+      48,
+      861,
+      false,
+      862,
+      837,
+      1
+     ],
+     [
+      48,
+      1065,
+      false,
+      1066,
+      1065,
+      1
+     ],
+     [
+      49,
+      321,
+      false,
+      322,
+      321,
+      2
+     ],
+     [
+      49,
+      561,
+      false,
+      562,
+      525,
+      1
+     ],
+     [
+      49,
+      861,
+      false,
+      862,
+      825,
+      1
+     ],
+     [
+      49,
+      1065,
+      false,
+      1066,
+      1065,
+      1
+     ]
+    ],
+    "checked": 192
+   },
+   {
+    "mode": "both",
+    "early": 32,
+    "late": 32,
+    "median_first": [
+     2,
+     1,
+     1,
+     2,
+     2,
+     4,
+     2,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     4,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     2,
+     1,
+     1,
+     2,
+     2,
+     1,
+     2,
+     2,
+     4,
+     1,
+     2,
+     2
+    ],
+    "by_target": [
+     8,
+     8,
+     8,
+     8
+    ],
+    "errors": [],
+    "events": [
+     [
+      42,
+      225,
+      true,
+      null,
+      null,
+      1
+     ],
+     [
+      42,
+      261,
+      false,
+      262,
+      249,
+      1
+     ],
+     [
+      42,
+      561,
+      false,
+      562,
+      525,
+      1
+     ],
+     [
+      42,
+      825,
+      true,
+      null,
+      825,
+      1
+     ],
+     [
+      42,
+      861,
+      false,
+      862,
+      825,
+      1
+     ],
+     [
+      42,
+      1065,
+      false,
+      1066,
+      1017,
+      1
+     ],
+     [
+      43,
+      225,
+      true,
+      null,
+      225,
+      1
+     ],
+     [
+      43,
+      261,
+      false,
+      262,
+      249,
+      1
+     ],
+     [
+      43,
+      561,
+      false,
+      562,
+      549,
+      1
+     ],
+     [
+      43,
+      825,
+      true,
+      null,
+      825,
+      1
+     ],
+     [
+      43,
+      861,
+      false,
+      862,
+      837,
+      1
+     ],
+     [
+      43,
+      1029,
+      true,
+      null,
+      1029,
+      1
+     ],
+     [
+      43,
+      1065,
+      false,
+      1066,
+      1041,
+      1
+     ],
+     [
+      44,
+      225,
+      true,
+      null,
+      225,
+      1
+     ],
+     [
+      44,
+      261,
+      false,
+      262,
+      261,
+      1
+     ],
+     [
+      44,
+      561,
+      false,
+      562,
+      525,
+      1
+     ],
+     [
+      44,
+      825,
+      true,
+      null,
+      825,
+      1
+     ],
+     [
+      44,
+      861,
+      false,
+      862,
+      837,
+      1
+     ],
+     [
+      44,
+      1065,
+      false,
+      1066,
+      1065,
+      1
+     ],
+     [
+      45,
+      225,
+      true,
+      null,
+      225,
+      1
+     ],
+     [
+      45,
+      261,
+      false,
+      262,
+      261,
+      1
+     ],
+     [
+      45,
+      561,
+      false,
+      562,
+      549,
+      1
+     ],
+     [
+      45,
+      825,
+      true,
+      null,
+      825,
+      1
+     ],
+     [
+      45,
+      861,
+      false,
+      862,
+      849,
+      1
+     ],
+     [
+      45,
+      1065,
+      false,
+      1066,
+      1041,
+      1
+     ],
+     [
+      46,
+      225,
+      true,
+      null,
+      225,
+      1
+     ],
+     [
+      46,
+      261,
+      false,
+      262,
+      261,
+      1
+     ],
+     [
+      46,
+      561,
+      false,
+      562,
+      537,
+      1
+     ],
+     [
+      46,
+      825,
+      true,
+      null,
+      825,
+      1
+     ],
+     [
+      46,
+      861,
+      false,
+      862,
+      861,
+      1
+     ],
+     [
+      46,
+      1029,
+      true,
+      null,
+      1029,
+      1
+     ],
+     [
+      46,
+      1065,
+      false,
+      1066,
+      1065,
+      1
+     ],
+     [
+      47,
+      225,
+      true,
+      null,
+      225,
+      1
+     ],
+     [
+      47,
+      261,
+      false,
+      262,
+      237,
+      1
+     ],
+     [
+      47,
+      561,
+      false,
+      562,
+      549,
+      1
+     ],
+     [
+      47,
+      825,
+      true,
+      null,
+      825,
+      1
+     ],
+     [
+      47,
+      861,
+      false,
+      862,
+      825,
+      1
+     ],
+     [
+      47,
+      1065,
+      false,
+      1066,
+      1053,
+      1
+     ],
+     [
+      48,
+      225,
+      true,
+      null,
+      225,
+      1
+     ],
+     [
+      48,
+      261,
+      false,
+      262,
+      261,
+      1
+     ],
+     [
+      48,
+      561,
+      false,
+      562,
+      549,
+      1
+     ],
+     [
+      48,
+      825,
+      true,
+      null,
+      825,
+      1
+     ],
+     [
+      48,
+      861,
+      false,
+      862,
+      825,
+      1
+     ],
+     [
+      48,
+      1029,
+      true,
+      null,
+      1029,
+      1
+     ],
+     [
+      48,
+      1065,
+      false,
+      1066,
+      1065,
+      1
+     ],
+     [
+      49,
+      225,
+      true,
+      null,
+      null,
+      1
+     ],
+     [
+      49,
+      261,
+      false,
+      262,
+      261,
+      1
+     ],
+     [
+      49,
+      561,
+      false,
+      562,
+      525,
+      1
+     ],
+     [
+      49,
+      825,
+      true,
+      null,
+      825,
+      1
+     ],
+     [
+      49,
+      861,
+      false,
+      862,
+      825,
+      1
+     ],
+     [
+      49,
+      1029,
+      true,
+      null,
+      1029,
+      1
+     ],
+     [
+      49,
+      1065,
+      false,
+      1066,
+      1029,
+      1
+     ]
+    ],
+    "checked": 152
+   }
+  ],
+  "sensitivity": {
+   "note": "How many of 32 changes show a subject top-1 match at all 13 sampled endpoints from 2.4 through 9.6 s? Matched sample, not generalization or motion quality.",
+   "count": {
+    "plain": 18,
+    "residual": 25,
+    "opening": 28,
+    "both": 32
+   }
+  },
+  "recheck": {
+   "note": "Two AI readings of the same shuffled, unlabeled sheets. One doubtful case counted as uncertain in final tallies. No human annotations.",
+   "n_underwater_looking_background_fox": [
+    8,
+    8,
+    0,
+    0
+   ],
+   "n_multiple_heads_near_shell": [
+    0,
+    0,
+    5,
+    2
+   ],
+   "n_uncertain_shell": [
+    0,
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ "costs": {
+  "scope": "Two passes in opposite orders. Unpaced wall time of generation, CPU inspection and JPEG encoding, excluding warmup, disk, SHA256 and transport. 33 blocks per room including first and two switches at blocks 9 and 22. Pooled median of blocks 5 to 32 excluding both switches, n=52. Allocation is torch.cuda.max_memory_allocated. Serial runs each sequence separately.",
+  "measurements": {
+   "serial": {
+    "runs_seconds": [
+     12.8061,
+     13.3215
+    ],
+    "regular_medians": [
+     364.8895,
+     364.5785
+    ],
+    "regular_pooled_ms": 364.688,
+    "regular_count": 52,
+    "n_clips": 0,
+    "check_ms": null,
+    "correction_counts": [],
+    "correction_ms": null,
+    "opening_ms": null,
+    "opening_count": 0,
+    "matches": [
+     0,
+     0
+    ],
+    "allocated_mib": [
+     12279.768,
+     12279.768
+    ]
+   },
+   "batch": {
+    "runs_seconds": [
+     12.0704,
+     12.1348
+    ],
+    "regular_medians": [
+     347.269,
+     347.37350000000004
+    ],
+    "regular_pooled_ms": 347.299,
+    "regular_count": 52,
+    "n_clips": 0,
+    "check_ms": null,
+    "correction_counts": [],
+    "correction_ms": null,
+    "opening_ms": null,
+    "opening_count": 0,
+    "matches": [
+     66,
+     66
+    ],
+    "allocated_mib": [
+     13482.742,
+     13483.242
+    ]
+   },
+   "rope": {
+    "runs_seconds": [
+     11.353,
+     13.8227
+    ],
+    "regular_medians": [
+     326.804,
+     325.2205
+    ],
+    "regular_pooled_ms": 326.536,
+    "regular_count": 52,
+    "n_clips": 0,
+    "check_ms": null,
+    "correction_counts": [],
+    "correction_ms": null,
+    "opening_ms": null,
+    "opening_count": 0,
+    "matches": [
+     66,
+     66
+    ],
+    "allocated_mib": [
+     13483.242,
+     13483.242
+    ]
+   },
+   "packed": {
+    "runs_seconds": [
+     12.4988,
+     10.9959
+    ],
+    "regular_medians": [
+     316.7975,
+     316.131
+    ],
+    "regular_pooled_ms": 316.451,
+    "regular_count": 52,
+    "n_clips": 0,
+    "check_ms": null,
+    "correction_counts": [],
+    "correction_ms": null,
+    "opening_ms": null,
+    "opening_count": 0,
+    "matches": [
+     66,
+     66
+    ],
+    "allocated_mib": [
+     13483.242,
+     13481.617
+    ]
+   },
+   "plain": {
+    "runs_seconds": [
+     10.6905,
+     10.6005
+    ],
+    "regular_medians": [
+     306.1975,
+     304.8275
+    ],
+    "regular_pooled_ms": 305.283,
+    "regular_count": 52,
+    "n_clips": 0,
+    "check_ms": null,
+    "correction_counts": [],
+    "correction_ms": null,
+    "opening_ms": null,
+    "opening_count": 0,
+    "matches": [
+     66,
+     66
+    ],
+    "allocated_mib": [
+     13485.867,
+     13485.867
+    ]
+   },
+   "residual": {
+    "runs_seconds": [
+     10.9959,
+     10.9422
+    ],
+    "regular_medians": [
+     304.373,
+     303.844
+    ],
+    "regular_pooled_ms": 303.956,
+    "regular_count": 52,
+    "n_clips": 8,
+    "check_ms": 53.076,
+    "correction_counts": [
+     2,
+     1,
+     2,
+     1
+    ],
+    "correction_ms": 65.592,
+    "opening_ms": null,
+    "opening_count": 0,
+    "matches": [
+     20,
+     20
+    ],
+    "allocated_mib": [
+     13481.617,
+     13485.867
+    ]
+   },
+   "opening": {
+    "runs_seconds": [
+     12.3576,
+     12.3635
+    ],
+    "regular_medians": [
+     357.8895,
+     357.92650000000003
+    ],
+    "regular_pooled_ms": 357.889,
+    "regular_count": 52,
+    "n_clips": 60,
+    "check_ms": 52.258,
+    "correction_counts": [],
+    "correction_ms": null,
+    "opening_ms": 98.303,
+    "opening_count": 8,
+    "matches": [
+     33,
+     33
+    ],
+    "allocated_mib": [
+     13483.992,
+     13483.992
+    ]
+   },
+   "both": {
+    "runs_seconds": [
+     12.2383,
+     12.2464
+    ],
+    "regular_medians": [
+     331.637,
+     331.0005
+    ],
+    "regular_pooled_ms": 331.637,
+    "regular_count": 52,
+    "n_clips": 50,
+    "check_ms": 52.376,
+    "correction_counts": [
+     2,
+     1,
+     2,
+     1
+    ],
+    "correction_ms": 65.594,
+    "opening_ms": 98.211,
+    "opening_count": 8,
+    "matches": [
+     20,
+     20
+    ],
+    "allocated_mib": [
+     13483.992,
+     13483.117
+    ]
+   }
+  }
+ },
+ "warm_start": {
+  "note": "Server room-start to first image in the room source after model and kernel warmup. Predefined scene prompts. The second source was stopped for the single-room measurement and started again afterwards. No cold start, browser paint or network time included.",
+  "at_initial_open": [
+   {
+    "room_id": "reef",
+    "backend": "shared",
+    "viewers": 0,
+    "state": "LIVE",
+    "first_frame_ms": 862.45,
+    "source_fps": 19.66,
+    "relay_frames": 2772
+   },
+   {
+    "room_id": "forest",
+    "backend": "shared",
+    "viewers": 0,
+    "state": "LIVE",
+    "first_frame_ms": 862.59,
+    "source_fps": 19.66,
+    "relay_frames": 2774
+   }
+  ],
+  "third_viewer_after_room_two_reopened": [
+   {
+    "room_id": "reef",
+    "backend": "shared",
+    "viewers": 2,
+    "state": "LIVE",
+    "first_frame_ms": 862.45,
+    "source_fps": 19.71,
+    "relay_frames": 7413
+   },
+   {
+    "room_id": "forest",
+    "backend": "shared",
+    "viewers": 1,
+    "state": "LIVE",
+    "first_frame_ms": 478.47,
+    "source_fps": 19.71,
+    "relay_frames": 3941
+   }
+  ],
+  "after_viewers_left": [
+   {
+    "room_id": "reef",
+    "backend": "shared",
+    "viewers": 0,
+    "state": "LIVE",
+    "first_frame_ms": 862.45,
+    "source_fps": 19.73,
+    "relay_frames": 7502
+   },
+   {
+    "room_id": "forest",
+    "backend": "shared",
+    "viewers": 0,
+    "state": "LIVE",
+    "first_frame_ms": 478.47,
+    "source_fps": 19.73,
+    "relay_frames": 4030
+   }
+  ]
+ }
+}

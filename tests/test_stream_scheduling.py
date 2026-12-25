@@ -1,7 +1,7 @@
 import itertools
 import math
 import pytest
-from longlive.scheduling import Placement, Ready, choose
+from longlive.inference.scheduling import Placement, Ready, choose
 
 
 def room(key, deadline, position=12, geometry=(384, 224)):

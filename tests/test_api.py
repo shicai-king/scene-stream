@@ -6,9 +6,9 @@ import anyio
 from fastapi.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
 
-from longlive.app import create_app
-from longlive.manager import RoomManager
-from longlive.schemas import CreateRoom
+from longlive.rooms.app import create_app
+from longlive.rooms.manager import RoomManager
+from longlive.rooms.schemas import CreateRoom
 from tests.test_rooms import FakeSource, settings
 
 

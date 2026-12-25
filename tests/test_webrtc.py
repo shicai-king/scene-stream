@@ -1,7 +1,7 @@
 import asyncio
 
-from longlive.config import Settings, WorkerConfig
-from longlive.media import MockSource
+from longlive.rooms.config import Settings, WorkerConfig
+from longlive.rooms.media import MockSource
 
 
 async def test_real_webrtc_frames_and_parameters_channel():

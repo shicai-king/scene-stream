@@ -1,0 +1,5655 @@
+{
+ "captions": [
+  [
+   "a red fox in a snowy pine forest",
+   "an orange clownfish in coral",
+   "a red steam train on a bridge",
+   "a blue and gold kingfisher on a tree branch",
+   "a white sailboat on the sea",
+   "a yellow sunflower",
+   "a grey wolf in a snowy pine forest",
+   "a green sea turtle in coral",
+   "a red tram on a city street"
+  ],
+  [
+   "a red fox in a snowy pine forest",
+   "an orange clownfish in coral",
+   "a red steam train on a bridge",
+   "a blue and gold kingfisher on a tree branch",
+   "a white sailboat on the sea",
+   "a yellow sunflower",
+   "a grey wolf in a snowy pine forest",
+   "a green sea turtle",
+   "a red tram on a city street"
+  ]
+ ],
+ "ids": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  7,
+  8,
+  9
+ ],
+ "observations": [
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 0,
+   "window": "before",
+   "index": 0,
+   "frame": 720,
+   "hash": "c969b156c98c3df6376a382882910f49e921ca49a60d4c8af04848b01014592e",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 0,
+   "window": "before",
+   "index": 1,
+   "frame": 728,
+   "hash": "4d2a075eb6900319b84bc8ab25b15cf33e8503642c5745a79d4095ae94047eed",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 0,
+   "window": "before",
+   "index": 2,
+   "frame": 732,
+   "hash": "b7a9e2fbf70357c98a4398154d3763f39d2d9beb823fd17e031429b52e457f92",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 0,
+   "window": "early",
+   "index": 0,
+   "frame": 780,
+   "hash": "228d7e6e9b4301b104327cf54fb0f80dedf1e3147af6dea41a0bc408a95ba25f",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 0,
+   "window": "early",
+   "index": 1,
+   "frame": 788,
+   "hash": "66c3f4b7595e3cc2e14110b5bcc45ba23a80f6d42e425b903d451d5d608ef464",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 0,
+   "window": "early",
+   "index": 2,
+   "frame": 796,
+   "hash": "e600ba7773cce3bcd0fed3e208ab61e70cd69d2d0fcdbbc5edd97d8c1273603f",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 0,
+   "window": "late",
+   "index": 0,
+   "frame": 828,
+   "hash": "95ecc775536d3b9f20d3ac79831fc8947fc15ed76c64d73049084ccb12ea64ff",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 0,
+   "window": "late",
+   "index": 1,
+   "frame": 836,
+   "hash": "ca17887af8c0c8dcf076c26b9d0d17af376e6c7ab2344bd262fb6e8fa50b5c25",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 0,
+   "window": "late",
+   "index": 2,
+   "frame": 844,
+   "hash": "61a13956ab36a41ab49d0efd654e1432b8c93bc67957f122b4bc323a9dea0c7b",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 2,
+   "window": "before",
+   "index": 0,
+   "frame": 952,
+   "hash": "03b4a355ae4fc49d942aeb3fd9be3781d712b61166a2be10b3761f3977c67a6b",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 2,
+   "window": "before",
+   "index": 1,
+   "frame": 956,
+   "hash": "3e9087a812040f5bb763883225584cfb20d821eb6de9e2926546879845b53faf",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 2,
+   "window": "before",
+   "index": 2,
+   "frame": 964,
+   "hash": "a5fdbc8f217823b224bdf31b17e246603cb9c030d930c8fe8243c9c046620162",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 2,
+   "window": "early",
+   "index": 0,
+   "frame": 1008,
+   "hash": "9a7279febc79d1d852cb15890038e1917716086d433881b9cdaa7799a900602c",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 2,
+   "window": "early",
+   "index": 1,
+   "frame": 1016,
+   "hash": "a4e63b80621aa6ea9783c9122f58a094d4954392ca9351a83a88346ed7049a97",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 2,
+   "window": "early",
+   "index": 2,
+   "frame": 1024,
+   "hash": "afa7ce38b3e9a7302f124c98a1acca540d04d085bdac71835a452b1198f48ec5",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 2,
+   "window": "late",
+   "index": 0,
+   "frame": 1060,
+   "hash": "f5ff5671a3b173099c0df689f6aa77375690c3341dafd6c2bda4787b1273540e",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 2,
+   "window": "late",
+   "index": 1,
+   "frame": 1068,
+   "hash": "7332a99bfc75b5d9a8f81596ac896cd189182384b1efdb13541fb161fc5df168",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 2,
+   "window": "late",
+   "index": 2,
+   "frame": 1076,
+   "hash": "af0db322a4e84f416691e9f3c87ae0108e8705b40e561cbbb243e346601bd9e8",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 4,
+   "window": "before",
+   "index": 0,
+   "frame": 1180,
+   "hash": "4d896a775f8fdc966b7d53415477da0ef359fe85059402e1458f5ca68e5a056c",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 4,
+   "window": "before",
+   "index": 1,
+   "frame": 1188,
+   "hash": "6454985908a5da8a258a4851fa90bdbede2f7a90a1670feeb42f44095faa192d",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 4,
+   "window": "before",
+   "index": 2,
+   "frame": 1192,
+   "hash": "203a72dd4c0ad9d1544beb2a638faa628b669e0ccd261bdf1d26c8c71d4a6456",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 4,
+   "window": "early",
+   "index": 0,
+   "frame": 1240,
+   "hash": "6abd0c86926138722e5739d06a027237cd2f815bf691deb541d92653ecdf2979",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 4,
+   "window": "early",
+   "index": 1,
+   "frame": 1248,
+   "hash": "9ba49ea091a0fe989b26e0a2248d896fa4d12c1b0c1c74c0839ebf2abad87aba",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 4,
+   "window": "early",
+   "index": 2,
+   "frame": 1256,
+   "hash": "9e5ee1111cc6e0a83e4dfb829afdd108c6cd428b038dc54ad6bac40f40d01e7a",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 4,
+   "window": "late",
+   "index": 0,
+   "frame": 1288,
+   "hash": "0e9b163bfbc06bf2c7ce652cf68fb375ea26cf60279c566a560a2a20076d2237",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 4,
+   "window": "late",
+   "index": 1,
+   "frame": 1296,
+   "hash": "3f03fcb60bcaefe6f1a5b59e7cd8dc36cd69826378810fd2d4b97dfbb5828fe9",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 4,
+   "window": "late",
+   "index": 2,
+   "frame": 1304,
+   "hash": "af15ecb7edcd1f66dbd0f34f540da66e4b4bca7535e6c47b43bee99f521cdce9",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 6,
+   "window": "before",
+   "index": 0,
+   "frame": 1412,
+   "hash": "b5170b2348ef2576d0921d1929dbb69dff790377abf4e986d4619fdec151d37c",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 6,
+   "window": "before",
+   "index": 1,
+   "frame": 1420,
+   "hash": "1de4773b000c7d8f435ff91349cec636befccc6f00e445b70efb1fdddf7b2937",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 6,
+   "window": "before",
+   "index": 2,
+   "frame": 1424,
+   "hash": "32349eb98510513c5bbbb53ff9a26efc719f546b3d2fcdbb53aa05f7e11092a1",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 6,
+   "window": "early",
+   "index": 0,
+   "frame": 1472,
+   "hash": "9acb45bba70bb46cb6025d6eafbc6ae7a2c9d585d9c10c5a2ad2543df4994b10",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 6,
+   "window": "early",
+   "index": 1,
+   "frame": 1480,
+   "hash": "c3b707f0ddcf93200a6563e70d3126dcc9be1d528e1294888ee8fe0f2f878e2a",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 6,
+   "window": "early",
+   "index": 2,
+   "frame": 1488,
+   "hash": "6c81927851fe79c3777643c8b33de9a506374449853cddaffe0affb7510de1ef",
+   "guesses": [
+    8,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 6,
+   "window": "late",
+   "index": 0,
+   "frame": 1520,
+   "hash": "2117ea17fc0c4e22ef12e511d85db57bdeaa18f39a7e4110419ede0c625fb829",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 6,
+   "window": "late",
+   "index": 1,
+   "frame": 1528,
+   "hash": "5b667a33e5c02af279a9e43a5fcc0bbe099afe150b891fe58cf15995988168c8",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 6,
+   "window": "late",
+   "index": 2,
+   "frame": 1536,
+   "hash": "df527db96206335dfeec1a3cc7db984b3bbe9141f38f2d7f1ac679c9806f4e0e",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 8,
+   "window": "before",
+   "index": 0,
+   "frame": 1644,
+   "hash": "bfd5256da820676779512fb6fe77cbb671d68fe4cae67eb23da9a17df0755cff",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 8,
+   "window": "before",
+   "index": 1,
+   "frame": 1648,
+   "hash": "8190c56ea2d3653b0fcef15b9e011cc0fe8760ed6a97f1937b50dfdbfbd9a432",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 8,
+   "window": "before",
+   "index": 2,
+   "frame": 1656,
+   "hash": "ff67277164a13fe949abdd469a2785046fe335eccf83282115a68f941df50864",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 8,
+   "window": "early",
+   "index": 0,
+   "frame": 1700,
+   "hash": "580b869f8431eaf2dcc8561c4d1367b419f73307acf734b9bdc2765108bc7911",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 8,
+   "window": "early",
+   "index": 1,
+   "frame": 1708,
+   "hash": "b1914b63d68b9d3417e0b70a7371aa35832bd6c15734f15f0b5ae9a6532ad67c",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 8,
+   "window": "early",
+   "index": 2,
+   "frame": 1716,
+   "hash": "fa843a793debcf15132cb02a4a3681f91e0e073f367bb17cca3e8acd57a23284",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 8,
+   "window": "late",
+   "index": 0,
+   "frame": 1752,
+   "hash": "49f8e57ae351bc760d14080e8e1dab62ed3df29e93d3d30bcbb226e9ab749831",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 8,
+   "window": "late",
+   "index": 1,
+   "frame": 1760,
+   "hash": "02190a34a169f5ced32a48383a8b2cb8c19010e7274775d609b893f6c238591b",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 8,
+   "window": "late",
+   "index": 2,
+   "frame": 1768,
+   "hash": "4c89d3e69d399b8446be6ce1caeaf62d58e063f7965892adddee5e3425c4028d",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 10,
+   "window": "before",
+   "index": 0,
+   "frame": 1876,
+   "hash": "5313e0aa9c81a200103bc036939048ee06a9312c58a81c9431b6eaba701b1da5",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 10,
+   "window": "before",
+   "index": 1,
+   "frame": 1880,
+   "hash": "0606a4553836960c6252df2a89594f6e2fa5209f19a0acc1c88188998a3b5acf",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 10,
+   "window": "before",
+   "index": 2,
+   "frame": 1888,
+   "hash": "c737532f482453bc51253c5d6e29c9a21361888db02f4402a85823fadb7c84ba",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 10,
+   "window": "early",
+   "index": 0,
+   "frame": 1932,
+   "hash": "fec20692491b689c088c129016c5fd57791cd6c0796085eafe1912fe60abeaa1",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 10,
+   "window": "early",
+   "index": 1,
+   "frame": 1940,
+   "hash": "5ea2350aab512974dd26f7888e0892bdc7a2fc001874b6edf9edf5983217a380",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 10,
+   "window": "early",
+   "index": 2,
+   "frame": 1948,
+   "hash": "23eee758d0770e0f6d7e8ca9f61ba4ba9d86dd576b2de45be1caef5801fb9c13",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 10,
+   "window": "late",
+   "index": 0,
+   "frame": 1984,
+   "hash": "697917e17ce33229f71d6b03695cf77853623911a0dc54035b097a3f44871f5a",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 10,
+   "window": "late",
+   "index": 1,
+   "frame": 1992,
+   "hash": "e9dd3e4e0f9b6640e8cd37b2744ee434a8bd7ee24d0105bf45668bb2b5159d01",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 10,
+   "window": "late",
+   "index": 2,
+   "frame": 2000,
+   "hash": "2d22ffa772343d523c52ee7990bdb2c1bca35b0ea79b335fbfb5b220d2abc1e2",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 12,
+   "window": "before",
+   "index": 0,
+   "frame": 2104,
+   "hash": "203e25895c419f60f62988f04d3d33ce03455241fb165ad55f0db55b17bbfad2",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 12,
+   "window": "before",
+   "index": 1,
+   "frame": 2112,
+   "hash": "1f9a304ed71c4bdfb8ea6a3070340e1f54730c638bb463a84874eb290b302c20",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 12,
+   "window": "before",
+   "index": 2,
+   "frame": 2116,
+   "hash": "06c44546041caedb2a3bcac7a4cec313f47737fb0ebdbb4c0d4d0639dff6c101",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 12,
+   "window": "early",
+   "index": 0,
+   "frame": 2164,
+   "hash": "ee2591f80a7f5215c0f1c71a82c89827ce026bd984626b377ff32041c36f72be",
+   "guesses": [
+    8,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 12,
+   "window": "early",
+   "index": 1,
+   "frame": 2172,
+   "hash": "fd8a8444f2216e970b24819323f2aa04e4163ce98416dc8b1170856e9cdb3ee4",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 12,
+   "window": "early",
+   "index": 2,
+   "frame": 2180,
+   "hash": "d0207b25d6763ccb40f3d9c6da233b84e0bb0a87fcd8dcac3c161b3224562619",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 12,
+   "window": "late",
+   "index": 0,
+   "frame": 2212,
+   "hash": "de76f3a7fad4990cf5550e91156461fec107b828f40c1797796511ddceeac1e7",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 12,
+   "window": "late",
+   "index": 1,
+   "frame": 2220,
+   "hash": "025f3ddd805bf4373def95bdfa8ea7c8096d6037ae519f9035b03cf5f9597275",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 12,
+   "window": "late",
+   "index": 2,
+   "frame": 2228,
+   "hash": "bc87d373e71e3220ebbd8bdd0cee0b72c754ff9185bc42dc107c0975a5fa7b43",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 14,
+   "window": "before",
+   "index": 0,
+   "frame": 2336,
+   "hash": "35e5c07ea212493eaf3bb8b603381b6b3fda8066f723f519e8a8eca9da0520f4",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 14,
+   "window": "before",
+   "index": 1,
+   "frame": 2340,
+   "hash": "d73c05bc84e00cff3a2893472e9ffc70a006f01ac78ac5e960d948fb7b27fce5",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 14,
+   "window": "before",
+   "index": 2,
+   "frame": 2348,
+   "hash": "09b17f9c22c9822886855ae81098df5881340f082f9c3d088293f5509189abf9",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 14,
+   "window": "early",
+   "index": 0,
+   "frame": 2392,
+   "hash": "c18d9b876c1a13c2e4399c045c6cb5cec4279df1bd36e0f676edecc30524c939",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 14,
+   "window": "early",
+   "index": 1,
+   "frame": 2400,
+   "hash": "01ec2e544e38ab06365dbc009e44e5675b9c81070fcc1a1525c8c3d4db571a4a",
+   "guesses": [
+    8,
+    1
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 14,
+   "window": "early",
+   "index": 2,
+   "frame": 2408,
+   "hash": "a2b9c48511775e48e42fe1fe5e635a3ebf86453200438982ac81e633dc93c78f",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 14,
+   "window": "late",
+   "index": 0,
+   "frame": 2444,
+   "hash": "c15a3e04df2f2de40b2a597051e47fd5fb5ec404ea81205f55d8b727e42512a6",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 14,
+   "window": "late",
+   "index": 1,
+   "frame": 2452,
+   "hash": "fbd70a0eb4b19773c99f26fbf28fa62d6bca78d11734988593836dc8b8e9d893",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "B",
+   "cycle": 14,
+   "window": "late",
+   "index": 2,
+   "frame": 2460,
+   "hash": "5c0d9a615492f02acfa1bc094587aa1e35701826af55f7379e372022497e896a",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 0,
+   "window": "before",
+   "index": 0,
+   "frame": 720,
+   "hash": "6820256ed8f05f63bc1c49b06cb6aef24140009b38f6b8b0a6f1e65c7cde14f4",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 0,
+   "window": "before",
+   "index": 1,
+   "frame": 728,
+   "hash": "09899240df5e83fbad3cec4b38a8260938c827e8c49c5d3871b757e92d32c212",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 0,
+   "window": "before",
+   "index": 2,
+   "frame": 732,
+   "hash": "94a4833c52f7c6e2af7ba453e0c113920d817f95c4dde9534db906bc5d65beb6",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 0,
+   "window": "early",
+   "index": 0,
+   "frame": 776,
+   "hash": "747da1f76ce68e84654b7a5767caa79ee967e936a9f8c96eb7c3b7ff838d078d",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 0,
+   "window": "early",
+   "index": 1,
+   "frame": 784,
+   "hash": "1f8df7f27fb388b112d79aff73914754f8f4711662e46924c4e9654b8df71da0",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 0,
+   "window": "early",
+   "index": 2,
+   "frame": 792,
+   "hash": "1db6bde22957a1d573600bcf0ca6ad473b8293714bd749891d5f2b5dab10307e",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 0,
+   "window": "late",
+   "index": 0,
+   "frame": 828,
+   "hash": "24eca661e3ad8e8c83389425aacdcadfed2d59e9262380086c92dd7f3b6dd174",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 0,
+   "window": "late",
+   "index": 1,
+   "frame": 836,
+   "hash": "613cb8bf174f55b70fbc4e6e51d856e7be05518524c82fac981b18f975cb2e3a",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 0,
+   "window": "late",
+   "index": 2,
+   "frame": 844,
+   "hash": "f26beea532aeb0e986f8a20754f6f484928223dc425424e42a3d719103d0dd86",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 2,
+   "window": "before",
+   "index": 0,
+   "frame": 952,
+   "hash": "77fa40e70b4ad46118c56264b41a822ee58d2b1b5082ca919597f8dcf8cda214",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 2,
+   "window": "before",
+   "index": 1,
+   "frame": 956,
+   "hash": "c7e47de44de518750909c4c3789112655db4fae596dafb34ddbaad489b2cbfcb",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 2,
+   "window": "before",
+   "index": 2,
+   "frame": 964,
+   "hash": "a9b7cf0c9b633ef0395658795d6a1cb3e930c4cda5ac6ee29f3a2b81cb490883",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 2,
+   "window": "early",
+   "index": 0,
+   "frame": 1008,
+   "hash": "4603248fad78550292591d028f99bd551e7768910fa45330306fbaeabcc8d18d",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 2,
+   "window": "early",
+   "index": 1,
+   "frame": 1016,
+   "hash": "983252a3c2dc3250aa1b876d6d6c5e1cbf617728c0758b5ef15bd8f27f8dbaa6",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 2,
+   "window": "early",
+   "index": 2,
+   "frame": 1024,
+   "hash": "198b61e8009dc8f71fd7894e5a911a1c194b7171ce3881220f1c475e7149ba76",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 2,
+   "window": "late",
+   "index": 0,
+   "frame": 1060,
+   "hash": "919f7bc7e02dfbb6ac17235a1a53008937eb6b2a32b26abb3056aecdee85a909",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 2,
+   "window": "late",
+   "index": 1,
+   "frame": 1068,
+   "hash": "aacb86c84c91ff0f99d5eac8eabc3fed25081bc9e45ab39809e659b771fa3a7b",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 2,
+   "window": "late",
+   "index": 2,
+   "frame": 1076,
+   "hash": "5c94770fc9ed35b03c067b97f664632b4798166eff154a021a3ca6d1336907dd",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 4,
+   "window": "before",
+   "index": 0,
+   "frame": 1180,
+   "hash": "4f0b95c16b84f52f7d830f4d32c71b2b5625a991854d056ed3adb1a80cd58a4a",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 4,
+   "window": "before",
+   "index": 1,
+   "frame": 1188,
+   "hash": "470e1a88517a1dd0083b2be4e65675fd6beca1c7e09501e941221234bd48c487",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 4,
+   "window": "before",
+   "index": 2,
+   "frame": 1192,
+   "hash": "90f1b0497e360846dd175aba029bdfb020e622321597d1cc9e1171ddff12d094",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 4,
+   "window": "early",
+   "index": 0,
+   "frame": 1240,
+   "hash": "513dcaaadb4f1b13386bd0e7d23fe90359ae92f35f5a8defeae49e925c7c1211",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 4,
+   "window": "early",
+   "index": 1,
+   "frame": 1248,
+   "hash": "af89004857e835ddbb84612d19181a0e63d32e6b72c7649ef29817222d8a619d",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 4,
+   "window": "early",
+   "index": 2,
+   "frame": 1256,
+   "hash": "bf8bcf6c29b0986c5fee4013d9f8c3ff01dbe0c062cd6e6ff8c04d8124545b49",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 4,
+   "window": "late",
+   "index": 0,
+   "frame": 1288,
+   "hash": "a9a9ee4da99758b05d32868fd9591502faf2506620fcda97877ec5c51050c100",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 4,
+   "window": "late",
+   "index": 1,
+   "frame": 1296,
+   "hash": "739bfc655e568f381845ebc8b45222f8f6fa3bb49cdfe2b529d408f4fc709a81",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 4,
+   "window": "late",
+   "index": 2,
+   "frame": 1304,
+   "hash": "31dade64baf4823f28d66873a0c8ad019746bea97885a6f5a3171bf0b804c6f4",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 6,
+   "window": "before",
+   "index": 0,
+   "frame": 1412,
+   "hash": "e03228500d54ea30bda8e87288a37a1defcd708b1925d0e78901923ce6e865fb",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 6,
+   "window": "before",
+   "index": 1,
+   "frame": 1420,
+   "hash": "de628b01404fcfd76bc912321c801be7b4a78ec687d0aa7fab3356ed4dd8d7f7",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 6,
+   "window": "before",
+   "index": 2,
+   "frame": 1424,
+   "hash": "1c8e9ee859d1748d3013d84ed55049d0d40a0a1d30615ca345db637c01d094e8",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 6,
+   "window": "early",
+   "index": 0,
+   "frame": 1472,
+   "hash": "203cf68695a25656b30494a18c9ef7d68f43feb5bdd13662772e4c0d8cae6689",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 6,
+   "window": "early",
+   "index": 1,
+   "frame": 1480,
+   "hash": "1ce506413a264541088c30c4d3c7cc1cd5de0b588310100736b70b0a03829559",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 6,
+   "window": "early",
+   "index": 2,
+   "frame": 1488,
+   "hash": "b6ac081587aca5a4ec761a0b4cda4903fd10005b2e3bdbfe6781c6c3a5812303",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 6,
+   "window": "late",
+   "index": 0,
+   "frame": 1520,
+   "hash": "d014fe62d6345ed420cc57fb2967196870d4df0e038d38ba678aba01d5c27955",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 6,
+   "window": "late",
+   "index": 1,
+   "frame": 1528,
+   "hash": "363e538580870b1f3f4500231376b758c18cf3c466a8a7b6be7e3abdaf82efae",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 6,
+   "window": "late",
+   "index": 2,
+   "frame": 1536,
+   "hash": "907a53e07e99eac76df669a815205a9817a62a9bc75a18d4ec9abf92c0a386da",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 8,
+   "window": "before",
+   "index": 0,
+   "frame": 1644,
+   "hash": "9b3b7e567fc59025a288652a48170ddec7b698ad1b13de51e5efbec589de6281",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 8,
+   "window": "before",
+   "index": 1,
+   "frame": 1648,
+   "hash": "42b36e2562dd136e827beeeb550f7b2b1de076028a4052cc5242ec692eeb66f2",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 8,
+   "window": "before",
+   "index": 2,
+   "frame": 1656,
+   "hash": "b772c9d6c36578c720c8038af8cbb75d178127ee374e446aeb99fab54b937d1d",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 8,
+   "window": "early",
+   "index": 0,
+   "frame": 1700,
+   "hash": "fa569abb63596d76719379a71858acddf28ef5510472e6d1d1464d62b0197b5a",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 8,
+   "window": "early",
+   "index": 1,
+   "frame": 1708,
+   "hash": "73d6e46eef8697b37a2c2d6f1918c92d42c344d6385648d921e121065a9f38d5",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 8,
+   "window": "early",
+   "index": 2,
+   "frame": 1716,
+   "hash": "ad7aec2b6cd5f460d24348878acec748c48ae03486bf4b83b812c3aab1faa36b",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 8,
+   "window": "late",
+   "index": 0,
+   "frame": 1752,
+   "hash": "11af851749abe3f342267b072221122ba955ba0fee46b3ab0488be543cba4ea4",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 8,
+   "window": "late",
+   "index": 1,
+   "frame": 1760,
+   "hash": "9d4f53424a62f4f92abe577463039b342bbf69f90c5ccc5fb31b2436f6d54cba",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 8,
+   "window": "late",
+   "index": 2,
+   "frame": 1768,
+   "hash": "02b8a4b25a77025b01cecf2e0ed889e5efc5ddc8b2f218fa6481a3bb9c488cae",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 10,
+   "window": "before",
+   "index": 0,
+   "frame": 1876,
+   "hash": "4662b0093ab7fb8d725364b7e70615e424565b7d9955e98bfe7414124b08d7a2",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 10,
+   "window": "before",
+   "index": 1,
+   "frame": 1880,
+   "hash": "413bb41a7e5bf2bb25a99b3b289b92cebe6f2498813575b0c3bba3546cce76b7",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 10,
+   "window": "before",
+   "index": 2,
+   "frame": 1888,
+   "hash": "52c2f930231bef670523f456ecf0ce282f08a33b3cac72e7dfac385f2e135ec5",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 10,
+   "window": "early",
+   "index": 0,
+   "frame": 1932,
+   "hash": "df449b718ab3e2b21d44752b6a3f394ed0cc127041025926aa32f9a5063a79b0",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 10,
+   "window": "early",
+   "index": 1,
+   "frame": 1940,
+   "hash": "638ae1283b0c568ae73618ad3af7ac2fee4cb129f6bf9bd056e9dd33f50ddef3",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 10,
+   "window": "early",
+   "index": 2,
+   "frame": 1948,
+   "hash": "df071491cfa06f98142dbbd667fa361a9ab5ee0e52b91b3263b963b42d7a8a01",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 10,
+   "window": "late",
+   "index": 0,
+   "frame": 1984,
+   "hash": "e68de4e5037b0a5188387efa12f5e0f1505c4e5e865f9739956dcf9000ab6cfb",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 10,
+   "window": "late",
+   "index": 1,
+   "frame": 1992,
+   "hash": "6a3151416dc91ff473e885d24ae6f480ed3783493b7b18b4d4f6fbef6a68bd52",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 10,
+   "window": "late",
+   "index": 2,
+   "frame": 2000,
+   "hash": "37ef56cfcf797cc0c08c0499f6ce3966dcb0de08ccd225c72775f4b516abab31",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 12,
+   "window": "before",
+   "index": 0,
+   "frame": 2104,
+   "hash": "3475e0e5547a98929d26c96cf90f318e567c5074108ccbf6d41425c12f6131fb",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 12,
+   "window": "before",
+   "index": 1,
+   "frame": 2112,
+   "hash": "b9ce149b198ed2c552c9af24f0433dca43be64b744aa44425aa4a94b3ee54d80",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 12,
+   "window": "before",
+   "index": 2,
+   "frame": 2116,
+   "hash": "c4601fe01a2229b3fba0d6b0d58a4b3b9b94e9b472678d7dc986670216999163",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 12,
+   "window": "early",
+   "index": 0,
+   "frame": 2164,
+   "hash": "840349a83c4ffe52bf64572107d0e2eba5698a2e1a0b2812474ee6798263f095",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 12,
+   "window": "early",
+   "index": 1,
+   "frame": 2172,
+   "hash": "a62563c21b4c500d6cdfe581d359f17cfe6039d24e21deae4c9b2ebc6fde4548",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 12,
+   "window": "early",
+   "index": 2,
+   "frame": 2180,
+   "hash": "5f33f3bfc2d5d11976ba9693f132de2e70a46e83ecafd7fb7595722f26b5e338",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 12,
+   "window": "late",
+   "index": 0,
+   "frame": 2212,
+   "hash": "d775ac2fe6fad24ea342294cec4152995625269f55307fee6981eca78bc2fdd7",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 12,
+   "window": "late",
+   "index": 1,
+   "frame": 2220,
+   "hash": "ffbbc59aadb94014d3d2dffa6c8ad4ca24a7a062cd92bd0fb3043d79d0fe9a0e",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 12,
+   "window": "late",
+   "index": 2,
+   "frame": 2228,
+   "hash": "d16f48e80f3e377496dade60a79554328b210d52bd20efde77530e73fe2f1b3b",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 14,
+   "window": "before",
+   "index": 0,
+   "frame": 2336,
+   "hash": "afbcc04c78a3761637d0b0cf952a356859cf00edec0d7005f0c5cbc47ac6e7c9",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 14,
+   "window": "before",
+   "index": 1,
+   "frame": 2340,
+   "hash": "1ff813421ac50aee54deab5d79bcb70847511b87765546f255c2f2fbbcc70ecb",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 14,
+   "window": "before",
+   "index": 2,
+   "frame": 2348,
+   "hash": "958844273f9b7841bfac19e6b56302523b9bcdb30d8f2c5d11711ecd5bb36805",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 14,
+   "window": "early",
+   "index": 0,
+   "frame": 2392,
+   "hash": "89dd59ba552a188fcaa4b5f5cb33ac345da1f9ce469100e8b1f8b302fba66ba8",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 14,
+   "window": "early",
+   "index": 1,
+   "frame": 2400,
+   "hash": "cbbab6926467c759e6e5181a115ccf3fe8222068f36f70ab80e86e318877b50a",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 14,
+   "window": "early",
+   "index": 2,
+   "frame": 2408,
+   "hash": "a37baca117a6725fba752e959d4ff294e2c55648e8009432ed2f5820c6bb9cf1",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 14,
+   "window": "late",
+   "index": 0,
+   "frame": 2444,
+   "hash": "ab5ed32e5b54b91a7f16cfbd953dee3acb42b280d189ee8cac8f4ff14018c23b",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 14,
+   "window": "late",
+   "index": 1,
+   "frame": 2452,
+   "hash": "635721dc2c47a9927fb83abb1391906b56fd28a6c71d4a80b81580e6ca22318b",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "basic",
+   "room": "E",
+   "cycle": 14,
+   "window": "late",
+   "index": 2,
+   "frame": 2460,
+   "hash": "1de2b21cfa2918406f61fb5d04893883a3204a018bd9b4bd05715e26ab034179",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 0,
+   "window": "before",
+   "index": 0,
+   "frame": 724,
+   "hash": "340626e1e872049607699fa35af9eb0b66481bc11733fae749f2c3875c5531c8",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 0,
+   "window": "before",
+   "index": 1,
+   "frame": 728,
+   "hash": "4d2a075eb6900319b84bc8ab25b15cf33e8503642c5745a79d4095ae94047eed",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 0,
+   "window": "before",
+   "index": 2,
+   "frame": 736,
+   "hash": "c386a1072f9c872911840d07e54f811b5f3d73555cf8e3ee53a3f54c71808aa2",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 0,
+   "window": "early",
+   "index": 0,
+   "frame": 780,
+   "hash": "87ef6d963790947af3d71ecfa3622cf25fff1f191e8c1532bd9dc961cab67abb",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 0,
+   "window": "early",
+   "index": 1,
+   "frame": 788,
+   "hash": "14f37ed7beb36e39378eea5e3d2030c9b8a01ff0c2521c192fe53f36b57b21da",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 0,
+   "window": "early",
+   "index": 2,
+   "frame": 796,
+   "hash": "216c8d43aca7d1663bfe41aa96eb6063b5a01430933ae9a413f82ba4a8117565",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 0,
+   "window": "late",
+   "index": 0,
+   "frame": 832,
+   "hash": "d502293508522dbc0a03ef909058a30f7a5f9314855d5c7524cbf8958230164c",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 0,
+   "window": "late",
+   "index": 1,
+   "frame": 840,
+   "hash": "1cb2a4e4f3e6f897809ee7ef0eb95a7338b97aa4d345aa9a53f6400922fc523c",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 0,
+   "window": "late",
+   "index": 2,
+   "frame": 848,
+   "hash": "b483643be466e4e88013e398be09563a0d69c7a5e416e18463cb8b91dfab29f2",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 2,
+   "window": "before",
+   "index": 0,
+   "frame": 948,
+   "hash": "45df515ac1dc8a96069862ea11e80fca61dbcd98d359f50d49b2953fa6d05240",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 2,
+   "window": "before",
+   "index": 1,
+   "frame": 956,
+   "hash": "734484803c96264f0ae0a5eccaa69f25abc0c0998b1a55852c7d521fb4b14163",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 2,
+   "window": "before",
+   "index": 2,
+   "frame": 960,
+   "hash": "804d6fef424a7c351d36290a113cfcf9a57a0831fc5f0e8d41939a464a44d906",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 2,
+   "window": "early",
+   "index": 0,
+   "frame": 1004,
+   "hash": "ffb6598e495afcf77dd9f6e07fd14d6cdfb325c15afa941f9f1f0e4c6f9cb084",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 2,
+   "window": "early",
+   "index": 1,
+   "frame": 1012,
+   "hash": "8a2f2b5b199a6177b1d9ef82e6a4145fc679ae1328bbf5de109513e0e5f8d64d",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 2,
+   "window": "early",
+   "index": 2,
+   "frame": 1020,
+   "hash": "6f52f896cf815d8f2f96d3f18e2f4af15fd43ff797a7abef792ec4dd943ba0e7",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 2,
+   "window": "late",
+   "index": 0,
+   "frame": 1056,
+   "hash": "f62722e6eeb71bb1e2fcccde02a49aa3bd8ad708ea1cd660afc92c2951c15cf6",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 2,
+   "window": "late",
+   "index": 1,
+   "frame": 1064,
+   "hash": "da5019af5ec7f448f552bb96caa4f69aa4a05d4c2c46312d58b8bcabbe5c2d40",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 2,
+   "window": "late",
+   "index": 2,
+   "frame": 1072,
+   "hash": "2b10bbe1643a99c490a05af713316eea5ea0ef53725dd14d64de39b737d0d526",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 4,
+   "window": "before",
+   "index": 0,
+   "frame": 1176,
+   "hash": "2964c7e7dc614598a81911f7a9cf57debbf6541a792d30e0e8c74b2faabc889e",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 4,
+   "window": "before",
+   "index": 1,
+   "frame": 1180,
+   "hash": "5ac90d1ca17afd4bf5acdd74a22a46bb3a9f2c81e4648a465b84b7afa11f1d06",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 4,
+   "window": "before",
+   "index": 2,
+   "frame": 1188,
+   "hash": "6e15e41e8eef2af770a6381ffdeca539cbeaac542cc8f45a705599fb7266dca1",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 4,
+   "window": "early",
+   "index": 0,
+   "frame": 1228,
+   "hash": "757df6944d566f04a38720a5f2c55721e48f0486cf8f9f8cd37aadc9505e2eaf",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 4,
+   "window": "early",
+   "index": 1,
+   "frame": 1236,
+   "hash": "731f0a16ed8b26d68b60787af4a6463720cbbd50ee964b53e14d5b0ab5bb2e7e",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 4,
+   "window": "early",
+   "index": 2,
+   "frame": 1244,
+   "hash": "07a2f58682da28dd431f09f1370b9185a723c859bf0cbe17ab0fc5ec2147ae6b",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 4,
+   "window": "late",
+   "index": 0,
+   "frame": 1280,
+   "hash": "57d17d78eac01b37f9d448a4b2426fea3e0fada6dfef8e5a60683e4224a3cb3c",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 4,
+   "window": "late",
+   "index": 1,
+   "frame": 1288,
+   "hash": "c0f0149294c358bb520c969412d8765a2a5b366984d163a6aae8640427407657",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 4,
+   "window": "late",
+   "index": 2,
+   "frame": 1296,
+   "hash": "920ae24542e6734ec01f5d134ff71613085872288ad411cdc046364cae8230ec",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 6,
+   "window": "before",
+   "index": 0,
+   "frame": 1400,
+   "hash": "b016591cfa702b3339c786acd0be5c762e25548970c67a31ebe4911d41d1e39f",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 6,
+   "window": "before",
+   "index": 1,
+   "frame": 1404,
+   "hash": "8f64dbecffd3024b2dc886cb3757d0cd7eb3e3b7bd7e50e6208ee2f584d92c4e",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 6,
+   "window": "before",
+   "index": 2,
+   "frame": 1412,
+   "hash": "2193448305b1dcf241a0f1f9643c53951b85d50398005c12e3a06d6b9615c0f4",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 6,
+   "window": "early",
+   "index": 0,
+   "frame": 1456,
+   "hash": "69af12f8cd35e76876129561836a4b31433a602f121700d052bb716602341661",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 6,
+   "window": "early",
+   "index": 1,
+   "frame": 1464,
+   "hash": "391bea3f4db4c8d78a4000503b829d57a98634bf6979d2281c34e8feaa552474",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 6,
+   "window": "early",
+   "index": 2,
+   "frame": 1472,
+   "hash": "864cea5379becc4c578e356522166097ab721afb1c5c0165784aab8fc9ee1113",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 6,
+   "window": "late",
+   "index": 0,
+   "frame": 1504,
+   "hash": "824c207515f15a36b16bfa564cceb7b715cfc26d9adf750cf6cbd8018adcc31a",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 6,
+   "window": "late",
+   "index": 1,
+   "frame": 1512,
+   "hash": "4c0632dc59152b9bb306b2dec006d41904d41116324fdcff611d4c4f7126b093",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 6,
+   "window": "late",
+   "index": 2,
+   "frame": 1520,
+   "hash": "4f33007f1b3d0802d73c6757a0558138f80e9d27d4daaf2fabe93012d05d65fc",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 8,
+   "window": "before",
+   "index": 0,
+   "frame": 1624,
+   "hash": "c4cff2d1578a1857f70a4d883843f5315ee53f3011418410f5877aa8e9386a05",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 8,
+   "window": "before",
+   "index": 1,
+   "frame": 1632,
+   "hash": "2ea117911a3f9897234cc6ba2edabb28bce7a758e6793103a22bfed77e25ec8f",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 8,
+   "window": "before",
+   "index": 2,
+   "frame": 1636,
+   "hash": "539a12b9119ff077e152dd33bcf9aab73adf2f24ab77fc9b91f773f16cb1f849",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 8,
+   "window": "early",
+   "index": 0,
+   "frame": 1684,
+   "hash": "1be15c259ce4185f8344e6eb37db71004186995b7e58d04c76165e9ab93fb067",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 8,
+   "window": "early",
+   "index": 1,
+   "frame": 1692,
+   "hash": "8494b714553369e85196ef1884b09619624adb74f744bbc3a33bfc0ae0d3d4f9",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 8,
+   "window": "early",
+   "index": 2,
+   "frame": 1700,
+   "hash": "1d24f15f6c6806da1e989ae0e108f4d82698e596c87a72b74866395b6395c65f",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 8,
+   "window": "late",
+   "index": 0,
+   "frame": 1732,
+   "hash": "9f51c9196e4bad3421edb5408834043053a84a116285046c861bdc8d4075a09f",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 8,
+   "window": "late",
+   "index": 1,
+   "frame": 1740,
+   "hash": "4c1bbaff272c476715865ad98900acad4f6ee84ac09b3fef366531ba4b82e109",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 8,
+   "window": "late",
+   "index": 2,
+   "frame": 1748,
+   "hash": "492d2092903de3f82277c4615f82b3f75a87c74dbd204e9e7512a6cbf846a806",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 10,
+   "window": "before",
+   "index": 0,
+   "frame": 1856,
+   "hash": "a30eaebec904e271c55af8987620ef229821f165238ea6b98b3dfd5ed469c6d1",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 10,
+   "window": "before",
+   "index": 1,
+   "frame": 1864,
+   "hash": "eecd509b007d42745324385a7ebf563abf346c006925bb03a32868544396ddea",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 10,
+   "window": "before",
+   "index": 2,
+   "frame": 1868,
+   "hash": "3326cf76dd0a490b3f96fffacb87b092e12c1d369bf6317e6d7a3477e78aa11d",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 10,
+   "window": "early",
+   "index": 0,
+   "frame": 1912,
+   "hash": "82fd505ee6cdfd6b1ef9df2519c1fd75d4e2917c226a78a10e3d14f31a4bc4ec",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 10,
+   "window": "early",
+   "index": 1,
+   "frame": 1920,
+   "hash": "1d352631ad444ae766401ba93e7f0e06e391e336a1f0751b2b167d82cb572489",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 10,
+   "window": "early",
+   "index": 2,
+   "frame": 1928,
+   "hash": "68f99e832eee590b33df5d3905da4887101386505cbc2410c9dc5a8a923d6a71",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 10,
+   "window": "late",
+   "index": 0,
+   "frame": 1964,
+   "hash": "d395265013f80480a97690baf3dabe48711139d952f3e56360d4f40320d7e919",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 10,
+   "window": "late",
+   "index": 1,
+   "frame": 1972,
+   "hash": "4103d8cd8a8353b35ac5bbda623fea675b335cf572ca56a562159ebb85f49a5b",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 10,
+   "window": "late",
+   "index": 2,
+   "frame": 1980,
+   "hash": "4e85a9d127a68f130c4473f805c9773df3fc49c5ca326d73dac6ad77e5b34e9c",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 12,
+   "window": "before",
+   "index": 0,
+   "frame": 2084,
+   "hash": "110e41d2901dcd41b0d447e5c195a867fe11d4ee79d3eb59c4062432106b58bb",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 12,
+   "window": "before",
+   "index": 1,
+   "frame": 2092,
+   "hash": "b32d4b1066387a0b1b5a588d7f6183eea59669e35e48fe072ebb848844088c04",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 12,
+   "window": "before",
+   "index": 2,
+   "frame": 2096,
+   "hash": "1fe820f9fe617e1765660e1ffdafb70a8754d54a2dc9322fee30a709797d7f99",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 12,
+   "window": "early",
+   "index": 0,
+   "frame": 2144,
+   "hash": "06b118a06bfb7fb71e9140926a1ab0e605ea02cb261865c0a6d729ffb95f3c48",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 12,
+   "window": "early",
+   "index": 1,
+   "frame": 2152,
+   "hash": "62854c02ba2605b345578667b38f84b85c26b54bc7d94ecfdee901e62ace98ef",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 12,
+   "window": "early",
+   "index": 2,
+   "frame": 2160,
+   "hash": "889257e6ed76bff919a98dcd3ecadd4d190c1b40c1818aabf3d6e7b11bc4e390",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 12,
+   "window": "late",
+   "index": 0,
+   "frame": 2192,
+   "hash": "ae5eb4c61433f276ebebf4b18c8c281d2aef7234e363e8da5cdb7b472bf9ff68",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 12,
+   "window": "late",
+   "index": 1,
+   "frame": 2200,
+   "hash": "22b460049be9ea01fd8c4f9540fbc1950fcd52a7cbfefb5564ec17c2595a2de9",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 12,
+   "window": "late",
+   "index": 2,
+   "frame": 2208,
+   "hash": "0c64eee2706bfe31cbe32e783a081ed1166d1b28dd88f79224f8b21282f0bec6",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 14,
+   "window": "before",
+   "index": 0,
+   "frame": 2316,
+   "hash": "65adad0df23a3fe37855b3fc6f3c2854a6744108336a9894436e38dbd54f167a",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 14,
+   "window": "before",
+   "index": 1,
+   "frame": 2320,
+   "hash": "d33af371d797ecf941a2cdb3ecb6965f0f91abdd3dd8e4f719facfd39b4bcada",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 14,
+   "window": "before",
+   "index": 2,
+   "frame": 2328,
+   "hash": "f6c72c5a08754202d39c5d786f02a90067489e25c14a5bc95e9a7d1585ba950b",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 14,
+   "window": "early",
+   "index": 0,
+   "frame": 2372,
+   "hash": "763a65aae41ae7ac6023d02300970534dbd31f558ed3b70ba675d40d16f841e6",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 14,
+   "window": "early",
+   "index": 1,
+   "frame": 2380,
+   "hash": "6721b69cedb4f93c23b1ecd4ba687f3efc177c720debe2f22b9f317ad12acc82",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 14,
+   "window": "early",
+   "index": 2,
+   "frame": 2388,
+   "hash": "c4251652d0a66a32bdc66e4dd84c39d9616fb43186aa156e47898218a89f4de8",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 14,
+   "window": "late",
+   "index": 0,
+   "frame": 2424,
+   "hash": "a765b1f71d783e59d0cf7ea6b68738661318fac551625a41f408c92f213d98f3",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 14,
+   "window": "late",
+   "index": 1,
+   "frame": 2432,
+   "hash": "60d31febd95cc4fc1f8e95d7b65d53d66a3cc5c1d3f4983c49bdf631950ddd59",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "B",
+   "cycle": 14,
+   "window": "late",
+   "index": 2,
+   "frame": 2440,
+   "hash": "c519539e9a832f98c81fc0b64b27925f04c214873fbf7de5f1c3e61f2d5d6eb5",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 0,
+   "window": "before",
+   "index": 0,
+   "frame": 724,
+   "hash": "a9499338e6c4eeaf195be5c4a65c7cd451475a1190702befeada13c5c7439f2e",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 0,
+   "window": "before",
+   "index": 1,
+   "frame": 728,
+   "hash": "09899240df5e83fbad3cec4b38a8260938c827e8c49c5d3871b757e92d32c212",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 0,
+   "window": "before",
+   "index": 2,
+   "frame": 736,
+   "hash": "5d95d1640d777fe932b6252e3df818d41a4864419ad10e0ce4840d68bf898217",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 0,
+   "window": "early",
+   "index": 0,
+   "frame": 780,
+   "hash": "dc7fae5bc8b39309101d5c26fc947ae2735a7dbe33c9a9f828ef60cf5a0d471b",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 0,
+   "window": "early",
+   "index": 1,
+   "frame": 788,
+   "hash": "7e61f8f82656e915985711c4078c877f4b4f6011c02d72c1022baca2fa2c0129",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 0,
+   "window": "early",
+   "index": 2,
+   "frame": 796,
+   "hash": "c5e2ba5d18a5f2f884301b4d29146a1ef2699fee06a6ee627b9a2bfaedaa1655",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 0,
+   "window": "late",
+   "index": 0,
+   "frame": 832,
+   "hash": "3fd5441c190d95ef1f60035859694dddcd9bdf089c2aa34d0b1243d2235cf06c",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 0,
+   "window": "late",
+   "index": 1,
+   "frame": 840,
+   "hash": "2589940c0cca016cc522a11d29fe69a0bbd1c6adb17119e5657395bba96e0ee8",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 0,
+   "window": "late",
+   "index": 2,
+   "frame": 844,
+   "hash": "78090d41fcfa519b2a0ee2a233d79c9861a72414ce4f212414e3c599e6d58e09",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 2,
+   "window": "before",
+   "index": 0,
+   "frame": 948,
+   "hash": "5cb35cd1f30e72f9f7169f1843d1c7ab834d395e7fe36c3f6df96db484168400",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 2,
+   "window": "before",
+   "index": 1,
+   "frame": 956,
+   "hash": "65c8c22f39939ca15bf2915f2d08b1785c863fa428f1cc5b113c256dd9e8edb0",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 2,
+   "window": "before",
+   "index": 2,
+   "frame": 960,
+   "hash": "ab4b2d838ef84ac0ca387f6b4a9b3e75aa501fbdf96f582eac81c9ce48877c15",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 2,
+   "window": "early",
+   "index": 0,
+   "frame": 1004,
+   "hash": "1dd0a3a5070088ad981b562c90597f691f82ae8091a283f6ad15ab677681df70",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 2,
+   "window": "early",
+   "index": 1,
+   "frame": 1012,
+   "hash": "a1353575e0ec0987b6e31b69ace27d5213132c2c6aa642cb5b9c6b75f8a2ea8e",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 2,
+   "window": "early",
+   "index": 2,
+   "frame": 1020,
+   "hash": "0e9dfe7b5c07b5db8cbfd764458239169b7d64ceb2b2a62ddc0cfdd2a44c610a",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 2,
+   "window": "late",
+   "index": 0,
+   "frame": 1056,
+   "hash": "93bae801e61bac54968620fd5bcae76a895e43c6c817b87ebd40c03bc671bc45",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 2,
+   "window": "late",
+   "index": 1,
+   "frame": 1064,
+   "hash": "b16c68f339bd848a81f1b9e12e74e371ec42bf8622cdab3b30f5263e55f7ad1f",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 2,
+   "window": "late",
+   "index": 2,
+   "frame": 1072,
+   "hash": "76bd40d1c8c69f6e262dd6021de79da771e8a7a3a58e2bc4d8f7acd89744e264",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 4,
+   "window": "before",
+   "index": 0,
+   "frame": 1176,
+   "hash": "3819ce31e4c049174b3e896f502df52931114dba8b5f4fa2076f01c31e233da5",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 4,
+   "window": "before",
+   "index": 1,
+   "frame": 1180,
+   "hash": "8c657f4600d47f4e8a7bcb2862311152842a1544ea6be40b23d0d98f021666dd",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 4,
+   "window": "before",
+   "index": 2,
+   "frame": 1188,
+   "hash": "5bf50672a9302ea91145dcedacf9b5eb108cecc8c38a937a2545885df5f4ad02",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 4,
+   "window": "early",
+   "index": 0,
+   "frame": 1228,
+   "hash": "df9e5e121bef31f1b8f912cfba8df732a71e2c5dde070932d208239f5de2e1fe",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 4,
+   "window": "early",
+   "index": 1,
+   "frame": 1236,
+   "hash": "639969e548f0123fecde9867efd989823211c6c40253ee61e579270166c2c155",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 4,
+   "window": "early",
+   "index": 2,
+   "frame": 1244,
+   "hash": "5c7a5954b2cdf1f0e5f10ad5dde42c9a6a30e582e5707357d6c655c3db6e28c5",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 4,
+   "window": "late",
+   "index": 0,
+   "frame": 1280,
+   "hash": "4541e382e8d18025fed647825a33177d3779e051e6ad4e1d04be7c8f7e98d137",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 4,
+   "window": "late",
+   "index": 1,
+   "frame": 1288,
+   "hash": "eb8fdc06833cdc910e57bd5fc9ddfc83ae8779d469e9a71ee475d8428651025d",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 4,
+   "window": "late",
+   "index": 2,
+   "frame": 1296,
+   "hash": "de5f274428ae47a3197fc4a8eeeb09635f5cae5150cf6843b3feb6ef55eec29f",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 6,
+   "window": "before",
+   "index": 0,
+   "frame": 1400,
+   "hash": "8af017aef7d0864c2f487b212c1f7b59127bbaf7e7a042baf0018dccdeb381a7",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 6,
+   "window": "before",
+   "index": 1,
+   "frame": 1404,
+   "hash": "308526dc1823d4c9cd3eca26167e59e52bd337b96c1c4a85a39036d36236d897",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 6,
+   "window": "before",
+   "index": 2,
+   "frame": 1408,
+   "hash": "2e0640d5e37519f4ae42989dfba9fce482f1bb5a61e8ea6146e09bfb9e7cd0c3",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 6,
+   "window": "early",
+   "index": 0,
+   "frame": 1456,
+   "hash": "4ecb30b967af2fe382cd1f404f4922fda2c6bde7aa92634d432cb6b07d8e80c1",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 6,
+   "window": "early",
+   "index": 1,
+   "frame": 1464,
+   "hash": "90ba278a5029e8655cca1f6fe12c82b0258ccd430dd1473c477c469b04c2d651",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 6,
+   "window": "early",
+   "index": 2,
+   "frame": 1472,
+   "hash": "5ec817b8d7a79324cd9ff4a41e6ee3f6505563a4875e8e4d7cff08e215df2af5",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 6,
+   "window": "late",
+   "index": 0,
+   "frame": 1504,
+   "hash": "aa7c1c2cb95f0e60f2664a84326231d3c5b13063488e83a0c4487ca921a611fb",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 6,
+   "window": "late",
+   "index": 1,
+   "frame": 1512,
+   "hash": "b815d08dc10ed199bec57383913d723e4b178398f1f23084272ac3146a39a718",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 6,
+   "window": "late",
+   "index": 2,
+   "frame": 1520,
+   "hash": "597ee72b40c18207cd51b8a53a9fc10c8de70161142c050558d5e88426749a2e",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 8,
+   "window": "before",
+   "index": 0,
+   "frame": 1624,
+   "hash": "a0300a37c8c31e7f9d0988a8f27def804e1ade66af58644e01c477e2e2dc0c6e",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 8,
+   "window": "before",
+   "index": 1,
+   "frame": 1632,
+   "hash": "c567eb6340d161c681a1a771651cbe24ad57e1a89030c2c9aa9730b1110e5975",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 8,
+   "window": "before",
+   "index": 2,
+   "frame": 1636,
+   "hash": "41368ed642b5de2a50fd9515cadf69189efc15b3fb6ebc5bda75f0d80f79e428",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 8,
+   "window": "early",
+   "index": 0,
+   "frame": 1684,
+   "hash": "54caa23324f669bce0d4c5e9995b5a766e1fdac28d33cf59ac9ee98af4c8aef4",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 8,
+   "window": "early",
+   "index": 1,
+   "frame": 1692,
+   "hash": "f78713196b99310de43f3866a7b35f7e6023d1c63801f423992cb1e14e744179",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 8,
+   "window": "early",
+   "index": 2,
+   "frame": 1700,
+   "hash": "367fb4bfc2ae2e50d584f125d23d5d06c25b299d5fda28a04068dcc565c353f4",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 8,
+   "window": "late",
+   "index": 0,
+   "frame": 1732,
+   "hash": "c285c241da18a9fcbe1b27b587f559be2c82a2638949db46f93398575a630080",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 8,
+   "window": "late",
+   "index": 1,
+   "frame": 1740,
+   "hash": "22b36fafff894919f895f1c012a6ea960ed22b7ac8ca7f4518114b7a35b7ace4",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 8,
+   "window": "late",
+   "index": 2,
+   "frame": 1748,
+   "hash": "6c16353bfb4b1a8527168d8398c8a5eb8f389938dfd3b1faa18edf1870e08710",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 10,
+   "window": "before",
+   "index": 0,
+   "frame": 1856,
+   "hash": "95d49db79debb78806cfe560b9b95a92d599a2c084ff1d9f06c8390839f23077",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 10,
+   "window": "before",
+   "index": 1,
+   "frame": 1864,
+   "hash": "bebe664fe2af183586bebadf5c461be49ef207061f681b9c11e7f5f3bc0f5cab",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 10,
+   "window": "before",
+   "index": 2,
+   "frame": 1868,
+   "hash": "4de82d9ba28e92eb6a3d9af218d54a521f51d023d9c3b12a5825ef06cf764bcb",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 10,
+   "window": "early",
+   "index": 0,
+   "frame": 1912,
+   "hash": "e682a5adb733cedc45492bcd9c920eefcc589129a4f45493fc0f39eeadf2326b",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 10,
+   "window": "early",
+   "index": 1,
+   "frame": 1920,
+   "hash": "bec746ef18e1a2a65c392e8a9538efcbe34acda47bf79a8b60ae48960785e7c8",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 10,
+   "window": "early",
+   "index": 2,
+   "frame": 1928,
+   "hash": "f864d9898bd6f152b502c550d62991ac918fdf6db8fab649fa95176a541c0343",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 10,
+   "window": "late",
+   "index": 0,
+   "frame": 1960,
+   "hash": "f9839481a4a5ef9c6dc7dd282506f79009be25f69a2240a4c1d0520d8fe9c6a1",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 10,
+   "window": "late",
+   "index": 1,
+   "frame": 1968,
+   "hash": "b023af0bc00166817c7cd944f0df1b66b533d5f2e4968ad30f457b97bff3ec83",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 10,
+   "window": "late",
+   "index": 2,
+   "frame": 1976,
+   "hash": "cd3ae4268b909aa8d5f2355b5d1f3f127f0057614e07a9070a14ad9ef9d2a08e",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 12,
+   "window": "before",
+   "index": 0,
+   "frame": 2084,
+   "hash": "51da529b9b2e17f00f357b40937afc6bea33bcd0eca120dedadba3646b645ed5",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 12,
+   "window": "before",
+   "index": 1,
+   "frame": 2092,
+   "hash": "c7d1604b4cf57e2c9d2a71983b57ee5b608d89e1d83c0580d595d40b3db3d8a2",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 12,
+   "window": "before",
+   "index": 2,
+   "frame": 2096,
+   "hash": "6ea824bd30d454b964bae4005f2034428b38b1ea74921da1e5e7ca8883b99fef",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 12,
+   "window": "early",
+   "index": 0,
+   "frame": 2144,
+   "hash": "3ff6bb84e085cdbe6258b8d594c4febd33c466d50f36a040e6355c57b1286a56",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 12,
+   "window": "early",
+   "index": 1,
+   "frame": 2152,
+   "hash": "fa243edd928a776f61bf601e97d82b232a6f9173042c8a621c084e20268e2d58",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 12,
+   "window": "early",
+   "index": 2,
+   "frame": 2160,
+   "hash": "d2b66b718f974ca4a3b899cf387b483e515114aab578de4f5462ce4cf65b80bf",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 12,
+   "window": "late",
+   "index": 0,
+   "frame": 2192,
+   "hash": "a35706a553a5a004847385550770f62f02f190dbda561e3daa717fa53c0ff63a",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 12,
+   "window": "late",
+   "index": 1,
+   "frame": 2200,
+   "hash": "dc9d72d5b2838c08bf8403379089966737f57f2de63512f08eface992217922c",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 12,
+   "window": "late",
+   "index": 2,
+   "frame": 2208,
+   "hash": "a537a8142f344043cee9c1fa5dad8287b93c05bab6c145f210a28767e24f1420",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 14,
+   "window": "before",
+   "index": 0,
+   "frame": 2316,
+   "hash": "f0a5bf9f7c443e908ff54d2bcac46d7c2398bb92ca7bcb06dc8e094efc0f0e97",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 14,
+   "window": "before",
+   "index": 1,
+   "frame": 2320,
+   "hash": "122fda90442ab96d967938daa533dca5bc95a7c7dd527687379b77f419e8cc23",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 14,
+   "window": "before",
+   "index": 2,
+   "frame": 2328,
+   "hash": "64bf0270b6ec3b3642250092d7ea0d46cb3fda59e0c73b81d36ab41763420da5",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 14,
+   "window": "early",
+   "index": 0,
+   "frame": 2372,
+   "hash": "80bfa2ab1397740ecacfc76524d366d31e80a720790ae8eb2ed472e2857bb026",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 14,
+   "window": "early",
+   "index": 1,
+   "frame": 2380,
+   "hash": "78e3a4940ae5069b4fb82873d7cb1f5f4662b2093afda249ed83e1d5f9da1b4e",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 14,
+   "window": "early",
+   "index": 2,
+   "frame": 2388,
+   "hash": "2acd61c630ee26369139f837ad33d069ef0006b5b16e1b55a322c004f280ab77",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 14,
+   "window": "late",
+   "index": 0,
+   "frame": 2424,
+   "hash": "edb67a2b94e27f8ace4de7fa17b0cdce5bb70fd741ad1fd1f286fe6d246f55f2",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 14,
+   "window": "late",
+   "index": 1,
+   "frame": 2432,
+   "hash": "ce1cfaf6dc8449c11987fb1ee1de6bb64998c23a9243858659cdc127a51c1698",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "direct",
+   "room": "E",
+   "cycle": 14,
+   "window": "late",
+   "index": 2,
+   "frame": 2440,
+   "hash": "67de20aa09114354dffe959970067498c4394c07f524305351bfca67b8242668",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 0,
+   "window": "before",
+   "index": 0,
+   "frame": 736,
+   "hash": "c386a1072f9c872911840d07e54f811b5f3d73555cf8e3ee53a3f54c71808aa2",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 0,
+   "window": "before",
+   "index": 1,
+   "frame": 740,
+   "hash": "ef4319c7c34f9cd2644fc1b88c0c550f06785a39c9d83001f2222174dfbc7602",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 0,
+   "window": "before",
+   "index": 2,
+   "frame": 748,
+   "hash": "298625bc19dec2f6a43ad08b44a125ea293ddaa950b1be48c0b5858e17fea7a0",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 0,
+   "window": "early",
+   "index": 0,
+   "frame": 792,
+   "hash": "3e7a083444156999bbeb62e905ba54eb85018cfa4fe19775baec5abd1788029d",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 0,
+   "window": "early",
+   "index": 1,
+   "frame": 800,
+   "hash": "c5c5eec151de892dee67c2c66ad98445c8371c21a086fa08c4567d5973103e4a",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 0,
+   "window": "early",
+   "index": 2,
+   "frame": 808,
+   "hash": "68ce4d951d04b474757721a2ae3e60ebed37d7dcbc3fffe713b804b257c9acb7",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 0,
+   "window": "late",
+   "index": 0,
+   "frame": 844,
+   "hash": "5a7cae488da8fbe455a9db9aa8d0ff734ecf5fdb0f74e9d823aefbd3f31e751b",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 0,
+   "window": "late",
+   "index": 1,
+   "frame": 852,
+   "hash": "a6bf9956741be6cea79f98941e4778af9c9cb5bfa7c9fc11da3a491b6063607f",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 0,
+   "window": "late",
+   "index": 2,
+   "frame": 860,
+   "hash": "683f55a74a7feb08aad503239a5f51302f7378bdae9ed1d6d70a210fd7d072a8",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 2,
+   "window": "before",
+   "index": 0,
+   "frame": 964,
+   "hash": "2840635e34975cafe53fee4316bf35702912bfaae1295315cde8258a0b9c8003",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 2,
+   "window": "before",
+   "index": 1,
+   "frame": 972,
+   "hash": "1d89ef57941284f1cf536bc0da61f1efe27d0e1b3cb1efaccf3ca3dc27ba8fbb",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 2,
+   "window": "before",
+   "index": 2,
+   "frame": 976,
+   "hash": "2df99f16c066ba34098b23361a23276aba2e9c5d47271261c6df1cbad4a2f8ed",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 2,
+   "window": "early",
+   "index": 0,
+   "frame": 1024,
+   "hash": "afb0de7878e734ba71777822e48839b1427dfbc6fb24d1850cfb4e015708f632",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 2,
+   "window": "early",
+   "index": 1,
+   "frame": 1032,
+   "hash": "15c1d7bf0cf98217e6c246a68e254fc4ced45eafbd96a7798fc4e2af65bf8bc0",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 2,
+   "window": "early",
+   "index": 2,
+   "frame": 1040,
+   "hash": "de6d15288692d565414f3f8bb652d09d38bc9c8d2472c3b3bcccb62d81df6dee",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 2,
+   "window": "late",
+   "index": 0,
+   "frame": 1072,
+   "hash": "865978eecbc557a8ecbc31bd9a9071f15bdc9c5ec8b0deee195b217231c97fdc",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 2,
+   "window": "late",
+   "index": 1,
+   "frame": 1080,
+   "hash": "13d1194c7d938b1fa4046e205d1a849ecb6c078b820ce55f1593944d012de2b2",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 2,
+   "window": "late",
+   "index": 2,
+   "frame": 1088,
+   "hash": "fd289e94229a23f6154c994d1fa15cdcd1b40a00ac203788bdd5cba93bf0dccc",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 4,
+   "window": "before",
+   "index": 0,
+   "frame": 1196,
+   "hash": "12959e85988906dad2e556f19232aef798a3a06a0bc353b8b30d96c42ddd3b3c",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 4,
+   "window": "before",
+   "index": 1,
+   "frame": 1204,
+   "hash": "20ffbe3826b7eeabb3f00659d69e1056ea35406b94b6b0ba8b69c3a1aef51373",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 4,
+   "window": "before",
+   "index": 2,
+   "frame": 1208,
+   "hash": "d1b8beefe4fd6b5c9cbde490361e376c0ef20498fa7d6d431716c3d5bafb67ce",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 4,
+   "window": "early",
+   "index": 0,
+   "frame": 1256,
+   "hash": "8a53b6cab163735b53a4f74a8daeb9a38b3f2050c0cb76d0df99ff3c7e6c571b",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 4,
+   "window": "early",
+   "index": 1,
+   "frame": 1264,
+   "hash": "a139e43215e695e80e651b0b526ca308f7f3c1b607a1e2ffc00ec0f77292a9ba",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 4,
+   "window": "early",
+   "index": 2,
+   "frame": 1272,
+   "hash": "4ba76b18135fc2d30348ec796832803e380aa40dc1098e2c45cfcb93fca4b75b",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 4,
+   "window": "late",
+   "index": 0,
+   "frame": 1304,
+   "hash": "9b232ee1b671f5417b7248b2ca9a548c174785e0d71b76adc7ec22073b7efd4a",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 4,
+   "window": "late",
+   "index": 1,
+   "frame": 1312,
+   "hash": "2a5ba0275d4a2a3a155c5f246a3ffecf0611ec56b6db6c5ba8fc445b59f05005",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 4,
+   "window": "late",
+   "index": 2,
+   "frame": 1320,
+   "hash": "22a440fb50d7758acf0e602a9d600e454483aeed9ec320c11d0558390d0716bb",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 6,
+   "window": "before",
+   "index": 0,
+   "frame": 1428,
+   "hash": "69ab745f5418bdb8bd4308a96564274cd681dd5a63715959d4c92703f4bc9954",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 6,
+   "window": "before",
+   "index": 1,
+   "frame": 1432,
+   "hash": "410cb764ebf2a30272950cd14ab826a122780c93d861fe6aac9357dcf8001ca2",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 6,
+   "window": "before",
+   "index": 2,
+   "frame": 1440,
+   "hash": "399b016abaee67947698ba038d64e4c519d1b6aba6083ff04bb56071f95bebba",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 6,
+   "window": "early",
+   "index": 0,
+   "frame": 1484,
+   "hash": "7c050820f6e36ebb94afe02c48649f4eb722519cf3d1ae1a4c5fe27e6f405866",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 6,
+   "window": "early",
+   "index": 1,
+   "frame": 1492,
+   "hash": "a67f9feb727f85e678bd2ee9409338d04920a35ef3ef9f599e677b5833367155",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 6,
+   "window": "early",
+   "index": 2,
+   "frame": 1500,
+   "hash": "f137d18aae85fd9a26490dcaae87b4c37fff1ea0367b74448f66985aacd2cf2c",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 6,
+   "window": "late",
+   "index": 0,
+   "frame": 1536,
+   "hash": "a80b7b17821ef01b7b36529859b19010751699ec720a7eefbb302d11d220b91c",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 6,
+   "window": "late",
+   "index": 1,
+   "frame": 1544,
+   "hash": "e6e8636d3ba2973dffc30a5e2ad3444de4ff1010b3788bdf59e688bbc2e705dd",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 6,
+   "window": "late",
+   "index": 2,
+   "frame": 1552,
+   "hash": "ce8c910659290207516913a4a448011619c11c6ce946afc00de4e9054f52b0de",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 8,
+   "window": "before",
+   "index": 0,
+   "frame": 1660,
+   "hash": "3c846da390541dd9f8a022b4bdf1d53d70d407ccbba87eb710f17898e0a9b8fd",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 8,
+   "window": "before",
+   "index": 1,
+   "frame": 1664,
+   "hash": "ce73ee9372c40af09f09f2d92e6e6ec99d50051b94959b4c80efe86552f5c57d",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 8,
+   "window": "before",
+   "index": 2,
+   "frame": 1672,
+   "hash": "1c0762492ab6250a5ccf084a7610d083a5c1c3b04b6fce6afd8c05694a887527",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 8,
+   "window": "early",
+   "index": 0,
+   "frame": 1716,
+   "hash": "fbe49131c1c38ce2661f5d55331542cd4860201ef0395fc75b8c557ceb5b04b5",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 8,
+   "window": "early",
+   "index": 1,
+   "frame": 1724,
+   "hash": "5f561cf82da0ae55115bb98a5c86f5a4a45549a259466960e85d6204a650f90e",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 8,
+   "window": "early",
+   "index": 2,
+   "frame": 1732,
+   "hash": "6e98d05d3ea56dc28e64433515be33c78beea85dd5371729fc754fc6d773f951",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 8,
+   "window": "late",
+   "index": 0,
+   "frame": 1768,
+   "hash": "bff97b4f594732193d9a70dcd0487343af72e2fcd24981701ad4cf8ee9b81f44",
+   "guesses": [
+    8,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 8,
+   "window": "late",
+   "index": 1,
+   "frame": 1776,
+   "hash": "5c52d586b6791411416f189193bc50eccacdf92e9fee4e5811bb9ef2e45b9311",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 8,
+   "window": "late",
+   "index": 2,
+   "frame": 1784,
+   "hash": "eff82c2bcc30681f9b01c6581b0fccf63a55758ad8853f50c54c351a6c80ddbb",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 10,
+   "window": "before",
+   "index": 0,
+   "frame": 1888,
+   "hash": "390f7be975818faee2090b5d4bc0afb0cef62302dd3c78aee34670ab029f0100",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 10,
+   "window": "before",
+   "index": 1,
+   "frame": 1896,
+   "hash": "0c7813155f9546e878a9b218ead7e03103aa91def3f3796693b622ccc1e220a5",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 10,
+   "window": "before",
+   "index": 2,
+   "frame": 1900,
+   "hash": "bfb9cf3f3e1fa511b057ec703408de73b51dcde3a7be87b8ef2d3c4744f5e95d",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 10,
+   "window": "early",
+   "index": 0,
+   "frame": 1948,
+   "hash": "70c7397d80a81d21b5284b9efedc2afafc06bba68b3757112f6d9a60e7695fe3",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 10,
+   "window": "early",
+   "index": 1,
+   "frame": 1956,
+   "hash": "d956ef5be8d8ca12300ca53ff8f5c0da701e6a8ea50da311cc0a2c0b5058c4f9",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 10,
+   "window": "early",
+   "index": 2,
+   "frame": 1964,
+   "hash": "174df3307c1a3367376b617159bfb8c88a8357495fb1a12e1e38f54263cc3a2e",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 10,
+   "window": "late",
+   "index": 0,
+   "frame": 1996,
+   "hash": "e4cac8804bb4337e8c3b53d3305ea6041108d0c458c9578410cf7330160dc22a",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 10,
+   "window": "late",
+   "index": 1,
+   "frame": 2004,
+   "hash": "30be0564f19c7544c72bff5d0de7c086f56ade1c8123658133fe5610232b8eaa",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 10,
+   "window": "late",
+   "index": 2,
+   "frame": 2012,
+   "hash": "b898df8193e6c032117d1c6c8ca2e97738b2c8e0bac9ee87c8cbd906848b709d",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 12,
+   "window": "before",
+   "index": 0,
+   "frame": 2120,
+   "hash": "0e5e55fcb147db358d74a5132d8072190349cf76cf44220ecf2b82127c9f6a51",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 12,
+   "window": "before",
+   "index": 1,
+   "frame": 2124,
+   "hash": "5692149e3ea718065094e05b958122a2ec97df8f0a1fbc0b774e382c4d866955",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 12,
+   "window": "before",
+   "index": 2,
+   "frame": 2132,
+   "hash": "8970e88f3949d02941558de90a2686611db91b9ba47eaa4cbbb28f00a3d865fc",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 12,
+   "window": "early",
+   "index": 0,
+   "frame": 2176,
+   "hash": "fedcf4d86de452f387e4004ed571b4e02fd706e870d41f11e6fb838d3d9c9b8c",
+   "guesses": [
+    8,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 12,
+   "window": "early",
+   "index": 1,
+   "frame": 2184,
+   "hash": "72cfe8cee50f6ad062a4cd4374a6b30ec7a90b1a30d9ef46c41074309e00458b",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 12,
+   "window": "early",
+   "index": 2,
+   "frame": 2192,
+   "hash": "f302769f18739cd0d0d9a69c7d16627529b08eb11965d7db0468bef187e75e16",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 12,
+   "window": "late",
+   "index": 0,
+   "frame": 2228,
+   "hash": "c88e2a5f972c1ca559a7271b1f276549dcbc88ade0543421953ffd7e205c48c3",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 12,
+   "window": "late",
+   "index": 1,
+   "frame": 2236,
+   "hash": "c4be0221a348dcbf9a6bd4ae7036f75ac62299d37cb9cbca60413716df1ad712",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 12,
+   "window": "late",
+   "index": 2,
+   "frame": 2244,
+   "hash": "c72338efe40f17155e703fc19c7b32f43d242765c82d5b7fcf12846446e81537",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 14,
+   "window": "before",
+   "index": 0,
+   "frame": 2352,
+   "hash": "8484808437e1dca5375b2df6a59f921a77a6a1dc1ce414a5cd197deab910e1a2",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 14,
+   "window": "before",
+   "index": 1,
+   "frame": 2356,
+   "hash": "cb4663be05a4d28acf65dd2b6884c34cc4accf91a1bed33ed64e8914b334ef30",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 14,
+   "window": "before",
+   "index": 2,
+   "frame": 2364,
+   "hash": "ec4d4dd0c5e131dd3f8ed30de3b57ad4dccf9b42e3d4a1dd5749efefb133ab9a",
+   "guesses": [
+    1,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 14,
+   "window": "early",
+   "index": 0,
+   "frame": 2408,
+   "hash": "9932e863aa98e9506b1b6803e3d5c7991f2906eb13ddfe6c3ae9c48cddd5d544",
+   "guesses": [
+    8,
+    1
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 14,
+   "window": "early",
+   "index": 1,
+   "frame": 2416,
+   "hash": "c97206e92b947c5b7a66617262a0cfa6477f6d840f62b32c7a091c325df95482",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 14,
+   "window": "early",
+   "index": 2,
+   "frame": 2424,
+   "hash": "2dc7357ccf8114f018d36586a158d134220a2e6a66c8bffff6598507862230fa",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 14,
+   "window": "late",
+   "index": 0,
+   "frame": 2460,
+   "hash": "34dc58adfd34604db72109b51cfbc9370d41a49aa9453c3cad02d40400e0e5f5",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 14,
+   "window": "late",
+   "index": 1,
+   "frame": 2468,
+   "hash": "67c23c0176a1e6d95abf5391a75262b405a6d316d4e5af03e230812555e0d325",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "B",
+   "cycle": 14,
+   "window": "late",
+   "index": 2,
+   "frame": 2476,
+   "hash": "76c5418d39a74e10c9552dbed48b740369447e0615f3d8d93003d85dcf8777c7",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 0,
+   "window": "before",
+   "index": 0,
+   "frame": 736,
+   "hash": "5d95d1640d777fe932b6252e3df818d41a4864419ad10e0ce4840d68bf898217",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 0,
+   "window": "before",
+   "index": 1,
+   "frame": 740,
+   "hash": "ec24ed3f42b34a4bf6593b1f4c0bc3581606a04f09d3e6a496ef43dcc0532d33",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 0,
+   "window": "before",
+   "index": 2,
+   "frame": 748,
+   "hash": "84c705e1531d7ff05453d135c5029d76b8386e445d4eaa6439676ecd3aa8d011",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 0,
+   "window": "early",
+   "index": 0,
+   "frame": 792,
+   "hash": "2c549ae1a9aa5e72c487e44845243ef609984ed3286dd11006358c5aa979f50d",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 0,
+   "window": "early",
+   "index": 1,
+   "frame": 800,
+   "hash": "99eb8250532b7ef3cf9d2b05bf38954eb9cf8e3a3f07e082d031bb49d1440c4a",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 0,
+   "window": "early",
+   "index": 2,
+   "frame": 808,
+   "hash": "010caf4f77cea2f75b3f98ae2b115041a0f93e976dfde7865b1d4fa056c7743c",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 0,
+   "window": "late",
+   "index": 0,
+   "frame": 844,
+   "hash": "bef8c583846a75757a0314b033d021891c718e73b204a74aded285df211dfae0",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 0,
+   "window": "late",
+   "index": 1,
+   "frame": 852,
+   "hash": "e9e5ed61c13d208fda668e8b83739813b25115e8021cf91ef4dee0b700eed228",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 0,
+   "window": "late",
+   "index": 2,
+   "frame": 860,
+   "hash": "b63cf2ecc2bcc8be24ed176de6e1343986328ad060117e8ab56730972f65dfde",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 2,
+   "window": "before",
+   "index": 0,
+   "frame": 964,
+   "hash": "e07293363d3bee75cc624693f7ea6893988f010aaa68f709a2bdd34d4ad7973d",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 2,
+   "window": "before",
+   "index": 1,
+   "frame": 972,
+   "hash": "8adc6eab63e75161bde1b0f165c80f010e8c467cccf9cb3be21b43dba65b263f",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 2,
+   "window": "before",
+   "index": 2,
+   "frame": 976,
+   "hash": "9565c04a1a1adf71af30c8fd7a91e14d105114ff69fb2b5123e4d19113a20277",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 2,
+   "window": "early",
+   "index": 0,
+   "frame": 1024,
+   "hash": "2e3f492e4745c343fb5402aa0b211ec2e40594daec728f538571226ad728d87d",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 2,
+   "window": "early",
+   "index": 1,
+   "frame": 1032,
+   "hash": "284e7e4eb4235114629f32147b89a87c60af80cd40192ad30811f78db0cb2e87",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 2,
+   "window": "early",
+   "index": 2,
+   "frame": 1040,
+   "hash": "bab8a0b6a6ebe7b929078bb0bbf2c9fc49aeffa013850436e57ee9a76a609d9f",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 2,
+   "window": "late",
+   "index": 0,
+   "frame": 1072,
+   "hash": "6cd95857b90c815b550e5b6d15534e403c14d8bfba870306c83321692c8c01ed",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 2,
+   "window": "late",
+   "index": 1,
+   "frame": 1080,
+   "hash": "6be5ef40fd3a73d7bcdfb5d07c566b8595f30da50ebe4b36103cdf245e497dfb",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 2,
+   "window": "late",
+   "index": 2,
+   "frame": 1088,
+   "hash": "0a6ec6ac3be8cba161ea54017a0cb49a4d1a4a1b6648ca779c56032676174438",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 4,
+   "window": "before",
+   "index": 0,
+   "frame": 1196,
+   "hash": "7e6dcdc575fbe3d9aa5048ebdd62e2d37d8c6005db3f6140511bbae9dd23e318",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 4,
+   "window": "before",
+   "index": 1,
+   "frame": 1204,
+   "hash": "08b2c44677da03963798a8377b333bf19e454a1061e21d8c002c7b1cc4db311c",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 4,
+   "window": "before",
+   "index": 2,
+   "frame": 1208,
+   "hash": "dde39694aa59fd2216e977169b9d90f0c8a267f38697f8b6cccf118a8abb6c37",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 4,
+   "window": "early",
+   "index": 0,
+   "frame": 1256,
+   "hash": "d2c1048c3394a26687742021fdc6203f21b685a320ad2b05920368eed0cda321",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 4,
+   "window": "early",
+   "index": 1,
+   "frame": 1264,
+   "hash": "cf9a3bd367c2b23cce4e840bca1a3b69e6766b8836f5285898e7e989679b49e1",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 4,
+   "window": "early",
+   "index": 2,
+   "frame": 1272,
+   "hash": "0fa8efb442c3d3846a1771a4d4f52eff010b97da7a1dc7f63de232fb1b5f536d",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 4,
+   "window": "late",
+   "index": 0,
+   "frame": 1304,
+   "hash": "ee6db4e4b81a223b8c8bc58f5c271c3851aaaf0626b52233b4e1d44b9564ff8d",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 4,
+   "window": "late",
+   "index": 1,
+   "frame": 1312,
+   "hash": "222f38ffffcf0a48d2a0a400a0eef0beeb3a0a265b891826c8591f2f3bc3db70",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 4,
+   "window": "late",
+   "index": 2,
+   "frame": 1320,
+   "hash": "054f0ccee4388b3739baa070c1639b025efac95f7b07230c61a8512bb691f716",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 6,
+   "window": "before",
+   "index": 0,
+   "frame": 1428,
+   "hash": "c5dd9b5e0b4701da755b270cc8e879d5e2ca77e82ce63677471e53390880659b",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 6,
+   "window": "before",
+   "index": 1,
+   "frame": 1432,
+   "hash": "d3559834a815c971999d70a0da41ec49040d2afd5710cc762a7626f43ecddbe3",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 6,
+   "window": "before",
+   "index": 2,
+   "frame": 1440,
+   "hash": "b32cabd976b12150fabdcb17300992a3dc01733a3b79320c0d7fb0084aded374",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 6,
+   "window": "early",
+   "index": 0,
+   "frame": 1484,
+   "hash": "5988b72f985df5190ea83636ae2e897052f17cee151dd597590ee1cc2eacb48d",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 6,
+   "window": "early",
+   "index": 1,
+   "frame": 1492,
+   "hash": "3da5b6fbdb89b7d607fe59f53b9e2a862b6195dda6e71a380b727f86919752f3",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 6,
+   "window": "early",
+   "index": 2,
+   "frame": 1500,
+   "hash": "0127658de42fd894d6abdd3749cc4dd8e527f4fb2e2466c6e19eb99c69d2a5c1",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 6,
+   "window": "late",
+   "index": 0,
+   "frame": 1536,
+   "hash": "2c54dc79d60b2599e9394cf15e22f6fc76da06b9c908ab2799e85a7a10bd183b",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 6,
+   "window": "late",
+   "index": 1,
+   "frame": 1544,
+   "hash": "66a5cd0ef3d6bf371ba6d8302e6b5f0d1a8f4c3e8da0711cc5dd2af5b00744c1",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 6,
+   "window": "late",
+   "index": 2,
+   "frame": 1552,
+   "hash": "3614d14ce7f57ad929d9d35a51cc978416fd9fe4a549c7ef1cba2dff60f64a2f",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 8,
+   "window": "before",
+   "index": 0,
+   "frame": 1660,
+   "hash": "e6ebbd491c9571afaa91ff753995e395873556e32056643a4620a4a969e18454",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 8,
+   "window": "before",
+   "index": 1,
+   "frame": 1664,
+   "hash": "41968b246f3df4af53a968cbf50683fd9b3a4e393285f85063a7d55402593e32",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 8,
+   "window": "before",
+   "index": 2,
+   "frame": 1672,
+   "hash": "d5d034a8c648e6c38ce7d7bd873b92167d8c83673ae5f73bb5c39238e0ff4d1c",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 8,
+   "window": "early",
+   "index": 0,
+   "frame": 1716,
+   "hash": "783195daf47dcef2a6781bd9271811e2bd5385cf5f2e006f4d501958f6fadd25",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 8,
+   "window": "early",
+   "index": 1,
+   "frame": 1724,
+   "hash": "3b36a9404379fb2dcd0f36ec91caa32bdbe0e4ed51b643a25ccbd393073d9aaa",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 8,
+   "window": "early",
+   "index": 2,
+   "frame": 1732,
+   "hash": "4b8ba63e6ccd3129548d442541b3a58e976ba1715e8ec690a08b0b06211b53de",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 8,
+   "window": "late",
+   "index": 0,
+   "frame": 1768,
+   "hash": "243809aed26df621bb661c64e1fe22ee69a267b89a897e1eb14ce3b752d46c56",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 8,
+   "window": "late",
+   "index": 1,
+   "frame": 1776,
+   "hash": "ccfe6438ded27e7ffc5920ed0aa9645b8708bfc39fa0a7f9fb03da09dcf0dc1b",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 8,
+   "window": "late",
+   "index": 2,
+   "frame": 1784,
+   "hash": "73bd05471ca29e6c3468f305c21b07ab99590ac2ee6a668478593f9e7f9f9029",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 10,
+   "window": "before",
+   "index": 0,
+   "frame": 1888,
+   "hash": "2188c48340008d8c6e82511b37d0926d930f14882a5b47db9d155206438d4063",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 10,
+   "window": "before",
+   "index": 1,
+   "frame": 1896,
+   "hash": "dbd8e6e63b7320c781024d154f0c52f9bd52dc7427262452a6edaaba8bc6081f",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 10,
+   "window": "before",
+   "index": 2,
+   "frame": 1900,
+   "hash": "8e8363369844cae474fde86ea922f3b1098ccf69b2c13511313b7de2447dc046",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 10,
+   "window": "early",
+   "index": 0,
+   "frame": 1948,
+   "hash": "20ba3d2b317202afcf8c82de92e2183ae09167dc1098db37700ae5c75c418d21",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 10,
+   "window": "early",
+   "index": 1,
+   "frame": 1956,
+   "hash": "1b6a828e55cd80e70b264351a8e69837d9ef93d2803138e1215abdae5627101d",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 10,
+   "window": "early",
+   "index": 2,
+   "frame": 1964,
+   "hash": "ad98ec13f2a59b2148aea843f0a6c08c230d8936e951afe5c6291535c01fd8e2",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 10,
+   "window": "late",
+   "index": 0,
+   "frame": 1996,
+   "hash": "256e6c1a11453b5358af1b50d9b6e4d08f3190cc2a2f5f43396b2867e88667b3",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 10,
+   "window": "late",
+   "index": 1,
+   "frame": 2004,
+   "hash": "f3873de46c9ab7e49ff1fef6e78583f1102f2011c27164a40a046e10dd5b037e",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 10,
+   "window": "late",
+   "index": 2,
+   "frame": 2012,
+   "hash": "ad95fc1b3ce2ce93b67119f09221804aaf67271692f75105c7491c286e84bfd8",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 12,
+   "window": "before",
+   "index": 0,
+   "frame": 2120,
+   "hash": "bb103c9f471300b2cf398456b2b90897b22e4f13b8c22c81609d0156913398fc",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 12,
+   "window": "before",
+   "index": 1,
+   "frame": 2124,
+   "hash": "9185d4f9122fe2d6924a1da135bd059fb6a73dcf7c517c796d3a1163ca1576e5",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 12,
+   "window": "before",
+   "index": 2,
+   "frame": 2132,
+   "hash": "1d6cfb7fe0c95d063f85e0dbcd7d051759e1b29d386b09cf09f600b1694244ce",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 12,
+   "window": "early",
+   "index": 0,
+   "frame": 2176,
+   "hash": "69039bde5908ae33460c7da2156f809b9caabdb8442b94def7243f39ec5972e7",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 12,
+   "window": "early",
+   "index": 1,
+   "frame": 2184,
+   "hash": "27763636701485a5b18921f9748da2597eef3384623a496707e0a84e63d8b87e",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 12,
+   "window": "early",
+   "index": 2,
+   "frame": 2192,
+   "hash": "7711a5ae43350f4d44ac579faad96b48a570237a81ba6329e7a9f647cdb76257",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 12,
+   "window": "late",
+   "index": 0,
+   "frame": 2228,
+   "hash": "1d33e338ad8edb0d5b3109ad61917e2b11e9e10709c40ac83b9d71c3d702920e",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 12,
+   "window": "late",
+   "index": 1,
+   "frame": 2236,
+   "hash": "fa4b884b03469563f3353b0149bf306029617f4f46cff5687e44deaa4a8149f9",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 12,
+   "window": "late",
+   "index": 2,
+   "frame": 2244,
+   "hash": "9eb6ea9148a9d496e404099d4b9927966cffe4b0648634a87b52e998c400d683",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 14,
+   "window": "before",
+   "index": 0,
+   "frame": 2352,
+   "hash": "14202e43843d2fd8820421eb2e5dcf2d89faba7c28b1ea8f9862087992eb645f",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 14,
+   "window": "before",
+   "index": 1,
+   "frame": 2356,
+   "hash": "8559abe258591f071bac5bce289f89b9ec3c818e69f31944240ead8b8e99d099",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 14,
+   "window": "before",
+   "index": 2,
+   "frame": 2364,
+   "hash": "00f28433a16007050928d95de16bbd725803615183909dcde3f5a9e88bf6a856",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 14,
+   "window": "early",
+   "index": 0,
+   "frame": 2408,
+   "hash": "0351326ee19175946bf94fe40d265b3354a54d63022a2c03024a9386053de194",
+   "guesses": [
+    4,
+    4
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 14,
+   "window": "early",
+   "index": 1,
+   "frame": 2416,
+   "hash": "5a774b65bf0cd2ae06f0203bfbed823a05b8b1f61bb49bce832cba44f09e16a4",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 14,
+   "window": "early",
+   "index": 2,
+   "frame": 2424,
+   "hash": "b116a2fd42eba2c0fa34e664acbc5da6f8bc57fae1e3095ccd2d038ab1e60434",
+   "guesses": [
+    4,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 14,
+   "window": "late",
+   "index": 0,
+   "frame": 2460,
+   "hash": "c8b8d4f2297edcf8b01051c39c0405ece8c32f5a5065564829bd51e057af7127",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 14,
+   "window": "late",
+   "index": 1,
+   "frame": 2468,
+   "hash": "09f16d3ca9d96caba0123aea1a3d6e59a9ec2529cf9545d0a70aecf9ef52e7cd",
+   "guesses": [
+    8,
+    8
+   ]
+  },
+  {
+   "mode": "watch",
+   "room": "E",
+   "cycle": 14,
+   "window": "late",
+   "index": 2,
+   "frame": 2476,
+   "hash": "e0faade961f191a53f9c26233c1c620a245c321e7544bdb689d887fb189023a5",
+   "guesses": [
+    8,
+    8
+   ]
+  }
+ ]
+}

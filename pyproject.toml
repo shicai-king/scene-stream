@@ -1,7 +1,7 @@
 [project]
 name = "longlive-rooms"
 version = "0.1.0"
-description = "Shared video streams with interactive LongLive inference"
+description = "Streaming LongLive inference, visual consistency and prompt-switch evaluation"
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "anyio==4.16.0",

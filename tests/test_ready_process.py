@@ -12,8 +12,8 @@ from fastapi import FastAPI
 from pydantic import ValidationError
 
 from deploy.handoff import CleanProcess
-from longlive.config import Settings, WorkerConfig
-from longlive.media import ScopeSource
+from longlive.rooms.config import Settings, WorkerConfig
+from longlive.rooms.media import ScopeSource
 
 
 def worker(**changes):

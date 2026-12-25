@@ -1,0 +1,60 @@
+[
+  {
+    "id": 0,
+    "prompt": "A close-up wildlife shot of a red fox in a snowy pine forest. The fox slowly turns its head, fine orange fur and white whiskers catch the clear morning sunlight. Dark green fir trees behind it, little snowflakes falling, sharp focus on the eyes, natural colors, steady camera.",
+    "name": "红狐",
+    "clip_caption": "a photo of a red fox in a snowy forest"
+  },
+  {
+    "id": 1,
+    "prompt": "A small orange clownfish with bright white stripes slowly swims left through a blue coral reef. Intricate purple and yellow coral and air bubbles are visible. Clear water, underwater wildlife documentary, bright sunlight, steady camera, crisp focus.",
+    "name": "小丑鱼",
+    "clip_caption": "a photo of a clownfish swimming in a coral reef"
+  },
+  {
+    "id": 2,
+    "prompt": "A vintage red steam train moves from right to left along a stone railway bridge across a green mountain valley, white steam trailing behind the engine. Daylight, clear blue sky, detailed landscape photography, fixed wide shot.",
+    "name": "蒸汽火车",
+    "clip_caption": "a photo of a steam train crossing a railway bridge"
+  },
+  {
+    "id": 3,
+    "prompt": "A close-up of a blue and gold kingfisher bird sitting on a mossy tree branch by a river. The bird turns its head. Sunlight on individual feathers, a soft green forest background, sharp focus, nature documentary.",
+    "name": "翠鸟",
+    "clip_caption": "a photo of a kingfisher perched on a branch"
+  },
+  {
+    "id": 4,
+    "prompt": "A white sailboat with a single tall mast moves slowly on a sunlit blue sea, small waves, a rocky coastline in the distance. Clear blue sky, crisp detail, fixed camera.",
+    "name": "帆船",
+    "clip_caption": "a photo of a sailboat on the sea"
+  },
+  {
+    "id": 5,
+    "prompt": "A close-up of a yellow sunflower in the summer breeze. A single bee lands on the brown center, crisp petals, sunlight, bright green field in the background. Detailed nature photography.",
+    "name": "向日葵",
+    "clip_caption": "a photo of a sunflower"
+  },
+  {
+    "id": 6,
+    "prompt": "A red fox in the snow."
+  },
+  {
+    "id": 7,
+    "prompt": "A close-up shot of a grey wolf in a snowy pine forest, slowly turning its head, morning sunlight, sharp focus on the eyes, fine grey fur, snowflakes falling, steady camera.",
+    "name": "灰狼",
+    "clip_caption": "a photo of a gray wolf in a snowy forest"
+  },
+  {
+    "id": 8,
+    "prompt": "A green sea turtle swimming past a purple coral reef, slowly moving its flippers. Clear turquoise water and natural sunlight. Steady underwater documentary camera.",
+    "name": "海龟",
+    "clip_caption": "a photo of a sea turtle swimming in a coral reef"
+  },
+  {
+    "id": 9,
+    "prompt": "A red tram moves down a cobblestone street in Lisbon, yellow houses, blue sky, sunny afternoon, steady street-level shot.",
+    "name": "电车",
+    "clip_caption": "a photo of a tram in a city street"
+  }
+]

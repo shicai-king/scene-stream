@@ -1,4 +1,4 @@
-"""Multi-stream UI smoke test. Run against an isolated two-room Mock demo only."""
+"""Demo UI smoke test. Run against an isolated two-room Mock demo only."""
 import argparse
 import asyncio
 import csv
@@ -33,7 +33,7 @@ async def run(args):
         assert len(set(room_ids)) == 2
         capacity_after = await (await context.request.get(args.url+'/api/v1/capacity')).json()
         assert capacity_after['active_sessions'] == capacity['active_sessions']
-        text = f'Multi-stream smoke {uuid.uuid4().hex[:8]}'
+        text = f'Metrics smoke {uuid.uuid4().hex[:8]}'
         await tiles.first.locator('textarea').fill(text)
         await tiles.first.locator('button[type=submit]').click()
         await tiles.first.locator('.wall-current').filter(has_text=text).wait_for(timeout=10000)
@@ -63,38 +63,15 @@ async def run(args):
             await page.locator('#capture-frame').click()
         shot=await pending.value;await shot.save_as(output/shot.suggested_filename)
         raw=(output/shot.suggested_filename).read_bytes();assert raw.startswith(b'\x89PNG')
-        recorded = await page.locator('#record-video').is_enabled()
-        if recorded:
-            await page.locator('#record-video').click()
-            await page.wait_for_function("document.querySelector('#record-video').dataset.recording==='true'")
-            await page.wait_for_timeout(1500)
-            async with page.expect_download() as pending:
-                await page.locator('#record-video').click()
-            video=await pending.value;await video.save_as(output/video.suggested_filename)
-            assert (output/video.suggested_filename).stat().st_size>0
-        else:
-            print('Video recording unavailable in this browser; verify manually with a supported browser.')
-        await page.locator('#nav-library').click()
-        expected = 2 if recorded else 1
-        await page.wait_for_function("expected => document.querySelectorAll('.asset-card').length === expected", arg=expected, timeout=15000)
-        await page.locator('#library-filter').select_option('image')
-        assert await page.locator('.asset-card').count() == 1
-        await page.locator('.asset-visual').first.click()
-        await page.locator('#preview-media img').wait_for()
-        await page.locator('#library-close').click()
-        await page.locator('#library-filter').select_option('all')
-        await page.screenshot(path=str(output/'library.png'),full_page=True)
-        await page.reload()
-        await page.locator('#nav-library').click()
-        await page.wait_for_function("expected => document.querySelectorAll('.asset-card').length === expected", arg=expected, timeout=15000)
+        await page.locator('.inspiration button').filter(has_text='电车').click()
+        assert 'A red tram' in await page.locator('#prompt-input').input_value()
+        assert await page.locator('.inspiration button').count() == 9
+        await page.screenshot(path=str(output/'live.png'), full_page=True)
         await page.set_viewport_size({'width':390,'height':844})
-        assert await page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), 'Library horizontal overflow'
-        # This context contains only test-generated captures.
-        page.once('dialog', lambda dialog: dialog.accept())
-        await page.locator('.asset-actions .danger-button').first.click()
-        await page.wait_for_function("expected => document.querySelectorAll('.asset-card').length === expected", arg=expected-1, timeout=15000)
+        assert await page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), 'Live view horizontal overflow'
+        await page.screenshot(path=str(output/'mobile.png'), full_page=True)
         assert not errors, errors
-        print('PASS: room search, multi-room playback, prompt isolation, viewer cleanup, metrics CSV, capture, media preview, persistence and deletion.')
+        print('PASS: room search, multi-room playback, prompt isolation, viewer cleanup, metrics, capture and scene presets.')
         await browser.close()
 
 

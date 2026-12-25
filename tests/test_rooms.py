@@ -3,9 +3,9 @@ import struct
 import json
 import pytest
 
-from longlive.config import RoomConfig, Settings, WorkerConfig
-from longlive.manager import RoomManager
-from longlive.schemas import ApiError, CreateRoom, PromptRequest
+from longlive.rooms.config import RoomConfig, Settings, WorkerConfig
+from longlive.rooms.manager import RoomManager
+from longlive.rooms.schemas import ApiError, CreateRoom, PromptRequest
 
 
 class FakeSource:

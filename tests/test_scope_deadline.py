@@ -4,8 +4,8 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from longlive.config import Settings, WorkerConfig
-from longlive.media import ScopeSource
+from longlive.rooms.config import Settings, WorkerConfig
+from longlive.rooms.media import ScopeSource
 
 
 async def source_with_fake_signaling(delay):

@@ -9,9 +9,9 @@ import tempfile
 from playwright.async_api import async_playwright, expect
 import uvicorn
 
-from longlive.app import create_app
-from longlive.config import RoomConfig, Settings, WorkerConfig
-from longlive.manager import RoomManager
+from longlive.rooms.app import create_app
+from longlive.rooms.config import RoomConfig, Settings, WorkerConfig
+from longlive.rooms.manager import RoomManager
 
 
 @asynccontextmanager
@@ -24,6 +24,9 @@ async def local_demo():
             room_store_path=str(Path(tmp) / "directory.json"),
             prompt_interval_s=.04,
             heartbeat_interval_s=1,
+            # This exercises message ordering, not video throughput. Keep
+            # four tiles from flooding Playwright's WebSocket event stream.
+            media_fps=8,
         )
         manager = RoomManager(settings)
         server = uvicorn.Server(uvicorn.Config(create_app(settings, manager), log_level="warning"))
@@ -90,7 +93,11 @@ async def exercise(page, base, manager):
 
     await page.route("**/demo-0/prompts", late_post)
     await page.fill("#prompt-input", "turtle")
-    await page.click("#send-prompt")
+    # Start the UI assertion only after the deliberately withheld reply has
+    # reached the browser. The network hook still verifies socket-first order.
+    async with page.expect_response("**/demo-0/prompts", timeout=60_000) as reply:
+        await page.click("#send-prompt")
+    assert (await reply.value).status == 202
     await expect(page.locator("#prompt-input")).to_have_value("")
     terminal = await page.locator(".message-status.sent").count() == 1
     await page.unroute("**/demo-0/prompts", late_post)
@@ -157,7 +164,9 @@ async def exercise(page, base, manager):
     await page.route("**/demo-0/prompts", late_tile_post)
     await page.route("**/demo-0/history**", unavailable_history)
     await tile.locator("textarea").fill("reef test")
-    await tile.locator('button[type="submit"]').click()
+    async with page.expect_response("**/demo-0/prompts", timeout=60_000) as reply:
+        await tile.locator('button[type="submit"]').click()
+    assert (await reply.value).status == 202
     await expect(tile.locator("textarea")).to_have_value("")
     await expect(tile.locator('button[type="submit"]')).to_be_enabled()
     await expect(tile).to_contain_text("已投递", timeout=2500)

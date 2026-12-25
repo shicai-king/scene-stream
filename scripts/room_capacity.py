@@ -12,7 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from longlive.calibration import Card, Run, evaluate, ranked
+from longlive.rooms.calibration import Card, Run, evaluate, ranked
 
 
 def device(index: int) -> Card:
@@ -50,7 +50,7 @@ def main(argv=None):
         card = (device(args.gpu) if args.gpu is not None else
                 Card(name="待确认的显卡", total_mib=args.gib * 1024, free_mib=args.gib * 1024))
         if args.streaming:
-            from scripts.stream_lab.profiles import profiles
+            from experiments.profiles import profiles
 
             path = ROOT / "results" / "streaming.json"
             rows = profiles(json.loads(path.read_text(encoding="utf-8")))

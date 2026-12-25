@@ -1,7 +1,10 @@
 **
 !longlive/
 longlive/*
-!longlive/*.py
+!longlive/__init__.py
+!longlive/rooms/
+longlive/rooms/*
+!longlive/rooms/*.py
 !dist/
 !dist/**
 !deploy/

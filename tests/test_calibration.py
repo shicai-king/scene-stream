@@ -3,7 +3,7 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from longlive.calibration import Card, Run, evaluate, ranked
+from longlive.rooms.calibration import Card, Run, evaluate, ranked
 from scripts import room_capacity
 
 

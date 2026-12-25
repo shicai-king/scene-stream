@@ -81,7 +81,7 @@ if args.runtime_root:
         if name == "hub":
             python = str(runtime / "hub-env/bin/python")
             service["volumes"].append(f"{runtime / 'hub-env'}:{runtime / 'hub-env'}:ro")
-            service["command"] = [python, "-m", "uvicorn", "longlive.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8080", "--workers", "1", "--ws-max-size", "4096"]
+            service["command"] = [python, "-m", "uvicorn", "longlive.rooms.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8080", "--workers", "1", "--ws-max-size", "4096"]
         else:
             python = str(runtime / "scope-env/bin/python")
             service["volumes"].extend([f"{runtime / 'scope-env'}:{runtime / 'scope-env'}:ro", f"{project / 'vendor/scope/src'}:{project / 'vendor/scope/src'}:ro"])

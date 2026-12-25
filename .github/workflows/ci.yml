@@ -15,11 +15,14 @@ jobs:
         with:
           node-version: '22.16.0'
           cache: npm
+          cache-dependency-path: demo/package-lock.json
       - run: python -m pip install uv==0.9.11
       - run: uv sync --frozen
       - run: python scripts/check_repository.py
       - run: uv run pytest -q
+      - run: python experiments/verify.py
       - run: npm ci --no-audit --no-fund && npm run build
+        working-directory: demo
       - run: docker compose config --quiet
       - run: docker build -t longlive-rooms:ci .
       - name: Check real Mock transport in the image
