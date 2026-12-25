@@ -18,7 +18,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .sidebar { background: #101925; width: 248px; padding: 24px 16px 18px; overflow: auto; }
 .brand { margin: 0 8px 32px; gap: 11px; }
 .brand-mark { background: #72a8f9; color: #0c1a2c; border-radius: 10px; }
-.brand-mark span { border-color: #0c1a2c; }
 .brand strong { font-size: 22px; letter-spacing: -.5px; }
 .brand strong>span { letter-spacing: .5px; font-size: 11px; color: #9eaec3; }
 .nav-label { padding: 0 5px; margin-bottom: 10px; font-weight: 600; }

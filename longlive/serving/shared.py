@@ -1,4 +1,4 @@
-"""Serve the standard LongLive rooms app on a private Unix socket."""
+"""Serve the ReAnchor streaming demo on a private Unix socket."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: LongLive Shared Rooms
+  title: ReAnchor Shared Rooms
   description: Shared generation rooms, latest-wins prompts and multiplexed viewer
     streams. A sent prompt is not proof of visual adoption.
   version: 3.0.0

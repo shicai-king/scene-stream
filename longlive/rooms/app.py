@@ -30,7 +30,7 @@ def create_app(settings: Settings | None = None, manager: RoomManager | None = N
         yield
         await manager.shutdown()
 
-    app = FastAPI(title="LongLive Shared Rooms", version="3.0.0", lifespan=lifespan,
+    app = FastAPI(title="ReAnchor Shared Rooms", version="3.0.0", lifespan=lifespan,
                   description="Shared generation rooms, latest-wins prompts and multiplexed viewer streams. A sent prompt is not proof of visual adoption.")
     app.state.manager = manager
 

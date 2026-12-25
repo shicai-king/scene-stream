@@ -1,8 +1,10 @@
-# Scene Stream · Inference and visual consistency in LongLive
+# ReAnchor · Adaptive Visual Memory for Streaming Video Generation
 
 [中文](README.md) · [Prompt-switch analysis](docs/consistency.md) · [Inference analysis](docs/inference.md) · [Records](results/README.md) · [Contributors and sources](THIRD_PARTY_NOTICES.md)
 
-A clownfish turns into a tram. The next prompt asks for a sunflower, and the fish reappears on its petals. Can a streaming video generator preserve visual continuity while letting go of an old subject?
+**ReAnchor** updates the visual reference that [LongLive](https://arxiv.org/abs/2509.22622) retains across prompt changes. It aims to reduce the return of old subjects without retraining. Independent video streams can share one model while keeping their own generation histories.
+
+A clownfish turns into a tram. The next prompt asks for a sunflower. Why does the fish reappear on its petals?
 
 | Fixed opening | Updated long-term reference |
 | --- | --- |
@@ -12,7 +14,7 @@ Both frames use seed 42, the same prompt schedule and frame 549. Residual guidan
 
 ## Approach
 
-[LongLive](https://arxiv.org/abs/2509.22622) continues a video using recent context and a persistent opening. We test two independent inference-time decisions without retraining.
+LongLive builds on [Wan](https://arxiv.org/abs/2503.20314) and keeps a short opening segment as a visual anchor. That reference helps a shot stay consistent, but can bring the first subject back after a scene change. ReAnchor selects a new anchor once several frames support the new prompt.
 
 - **When to intervene.** After a prompt switch, [CLIP](https://arxiv.org/abs/2103.00020) ranks the last frame of each new block. A miss can trigger [residual guidance from Park et al.](https://arxiv.org/abs/2611.32820) once, provided all streams have enough frames ready for playout. [Policy](longlive/consistency/policy.py) · [Guidance](longlive/consistency/guidance.py)
 - **What to remember.** Collect five candidate blocks. Require at least two wins by a similarity margin of 0.01 or more. Rebuild the opening keys and values from the strongest qualifying block, leaving the recent history intact. [Reference update](longlive/consistency/anchor.py)
@@ -28,9 +30,11 @@ In a separate two-stream test, median ordinary block time fell from **347.3 to 3
 
 ## Reproduce
 
-From the repository root, use Python 3.12 to recompute the published aggregates from existing rankings and timings. Full video and offline scoring assets are not bundled.
+Use Python 3.12 to recompute the published aggregates from existing rankings and timings. Full video and offline scoring assets are not bundled.
 
 ```bash
+git clone https://github.com/shicai-king/ReAnchor.git
+cd ReAnchor
 python3 experiments/verify.py
 ```
 

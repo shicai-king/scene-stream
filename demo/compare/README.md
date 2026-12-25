@@ -1,4 +1,4 @@
-[Scene Stream](../../README.md) / [演示](../README.md) / 策略对照
+[ReAnchor](../../README.md) / [演示](../README.md) / 策略对照
 
 # 同一个起点，比较两种换景方法
 

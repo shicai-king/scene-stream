@@ -1,18 +1,20 @@
-# Scene Stream · LongLive 的流式推理与视频一致性
+# ReAnchor · 流式视频生成中的自适应视觉记忆
 
 [换景实验](docs/consistency.md) · [推理优化](docs/inference.md) · [复现实验](experiments/README.md) · [交互演示](demo/README.md) · [English](README.en.md)
 
-提示词从小丑鱼换成电车，再换成向日葵。电车已经开过街口，为什么小丑鱼又长在了花瓣上？
+**ReAnchor** 让 [LongLive](https://arxiv.org/abs/2509.22622) 在换景后重新选择长期参考画面，减少旧主体反复出现的现象。整个过程在推理时完成，无需重新训练。多路视频可以共享一个模型，各自保留独立的生成历史。
 
-[LongLive](https://arxiv.org/abs/2509.22622) 基于 [Wan](https://arxiv.org/abs/2503.20314) 逐段生成视频。它长期保留一小段开头，让后续画面有稳定的参考。连续换景时，这份参考也可能把旧主体带回来。Scene Stream 研究两个问题，**如何在合适的时机更新参考**，以及**如何让多路视频共用模型，同时保留各自的生成历史**。这些改动都在推理时生效，无需重新训练。
+提示词从小丑鱼换成电车，再换成向日葵。电车已经开过街口，为什么小丑鱼又长在了花瓣上？
 
 | 固定开头 | 按画面匹配度更新参考 |
 | :---: | :---: |
 | ![向日葵左侧又出现了小丑鱼](docs/figures/plain-549.jpg) | ![同一帧以向日葵为主，左下仍有珊瑚状纹理](docs/figures/opening-549.jpg) |
 
-同一随机种子 42，同一组提示词，第 549 帧。左右都关闭了残差引导。右图在上一次换到电车时已更新参考，这一次向日葵的候选仍在收集。[查看判断过程和反例](docs/consistency.md)
+两图来自相同提示词和随机种子 42 的第 549 帧，只改变了长期参考的更新策略。右图在上一次换到电车时已经更新参考，此时仍在收集向日葵的候选画面。[查看判断过程和反例](docs/consistency.md)
 
 ## 方法与结果
+
+LongLive 基于 [Wan](https://arxiv.org/abs/2503.20314) 逐段生成视频。它长期保留开头的一小段画面，帮助后续镜头维持一致。这段参考就是视觉锚点。连续换景后，旧锚点也可能把小丑鱼带回来。**ReAnchor** 的名字就来自换景后重新选择锚点的做法。
 
 **短期纠偏与长期参考分开决策。** 换词后，用图文匹配模型 [CLIP](https://arxiv.org/abs/2103.00020) 检查每段末帧。新主体迟迟没出现且播放缓冲充足时，按需调用一次 [Park 等人的残差引导](https://arxiv.org/abs/2611.32820)。另一条规则在多次确认新主体后，选出匹配度最高的一段，更新模型长期保留的参考。两条规则可以单独开关，检查同一画面时共用评分。[控制逻辑](longlive/consistency/control.py) · [参考更新](longlive/consistency/anchor.py)
 
@@ -32,8 +34,8 @@
 只需 Python 3.12。脚本从 2,656 条抽帧记录、8,437 条浏览器绘制记录和逐段计时重算表格，并核对上方图片的文件摘要。无需显卡或模型下载。
 
 ```bash
-git clone https://github.com/shicai-king/scene-stream.git
-cd scene-stream
+git clone https://github.com/shicai-king/ReAnchor.git
+cd ReAnchor
 python3 experiments/verify.py
 ```
 

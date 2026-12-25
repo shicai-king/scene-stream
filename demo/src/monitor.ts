@@ -106,6 +106,6 @@ export class MonitorPanel{
     const headers=['sampled_at_utc','uptime_s','active_rooms','total_viewers','configured_instances','available_slots','room_id','room_name','backend','state','viewers','source_fps','relay_fps','viewer_render_fps_mean','viewer_render_samples','relay_frames','first_frame_ms','prompts_accepted','prompts_sent','prompts_superseded','prompts_expired','prompts_failed','prompts_pending','send_latency_samples','send_latency_mean_ms','send_latency_p95_ms'];
     const lines=[headers.map(csvCell).join(',')];
     for(const s of this.samples)for(const r of s.rooms){const p=r.prompts;lines.push([s.sampled_at_utc,s.uptime_s,s.active_rooms,s.total_viewers,s.capacity.slots.length,s.capacity.available_slots,r.room_id,r.name,r.backend,r.state,r.viewers,r.source_fps,r.relay_fps,r.viewer_render_fps_mean,r.viewer_render_samples,r.relay_frames,r.first_frame_ms,p.accepted,p.sent,p.superseded,p.expired,p.failed,p.pending,p.send_latency_samples,p.send_latency_mean_ms,p.send_latency_p95_ms].map(csvCell).join(','));}
-    download(new Blob(['\ufeff'+lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}),`scene-stream-metrics-${timestampName()}.csv`);
+    download(new Blob(['\ufeff'+lines.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}),`reanchor-metrics-${timestampName()}.csv`);
   }
 }

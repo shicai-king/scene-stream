@@ -1,4 +1,4 @@
-# Scope compatibility record
+# ReAnchor and Scope compatibility
 
 - Scope release: **0.2.5**.
 - Source commit: `2aced4ded3513a76cd35f0dbfb42fbfbf5e98ab0`.

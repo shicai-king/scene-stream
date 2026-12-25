@@ -28,7 +28,9 @@ def test_deployment_isolation_and_overwrite_guard(tmp_path):
     first = config_path.read_bytes()
     compose = yaml.safe_load(first)
     mock = yaml.safe_load((ROOT / 'compose.yaml').read_text())
+    # The two deployments share the hub image but keep different project identities.
     assert mock['name'] != compose['name']
+    assert mock['services']['hub']['image'] == compose['services']['hub']['image']
     assert compose['services']['hub']['ports'] == ['127.0.0.1:8080:8080']
     assert compose['services']['hub']['environment']['ROOM_STORE_PATH'] == '/app/data/rooms.json'
     assert './data:/app/data' in compose['services']['hub']['volumes']

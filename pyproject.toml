@@ -1,7 +1,7 @@
 [project]
-name = "longlive-rooms"
+name = "reanchor"
 version = "0.1.0"
-description = "Streaming LongLive inference, visual consistency and prompt-switch evaluation"
+description = "Adaptive visual memory and multi-stream inference for LongLive"
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "anyio==4.16.0",

@@ -2,7 +2,7 @@ name: longlive-mock
 services:
   hub:
     build: .
-    image: longlive-rooms:0.1.0
+    image: reanchor-rooms:0.1.0
     init: true
     restart: unless-stopped
     logging:

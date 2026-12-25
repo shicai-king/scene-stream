@@ -1,4 +1,4 @@
-# Runtime contract for optional streaming demos
+# Runtime contract for ReAnchor streaming demos
 
 The [shared-model server](../longlive/serving/shared.py) and the independent Scope deployment share the room API. The [paired comparison](../demo/compare/README.md) runs as a separate experiment.
 

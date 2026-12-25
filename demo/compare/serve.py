@@ -1,4 +1,4 @@
-"""A private browser surface for a single A/B experiment, served on a Unix socket."""
+"""Serve the ReAnchor side-by-side comparison on a private Unix socket."""
 
 import argparse
 import asyncio

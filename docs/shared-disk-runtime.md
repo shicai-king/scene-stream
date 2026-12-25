@@ -1,4 +1,4 @@
-# Independent Scope workers on a shared disk
+# ReAnchor with independent Scope workers on a shared disk
 
 For the single-GPU, shared-model server see [the inference demo](../demo/README.md). This alternative runs one model worker per device.
 
@@ -21,7 +21,7 @@ python3 scripts/download_verified_models.py
 # python3 scripts/download_verified_models.py --mirrors configs/models.mirrors.json --workers 8 --file-workers 2
 python3 scripts/verify_models.py
 
-docker build -f deploy/Dockerfile.runtime -t longlive-runtime:0.1.0 .
+docker build -f deploy/Dockerfile.runtime -t reanchor-runtime:0.1.0 .
 runtime/hub-env/bin/python scripts/render_scope_deployment.py \
   --gpu-ids 0,1 --width 384 --height 224 --runtime-root "$PWD/runtime" \
   --worker-startup-timeout 300

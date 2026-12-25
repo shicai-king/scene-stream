@@ -1,4 +1,4 @@
-name: Software and Docker checks
+name: ReAnchor software and Docker checks
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
@@ -24,15 +24,15 @@ jobs:
       - run: npm ci --no-audit --no-fund && npm run build
         working-directory: demo
       - run: docker compose config --quiet
-      - run: docker build -t longlive-rooms:ci .
+      - run: docker build -t reanchor-rooms:ci .
       - name: Check real Mock transport in the image
         run: |
-          docker run -d --name longlive-ci -p 127.0.0.1:18080:8080 longlive-rooms:ci
+          docker run -d --name reanchor-ci -p 127.0.0.1:18080:8080 reanchor-rooms:ci
           for attempt in $(seq 1 60); do
             if curl --fail --silent http://127.0.0.1:18080/healthz >/dev/null; then break; fi
             sleep 1
           done
-          uv run python scripts/smoke_api.py --url http://127.0.0.1:18080 --rooms 2 --seconds 5 --timeout 120 --output /tmp/longlive-ci.json
+          uv run python scripts/smoke_api.py --url http://127.0.0.1:18080 --rooms 2 --seconds 5 --timeout 120 --output /tmp/reanchor-ci.json
       - name: Remove test container
         if: always()
-        run: docker rm -f longlive-ci 2>/dev/null || true
+        run: docker rm -f reanchor-ci 2>/dev/null || true

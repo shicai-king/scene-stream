@@ -1,3 +1,5 @@
+[ReAnchor](../README.md) / 部署
+
 # 独立 Scope 进程的 Docker 部署
 
 每张卡运行一个独立生成进程。若要复现单卡共享模型的实验，使用[实验入口](../experiments/README.md)或[双路演示](../demo/README.md)。
@@ -11,6 +13,8 @@
 | `deploy/Dockerfile.scope` | 固定 Scope 镜像 + 本项目 supervisor 和兼容层 |
 | `deploy/Dockerfile.runtime` | 小型应用镜像；Python 环境、Scope 源码从共享盘只读挂载 |
 | `compose.scope.local.yaml` | 按显式 GPU 列表生成，不进入 Git |
+
+项目构建的镜像使用 `reanchor-rooms`、`reanchor-scope` 和 `reanchor-runtime`。为让 Docker Compose 继续识别已有部署，模拟服务和独立进程服务的项目标识分别保留 `longlive-mock` 和 `longlive-rooms`。
 
 ## 已验证的共享盘方式
 

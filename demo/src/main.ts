@@ -43,7 +43,7 @@ el('nickname-label').textContent = nickname;
 const capture = el<HTMLButtonElement>('capture-frame');
 capture.onclick = () => {
   if (capture.disabled) return;
-  const filename = 'longlive-' + Date.now() + '.png';
+  const filename = 'reanchor-' + Date.now() + '.png';
   canvas.toBlob(blob => {
     if (!blob) return toast('截图失败，请重试。');
     const link = document.createElement('a');

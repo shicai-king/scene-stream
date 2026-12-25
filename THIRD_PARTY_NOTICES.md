@@ -1,10 +1,10 @@
-# Sources and acknowledgments
+# ReAnchor · Sources and acknowledgments
 
 ## Models and methods
 
 [Wan](https://arxiv.org/abs/2503.20314) provides the underlying video model family. [LongLive](https://arxiv.org/abs/2509.22622) introduced the interactive autoregressive generation and cache refresh used here. See the [upstream LongLive repository](https://github.com/NVlabs/LongLive).
 
-The residual direction follows [Park et al., Residual Guidance for Real-Time Interactive Video Generation](https://arxiv.org/abs/2611.32820). Scene Stream combines a conditional trigger, a playout buffer check and a separate update of the long-term reference. The [method description](docs/consistency.md) identifies which decisions are specific to this implementation.
+The residual direction follows [Park et al., Residual Guidance for Real-Time Interactive Video Generation](https://arxiv.org/abs/2611.32820). ReAnchor combines a conditional trigger, a playout buffer check and a separate update of the long-term reference. The [method description](docs/consistency.md) identifies which decisions are specific to this implementation.
 
 Online checks use [CLIP](https://arxiv.org/abs/2103.00020) with [ViT-B/32 weights](https://huggingface.co/openai/clip-vit-base-patch32/tree/3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268). Offline subject rankings used [SigLIP](https://arxiv.org/abs/2303.15343). Example frames in this repository come from synthetic scene prompts.
 

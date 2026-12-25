@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>换一段画面作参考 · 双路视频对照 · LongLive</title>
+<title>ReAnchor · 双路视频对照</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Crect width='38' height='38' rx='9' fill='%23141518'/%3E%3Cpath fill='%23ffb36a' d='M7 10h10v18H7zm14 0h10v18H21z'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box} [hidden]{display:none!important}
@@ -173,7 +173,7 @@ dialog .title{flex:1;overflow-wrap:anywhere}
 </head>
 <body>
 <header><div class="wrap bar">
-  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="5" width="11" height="22" rx="2.5"/><rect x="18.5" y="5" width="11" height="22" rx="2.5"/><path d="M7.7 12.7v6.6l3-3.3zM23.3 12.7v6.6l3-3.3z" fill="currentColor"/></svg><span>LongLive</span><h1>双路视频对照</h1></div>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="5" width="11" height="22" rx="2.5"/><rect x="18.5" y="5" width="11" height="22" rx="2.5"/><path d="M7.7 12.7v6.6l3-3.3zM23.3 12.7v6.6l3-3.3z" fill="currentColor"/></svg><span>ReAnchor</span><h1>双路视频对照</h1></div>
   <div class="tools">
     <div id="link" class="linkstate"><i class="dot"></i><span id="connection">连接中</span></div>
     <span id="lease" title="到时自动释放显卡" hidden></span><button id="extend" hidden>续 10 分钟</button>
@@ -282,7 +282,7 @@ dialog .title{flex:1;overflow-wrap:anywhere}
     <p>第一次加载模型约需 1 分钟。点“重新开始”只清空画面记忆，不重载模型。开始播放后，每次发送指令都会把显卡使用时间续到 10 分钟。多开网页会共享这次对照，关闭网页不会马上停。测试结束请点“释放显卡”。</p>
   </details>
 </section>
-<div class="foot"><span>LongLive · 单卡双路实验</span><span id="foot">仅供本地访问</span></div>
+<div class="foot"><span>ReAnchor · 基于 LongLive 的单卡双路实验</span><span id="foot">仅供本地访问</span></div>
 </main>
 <dialog id="preview" aria-labelledby="caption">
   <div class="row"><strong class="title" id="caption"></strong><button id="download">下载这张图</button><button id="close">关闭</button></div>
@@ -638,7 +638,7 @@ function preview(shot){
 }
 function download(shot){
   if(!shot)return;
-  const link=el("a","下载");link.download="LongLive-"+shot.epoch+"-"+shot.seq+".png";link.href=shot.src;link.click();
+  const link=el("a","下载");link.download="reanchor-compare-"+shot.epoch+"-"+shot.seq+".png";link.href=shot.src;link.click();
 }
 function onDraw(m,images){
   const revisionChanged=m.revision!==activeRev;

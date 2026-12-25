@@ -1,4 +1,4 @@
-[Scene Stream](../README.md) / 交互演示
+[ReAnchor](../README.md) / 交互演示
 
 # 观察视频如何响应新提示词
 
